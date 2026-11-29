@@ -15,6 +15,15 @@ project-dss-rajal/
 ├── src/
 │   └── predict_outpatient_30d.py     # Skrip utama pembaca TXT & ML (XGBoost, Ridge, KNN)
 ├── output/                           # Hasil agregasi & prediksi otomatis tersimpan di sini
+├── web/                              # Dashboard web statis (Tailwind, tanpa CDN)
+│   ├── index.html
+│   ├── app.js                        # Render + hash router
+│   ├── data.js                       # window.DSS_DATA (dibuat build_data.py)
+│   ├── build_data.py                 # output/*.csv -> data.js
+│   ├── tailwind.css                  # Sumber Tailwind (tema + token)
+│   └── styles.css                    # HASIL BUILD (jangan diedit manual)
+├── tailwind.config.js
+├── package.json
 └── requirements.txt
 ```
 
@@ -32,3 +41,23 @@ project-dss-rajal/
    - `historis_harian_rajal_non_z.csv`
    - `evaluasi_model_rajal_non_z_30d.csv`
    - `hasil_prediksi_rajal_non_z_30d.csv`
+
+## Menjalankan Dashboard Web
+Dashboard bersifat **statis** (HTML + JS, tanpa server aplikasi) dan **offline-safe** — CSS dibangun lokal, tanpa CDN.
+
+1. Buat ulang data dari hasil pipeline:
+   ```bash
+   python web/build_data.py
+   ```
+2. (Opsional) jika mengubah tampilan/CSS, bangun ulang Tailwind:
+   ```bash
+   npm install        # sekali saja
+   npm run build:css  # web/tailwind.css -> web/styles.css
+   ```
+3. Sajikan folder `web/` lewat server statis, misalnya:
+   ```bash
+   cd web && python3 -m http.server 8765
+   ```
+   Lalu buka `http://127.0.0.1:8765/index.html`.
+
+> `web/styles.css` adalah file hasil build. Jangan mengeditnya langsung — ubah `web/tailwind.css` (atau utility class di `index.html` / `app.js`) lalu jalankan `npm run build:css`.

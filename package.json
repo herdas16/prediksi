@@ -1,0 +1,13 @@
+{
+  "name": "dss-rajal-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard DSS prediksi kunjungan rawat jalan (Tailwind, build lokal)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./web/tailwind.css -o ./web/styles.css --minify",
+    "watch:css": "tailwindcss -i ./web/tailwind.css -o ./web/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

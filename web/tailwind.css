@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    line-height: 1.45;
+    background-image: radial-gradient(
+      1200px 480px at 50% -220px,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+/* ============================================================
+   STATE HOOKS
+   Kelas di bawah ini hanya "pengait" status yang di-toggle oleh
+   JavaScript (router, dropdown, filter, legenda). Seluruh tampilan
+   visual memakai utility class di index.html / app.js.
+   ============================================================ */
+@layer components {
+  .view {
+    @apply hidden;
+  }
+  .view.is-active {
+    @apply block;
+    animation: viewIn 0.22s ease;
+  }
+
+  .nav__menu {
+    @apply hidden;
+  }
+  .nav__group.is-open .nav__menu {
+    @apply block;
+  }
+
+  .nav a.is-active,
+  .nav__toggle.is-active {
+    @apply text-brand-deep border-brand;
+  }
+  .nav__menu a.is-active {
+    @apply bg-brand-wash;
+  }
+
+  .seg button.is-active {
+    @apply bg-surface text-brand-deep shadow-sm;
+  }
+
+  .legend button.is-off {
+    @apply opacity-40;
+  }
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
