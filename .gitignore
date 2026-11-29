@@ -21,3 +21,7 @@ data/*.TXT
 # Logs & temp
 *.log
 .ipynb_checkpoints/
+
+# Materi & dokumentasi hasil prediksi (internal, TIDAK untuk publik).
+# Berisi bahan belajar/presentasi & dokumen untuk pengguna.
+materi-hasil-prediksi/
