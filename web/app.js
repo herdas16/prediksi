@@ -179,6 +179,17 @@
   const histStart = historical.length ? historical[0].date : null;
   const histEnd = historical.length ? historical[historical.length - 1].date : null;
 
+  function kpiCard(c) {
+    return (
+      '<div class="relative overflow-hidden rounded-2xl border border-line bg-surface px-[18px] py-4 shadow-card">' +
+      '<span class="absolute inset-y-0 left-0 w-1" style="background:' + c.accent + '"></span>' +
+      '<div class="text-[0.76rem] font-semibold uppercase tracking-wide text-muted">' + c.label + "</div>" +
+      '<div class="mt-2 text-[1.9rem] font-bold tabular-nums tracking-tight">' + esc(c.value) +
+      (c.unit ? '<small class="ml-1 text-[0.85rem] font-semibold text-muted">' + c.unit + "</small>" : "") + "</div>" +
+      '<div class="mt-1.5 text-[0.78rem] text-muted">' + c.hint + "</div></div>"
+    );
+  }
+
   function renderKpis() {
     const cards = [
       {
@@ -198,17 +209,7 @@
         hint: histStart ? fmtFull(histStart) + " – " + fmtFull(histEnd) : "—",
       },
     ];
-    document.getElementById("kpiGrid").innerHTML = cards
-      .map(
-        (c) =>
-          '<div class="relative overflow-hidden rounded-2xl border border-line bg-surface px-[18px] py-4 shadow-card">' +
-          '<span class="absolute inset-y-0 left-0 w-1" style="background:' + c.accent + '"></span>' +
-          '<div class="text-[0.76rem] font-semibold uppercase tracking-wide text-muted">' + c.label + "</div>" +
-          '<div class="mt-2 text-[1.9rem] font-bold tabular-nums tracking-tight">' + esc(c.value) +
-          (c.unit ? '<small class="ml-1 text-[0.85rem] font-semibold text-muted">' + c.unit + "</small>" : "") + "</div>" +
-          '<div class="mt-1.5 text-[0.78rem] text-muted">' + c.hint + "</div></div>"
-      )
-      .join("");
+    document.getElementById("kpiGrid").innerHTML = cards.map(kpiCard).join("");
   }
 
   /* ---------- Forecast chart ---------- */
@@ -364,6 +365,180 @@
           '<td class="' + TD + '">' + pill(d.status, d.status) + "</td></tr>"
       )
       .join("");
+  }
+
+  /* ---------- Halaman Prediksi: ringkasan, rekap bulanan, kalender ---------- */
+  const MONTH_FULL = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  function monthGroups() {
+    const map = new Map();
+    forecast.forEach((d) => {
+      const key = d.date.slice(0, 7);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(d);
+    });
+    return Array.from(map.entries())
+      .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+      .map(([key, arr]) => ({
+        key,
+        label: MONTH_FULL[Number(key.slice(5, 7)) - 1] + " " + key.slice(0, 4),
+        days: arr.length,
+        xgb: sum(arr, "xgboost"),
+        ridge: sum(arr, "ridge"),
+        knn: sum(arr, "knn"),
+        avg: mean(arr.map((d) => d.xgboost)),
+      }));
+  }
+
+  function renderForecastSummary() {
+    const start = forecast[0].date;
+    const end = forecast[forecast.length - 1].date;
+    const groups = monthGroups();
+    const last = groups[groups.length - 1];
+    const share = Math.round((last.xgb / totalXgb) * 100);
+    const wk = forecast.filter((d) => !d.weekend);
+    const we = forecast.filter((d) => d.weekend);
+    const peak = forecast.reduce((a, b) => (b.xgboost > a.xgboost ? b : a));
+    const low = forecast.reduce((a, b) => (b.xgboost < a.xgboost ? b : a));
+
+    document.getElementById("forecastSummaryNote").innerHTML =
+      EXPLAIN_ICON +
+      "<div><b>Periode " + fmtFull(start) + " – " + fmtFull(end) + ":</b> total perkiraan <b>" +
+      num.format(totalXgb) + " kunjungan</b> (" + avgDay.toFixed(1) + " per hari). Bulan <b>" + esc(last.label) +
+      "</b> menyerap <b>" + num.format(last.xgb) + " kunjungan (" + share + "%)</b> karena periode baru dimulai di akhir September. " +
+      "Semua angka di halaman ini adalah <b>perkiraan</b> untuk menyiapkan tenaga dan antrean, bukan angka pasti.</div>";
+
+    const cards = [
+      {
+        accent: C.xgb, label: "Total 30 Hari", value: num.format(totalXgb), unit: "kunjungan",
+        hint: "XGBoost · Ridge <b>" + num.format(totalRidge) + "</b> · KNN <b>" + num.format(totalKnn) + "</b>",
+      },
+      {
+        accent: C.normal, label: "Rata-rata per Hari", value: avgDay.toFixed(1), unit: "pasien",
+        hint: "Hari kerja <b>" + mean(wk.map((d) => d.xgboost)).toFixed(1) +
+          "</b> · akhir pekan <b>" + mean(we.map((d) => d.xgboost)).toFixed(1) + "</b>",
+      },
+      {
+        accent: C.ridge, label: "Hari Terpadat", value: peak.xgboost, unit: "pasien",
+        hint: fmtFull(peak.date) + " · " + esc(peak.day) + " · status <b>" + esc(peak.status) + "</b>",
+      },
+      {
+        accent: C.low, label: "Hari Tersepi", value: low.xgboost, unit: "pasien",
+        hint: fmtFull(low.date) + " · " + esc(low.day) + " · status <b>" + esc(low.status) + "</b>",
+      },
+    ];
+    document.getElementById("forecastKpis").innerHTML = cards.map(kpiCard).join("");
+  }
+
+  function renderMonthRecap() {
+    const groups = monthGroups();
+    const ridgeDiff = (((totalRidge - totalXgb) / totalXgb) * 100).toFixed(1);
+    const knnDiff = (((totalKnn - totalXgb) / totalXgb) * 100).toFixed(1);
+
+    const rows = groups.map(
+      (g) =>
+        '<tr class="' + ROW + '">' +
+        '<td class="' + TD + ' font-semibold">' + esc(g.label) + "</td>" +
+        '<td class="' + TD + ' text-right">' + g.days + "</td>" +
+        '<td class="' + TD + ' text-right font-bold">' + num.format(g.xgb) + "</td>" +
+        '<td class="' + TD + ' text-right">' + g.avg.toFixed(1) + "</td>" +
+        '<td class="' + TD + ' text-right text-muted">' + num.format(g.ridge) + "</td>" +
+        '<td class="' + TD + ' text-right text-muted">' + num.format(g.knn) + "</td></tr>"
+    );
+    rows.push(
+      '<tr class="bg-brand-wash font-bold">' +
+      '<td class="' + TD + '">Total ' + forecast.length + " hari</td>" +
+      '<td class="' + TD + ' text-right">' + forecast.length + "</td>" +
+      '<td class="' + TD + ' text-right">' + num.format(totalXgb) + "</td>" +
+      '<td class="' + TD + ' text-right">' + avgDay.toFixed(1) + "</td>" +
+      '<td class="' + TD + ' text-right">' + num.format(totalRidge) + "</td>" +
+      '<td class="' + TD + ' text-right">' + num.format(totalKnn) + "</td></tr>"
+    );
+    document.getElementById("monthRecapBody").innerHTML = rows.join("");
+    document.getElementById("monthRecapRange").textContent =
+      fmtShort(forecast[0].date) + " – " + fmtFull(forecast[forecast.length - 1].date);
+
+    const small = groups.filter((g) => g.days === 1);
+    document.getElementById("monthRecapNote").innerHTML =
+      EXPLAIN_ICON +
+      "<div><b>Cara membaca:</b> baris <b>Total " + forecast.length + " hari</b> adalah jumlah seluruh prediksi (<b>" +
+      num.format(totalXgb) + " kunjungan</b>). Bulan <b>" + esc(groups[groups.length - 1].label) + "</b> memuat <b>" +
+      num.format(groups[groups.length - 1].xgb) + "</b> kunjungan, sedangkan <b>" +
+      esc(small.length ? small[0].label : "—") + "</b> hanya <b>" + (small.length ? small[0].days : 0) +
+      " hari</b>, jadi rata-ratanya belum bisa dibandingkan langsung. Kolom <b>Ridge</b> dan <b>KNN</b> adalah pembanding: totalnya " +
+      "<b>" + ridgeDiff + "%</b> dan <b>" + knnDiff + "%</b> lebih tinggi dari XGBoost.</div>";
+  }
+
+  function renderForecastCalendar() {
+    const wash = { Rendah: "#e6f8f0", Normal: "#e8effd", Tinggi: "#fdeaea" };
+    const line = { Rendah: "#0e9f6e", Normal: "#2563eb", Tinggi: "#dc2626" };
+    const first = dateParts(forecast[0].date);
+    const jsDow = new Date(Date.UTC(first.y, first.m - 1, first.d)).getUTCDay();
+    const offset = (jsDow + 6) % 7; // Senin = 0
+    const empty = '<div class="rounded-lg border border-dashed border-line-soft"></div>';
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push(empty);
+    forecast.forEach((d) => {
+      const col = line[d.status] || C.xgb;
+      cells.push(
+        '<div class="rounded-lg border px-1.5 py-1.5 text-center" style="background:' + (wash[d.status] || "#f6f9fb") +
+        ";border-color:" + col + '55" title="' + esc(fmtFull(d.date) + " (" + d.day + ") · " + d.xgboost + " pasien · " + d.status) + '">' +
+        '<div class="flex items-baseline justify-between text-[0.6rem] font-semibold" style="color:' + col + '">' +
+        "<span>" + dateParts(d.date).d + '</span><span class="opacity-70">' + esc(d.day.slice(0, 3)) + "</span></div>" +
+        '<div class="text-[1.02rem] font-bold leading-tight tabular-nums" style="color:' + col + '">' + d.xgboost + "</div></div>"
+      );
+    });
+    while (cells.length % 7 !== 0) cells.push(empty);
+    document.getElementById("calendarGrid").innerHTML = cells.join("");
+
+    document.getElementById("calendarLegend").innerHTML = ["Rendah", "Normal", "Tinggi"]
+      .map(
+        (k) =>
+          '<span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style="background:' +
+          STATUS_COLOR[k] + '"></i>' + k + ' <span class="font-normal text-muted">(' +
+          (k === "Rendah" ? "≤ " + thresholds.p30 : k === "Tinggi" ? "> " + thresholds.p75 : thresholds.p30 + 1 + "–" + thresholds.p75) +
+          " pasien)</span></span>"
+      )
+      .join("");
+
+    const hasHigh = forecast.some((d) => d.status === "Tinggi");
+    const peak = forecast.reduce((a, b) => (b.xgboost > a.xgboost ? b : a));
+    document.getElementById("calendarNote").innerHTML =
+      EXPLAIN_ICON +
+      "<div><b>Cara membaca:</b> setiap kotak adalah satu hari; angka besar = perkiraan jumlah pasien, warna = status kepadatan. " +
+      "<b style=\"color:#0e9f6e\">Hijau</b> = sepi (petugas standar cukup), <b style=\"color:#2563eb\">biru</b> = normal, " +
+      "<b style=\"color:#dc2626\">merah</b> = perlu tambahan tenaga. Pada periode ini " +
+      (hasHigh ? "ada hari berstatus <b>Tinggi</b>." : "<b>tidak ada hari berstatus Tinggi</b>") +
+      "; puncaknya <b>" + fmtFull(peak.date) + " (" + peak.xgboost + " pasien)</b>, masih di bawah ambang " +
+      (thresholds.p75 + 1) + " pasien.</div>";
+  }
+
+  function renderBusyDays() {
+    const sorted = forecast.slice().sort((a, b) => b.xgboost - a.xgboost || (a.date < b.date ? -1 : 1));
+    const top = sorted.slice(0, 5);
+    const low = sorted[sorted.length - 1];
+    document.getElementById("busyDays").innerHTML = top
+      .map(
+        (d, i) =>
+          '<div class="flex items-center gap-3 rounded-[10px] border border-line-soft bg-surface-2 px-3 py-2">' +
+          '<span class="grid h-6 w-6 flex-none place-items-center rounded-full bg-brand-wash text-[0.72rem] font-bold text-brand-deep">' + (i + 1) + "</span>" +
+          '<div class="min-w-0 flex-1"><div class="truncate text-[0.84rem] font-semibold">' + fmtFull(d.date) + "</div>" +
+          '<div class="text-[0.72rem] text-muted">' + esc(d.day) + " · " + (d.weekend ? "akhir pekan" : "hari kerja") + "</div></div>" +
+          '<span class="whitespace-nowrap text-[1rem] font-bold tabular-nums">' + d.xgboost +
+          '<small class="ml-0.5 text-[0.68rem] font-medium text-muted">pasien</small></span>' +
+          '<span class="flex-none">' + pill(d.status, d.status) + "</span></div>"
+      )
+      .join("");
+
+    const freq = {};
+    top.forEach((d) => { freq[d.day] = (freq[d.day] || 0) + 1; });
+    const busiestDay = Object.keys(freq).sort((a, b) => freq[b] - freq[a])[0];
+    document.getElementById("busyNote").innerHTML =
+      EXPLAIN_ICON +
+      "<div><b>Saran:</b> siapkan tenaga dan antrean ekstra pada hari-hari di atas — puncaknya <b>" +
+      fmtFull(top[0].date) + " (" + top[0].day + ", " + top[0].xgboost + " pasien)</b>, dan sebagian besar jatuh pada hari <b>" +
+      esc(busiestDay) + "</b>. Hari tersepi <b>" + fmtFull(low.date) + " (" + low.xgboost + " pasien, " + esc(low.day) +
+      ")</b> — waktu yang cocok untuk administrasi, pelatihan, atau cuti petugas.</div>";
   }
 
   /* ---------- History (bulanan / 7 hari / harian) ---------- */
@@ -856,6 +1031,10 @@
   renderModels();
   renderTableFilter();
   renderTable();
+  renderForecastSummary();
+  renderMonthRecap();
+  renderForecastCalendar();
+  renderBusyDays();
   renderHistoStats();
   renderHistoMode();
   drawHisto();
