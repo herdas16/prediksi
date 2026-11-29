@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSS Prediksi Kunjungan Rawat Jalan · Non-Kode Z</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+          </svg>
+        </span>
+        <div class="brand__text">
+          <h1>DSS Prediksi Kunjungan Rawat Jalan</h1>
+          <p>Non-Kode Z · Horizon 30 Hari · Rawat Jalan (PTD = 2)</p>
+        </div>
+      </div>
+      <div class="topbar__meta" id="topbarMeta"></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navigasi halaman">
+    <div class="nav__inner">
+      <a href="#/ringkasan">Ringkasan</a>
+      <a href="#/prediksi">Prediksi 30 Hari</a>
+      <a href="#/data-mentah">Data Mentah</a>
+      <a href="#/data-proses">Data Proses</a>
+      <div class="nav__group">
+        <button type="button" class="nav__toggle" id="navPembahasan" aria-haspopup="true" aria-expanded="false">Pembahasan ▾</button>
+        <div class="nav__menu" id="navPembahasanMenu" role="menu">
+          <a href="#/pembahasan/xgboost" role="menuitem"><b>XGBoost</b><span>Model utama</span></a>
+          <a href="#/pembahasan/ridge" role="menuitem"><b>Ridge Regression</b><span>Pembanding linear</span></a>
+          <a href="#/pembahasan/knn" role="menuitem"><b>KNN</b><span>Pembanding berbasis jarak</span></a>
+        </div>
+      </div>
+      <a href="#/historis">Data Historis</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <!-- ============================ RINGKASAN ============================ -->
+    <section class="view" data-view="ringkasan">
+      <div class="section__head">
+        <h2>Ringkasan Operasional</h2>
+        <p class="section__sub">Pertanyaan kunci: berapa volume kunjungan bulan depan, dan seberapa padat layanan?</p>
+      </div>
+      <div class="explain">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+        <div>Angka di atas adalah <b>perkiraan jumlah kunjungan pasien rawat jalan</b> untuk 30 hari ke depan, di luar kunjungan kontrol rutin (kode Z). Perkiraan dibuat dari pola kunjungan Januari–September 2026, jadi sifatnya <b>gambaran, bukan angka pasti</b>.</div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Proyeksi Kunjungan 30 Hari ke Depan</h3>
+            <p class="card__sub" id="forecastRange"></p>
+          </div>
+          <div class="legend" id="forecastLegend" role="group" aria-label="Tampilkan/sembunyikan model"></div>
+        </div>
+        <div class="chart" id="forecastChart" role="img" aria-label="Grafik garis prediksi tiga model"></div>
+        <div class="explain explain--tight">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <div><b>Cara membaca:</b> setiap titik = perkiraan jumlah pasien pada hari itu. Garis <b>XGBoost</b> adalah model utama (paling akurat). Kotak abu = akhir pekan, yang biasanya lebih sepi. Semakin tinggi garis, semakin banyak tenaga yang perlu disiapkan.</div>
+        </div>
+        <p class="chart__note">Tip: klik nama model pada legenda untuk menampilkan atau menyembunyikan garisnya.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h3>Distribusi Status Kepadatan</h3>
+              <p class="card__sub">Berdasarkan prediksi XGBoost (model utama)</p>
+            </div>
+          </div>
+          <div class="explain explain--tight">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <div><b>Arti warna:</b> <b>Rendah</b> = hari sepi, petugas standar cukup. <b>Normal</b> = seperti hari biasa. <b>Tinggi</b> = perlu tambahan tenaga/dokter agar antrean tidak menumpuk. Angka “hr” = jumlah hari.</div>
+          </div>
+          <div class="density" id="density"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h3>Perbandingan Model</h3>
+              <p class="card__sub">Hold-out 30 hari terakhir · MAE &amp; RMSE (pasien/hari, makin kecil makin baik)</p>
+            </div>
+          </div>
+          <div class="explain explain--tight">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+            <div><b>Arti angka:</b> <b>MAE</b> = rata-rata selisih prediksi dengan kenyataan. Contoh MAE 4,4 berarti prediksi meleset <b>±4 pasien per hari</b>. Semakin kecil nilainya, semakin akurat modelnya. <b>RMSE</b> mirip, tapi lebih menghukum kesalahan besar.</div>
+          </div>
+          <div class="models" id="modelBars"></div>
+          <p class="chart__note" id="bestNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PREDIKSI 30 HARI ============================ -->
+    <section class="view" data-view="prediksi">
+      <div class="section__head">
+        <h2>Prediksi Harian — 30 Hari</h2>
+        <p class="section__sub">Rincian angka prediksi tiap hari untuk tiga model</p>
+      </div>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Tabel Prediksi Harian</h3>
+            <p class="card__sub">Nilai bulat kunjungan per hari</p>
+          </div>
+          <div class="seg" id="tableFilter" role="group" aria-label="Filter status kepadatan"></div>
+        </div>
+        <div class="explain explain--tight">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <div><b>Cara pakai:</b> lihat tanggal dan angka prediksi pasiennya. Kolom <b>Status Kepadatan</b> memberi isyarat cepat: <b style="color:#0e9f6e">hijau</b> = sepi, <b style="color:#2563eb">biru</b> = normal, <b style="color:#dc2626">merah</b> = padat. Gunakan tombol filter untuk menyorot hari yang perlu perhatian.</div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Hari</th>
+                <th class="num">XGBoost</th>
+                <th class="num">Ridge</th>
+                <th class="num">KNN</th>
+                <th>Status Kepadatan</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DATA MENTAH ============================ -->
+    <section class="view" data-view="data-mentah">
+      <div class="section__head">
+        <h2>Data Mentah (Sebelum Diolah)</h2>
+        <p class="section__sub">Cuplikan file asli <span id="rawFileName">DataPasien_Jan-Okt.TXT</span> yang menjadi sumber prediksi</p>
+      </div>
+      <div class="explain">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+        <div>Ini adalah <b>data mentah</b> — baris-baris asli dari file ekspor E-Klaim, sebelum dibersihkan. Satu baris = satu episode kunjungan. Karena file aslinya sangat besar (±114 MB), hanya <b>cuplikan</b> yang ditampilkan. <b>Nama pasien, nomor rekam medis, dan nomor kartu sengaja disamarkan</b> demi privasi.</div>
+      </div>
+      <div class="stat-strip stat-strip--5" id="rawStats"></div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Cuplikan Baris Data Asli</h3>
+            <p class="card__sub" id="rawNote">—</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--raw">
+            <thead id="rawTableHead"></thead>
+            <tbody id="rawTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Daftar Kolom pada File</h3>
+            <p class="card__sub">Hanya sebagian kolom yang dipakai untuk prediksi (PTD, ADMISSION_DATE, DIAGLIST)</p>
+          </div>
+        </div>
+        <div class="chips" id="rawColumns"></div>
+      </div>
+    </section>
+
+    <!-- ============================ DATA PROSES ============================ -->
+    <section class="view" data-view="data-proses">
+      <div class="section__head">
+        <h2>Data yang Sudah Diolah</h2>
+        <p class="section__sub">Dari 74 ribu baris mentah menjadi deret kunjungan harian yang siap diprediksi</p>
+      </div>
+      <div class="explain">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+        <div>Data mentah <b>tidak langsung</b> dipakai. Ia dibersihkan lewat beberapa langkah agar menjadi <b>jumlah kunjungan per hari</b>. Langkah di bawah menunjukkan berapa banyak data yang tersisa di setiap tahap, lalu tabel menampilkan hasil akhirnya.</div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Alur Pengolahan Data</h3>
+            <p class="card__sub">Dari file mentah → deret harian non-kode Z</p>
+          </div>
+        </div>
+        <ol class="steps" id="processSteps"></ol>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Hasil Olahan: Kunjungan per Hari</h3>
+            <p class="card__sub" id="processSub">—</p>
+          </div>
+        </div>
+        <div class="table-wrap table-wrap--tall">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Hari</th>
+                <th class="num">Kunjungan</th>
+                <th>Jenis Hari</th>
+              </tr>
+            </thead>
+            <tbody id="processTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PEMBAHASAN (per model) ============================ -->
+    <section class="view" data-view="pembahasan">
+      <div id="pembahasanContent"></div>
+    </section>
+
+    <!-- ============================ DATA HISTORIS ============================ -->
+    <section class="view" data-view="historis">
+      <div class="section__head">
+        <h2>Pola Kunjungan Masa Lalu</h2>
+        <p class="section__sub">Dasar yang dipakai model untuk belajar sebelum memprediksi</p>
+      </div>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3>Data Historis Kunjungan Non-Z</h3>
+            <p class="card__sub" id="histoSub"></p>
+          </div>
+          <div class="seg" id="histoMode" role="group" aria-label="Tampilan grafik historis"></div>
+        </div>
+        <div class="explain">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <div>Grafik ini adalah <b>rekam jejak kunjungan pasien</b> yang dipakai model untuk belajar. Polanya naik-turun mengikuti hari: <b>Senin–Jumat lebih ramai</b>, sedangkan <b>Sabtu–Minggu jauh lebih sepi</b>. Pilih tampilan di kanan atas — <b>Per Bulan</b> menampilkan <b>total kunjungan tiap bulan</b> (paling mudah dibaca), <b>Rata-rata 7 Hari</b> untuk melihat arah tren, atau <b>Harian</b> untuk detail tiap hari.</div>
+        </div>
+        <div class="stat-strip" id="histoStats"></div>
+        <div class="chart" id="historyChart" role="img" aria-label="Grafik tren historis kunjungan"></div>
+        <div class="legend legend--static" id="histoLegend"></div>
+        <div id="histoRecap"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Sumber data: <strong id="footerSource">—</strong> · Cakupan: pasien rawat jalan non-kode Z ·
+        Model utama: XGBoost Regressor.
+      </p>
+      <p class="footer__muted" id="footerTime"></p>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

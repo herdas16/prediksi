@@ -1,0 +1,4 @@
+model,mae_pasien_per_hari,rmse_pasien_per_hari,is_best_model
+XGBoost,4.4,6.35,True
+Ridge Regression,5.33,6.94,False
+KNN,5.43,7.44,False

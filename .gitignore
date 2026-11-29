@@ -1,0 +1,20 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Raw data — file sangat besar (114 MB, melebihi batas GitHub) dan
+# berisi data pribadi pasien (nama, SEP, dll). Jangan di-commit.
+data/DataPasien_Jan-Okt.TXT
+data/*.TXT
+
+# Logs & temp
+*.log
+.ipynb_checkpoints/
