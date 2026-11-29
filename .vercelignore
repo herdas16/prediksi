@@ -1,0 +1,13 @@
+# Vercel hanya men-deploy dashboard statis di folder web/.
+# Semua bahan Python, data mentah, dan materi internal tidak perlu diunggah.
+.venv/
+venv/
+node_modules/
+data/
+output/
+docs/
+src/
+materi-hasil-prediksi/
+requirements.txt
+*.py
+.DS_Store

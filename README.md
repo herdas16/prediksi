@@ -61,3 +61,17 @@ Dashboard bersifat **statis** (HTML + JS, tanpa server aplikasi) dan **offline-s
    Lalu buka `http://127.0.0.1:8765/index.html`.
 
 > `web/styles.css` adalah file hasil build. Jangan mengeditnya langsung — ubah `web/tailwind.css` (atau utility class di `index.html` / `app.js`) lalu jalankan `npm run build:css`.
+
+## Deploy ke Vercel (situs statis)
+Repo ini berisi skrip Python (`src/`, `web/build_data.py`) dan `requirements.txt`, sehingga Vercel bisa salah mendeteksi proyek sebagai aplikasi Python (`PYTHON_ENTRYPOINT_NOT_FOUND`). Dua file berikut mengunci konfigurasi deploy:
+
+- **`vercel.json`** — `framework: null` (preset "Other"), `outputDirectory: "web"` (yang disajikan hanya isi `web/`), install command dilewati karena CSS sudah dibangun lokal.
+- **`.vercelignore`** — file Python, `data/`, `output/`, `docs/`, dan materi internal tidak ikut diunggah.
+
+Langkah deploy:
+1. Di dashboard Vercel: **Add New → Project → Import** repo `herdas16/prediksi`.
+2. Framework Preset biarkan **Other**; Build Command & Output Directory akan mengikuti `vercel.json` (jangan diisi manual).
+3. Klik **Deploy**. Situs tersaji di `/` dengan `web/index.html`.
+4. Setiap `git push` ke `main` otomatis memicu deploy ulang.
+
+> Jika sebelumnya project Vercel sudah terlanjur dibuat, buka **Settings → Build & Development Settings**, set Framework Preset = **Other**, kosongkan Build Command, dan set Output Directory = `web` (atau hapus project lalu import ulang agar `vercel.json` terbaca).
