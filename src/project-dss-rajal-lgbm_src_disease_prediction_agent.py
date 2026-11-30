@@ -4,9 +4,12 @@ Metode : LightGBM + Multi-Hot Encoding (DIAGLIST & PROCLIST)
 Input  : File lokal ekspor E-Klaim (data/DataPasien_Jan-Okt.TXT)
 Output :
   1. output/evaluasi_risiko_komorbid_lgbm.csv      (Bentuk A: Multi-Hot + LightGBM Classifier)
+                                                   -> kolom: roc_auc, f1_score, accuracy_persen,
+                                                      prevalensi_positif_persen
   2. output/prediksi_risiko_pasien_sample.csv      (Bentuk A: Skor probabilitas risiko per episode)
   3. output/prediksi_kelompok_penyakit_30d.csv     (Bentuk B: Proyeksi 30 hari kelompok ICD-10 dominan)
   4. output/ringkasan_dominasi_penyakit_30d.csv    (Bentuk B: Peringkat kelompok penyakit bulan depan)
+                                                   -> kolom: mae_uji_30d, mape_persen, r2_score
 """
 
 from pathlib import Path
@@ -14,8 +17,10 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier, LGBMRegressor
 from sklearn.metrics import (
+    accuracy_score,
     f1_score,
     mean_absolute_error,
+    r2_score,
     roc_auc_score,
 )
 from sklearn.model_selection import train_test_split
@@ -138,7 +143,7 @@ def load_clean_episodes(file_path: Path) -> pd.DataFrame:
     if "SEP" in df.columns:
         df = df.drop_duplicates(subset=["SEP"]).copy()
 
-    # Anonimisasi langsung di memori
+    # Anonimisasi langsung di memori (Zero-PII: PII dibuang sebelum disimpan)
     pii_cols = ["NAMA_PASIEN", "MRN", "NOKARTU", "SEP"]
     df = df.drop(columns=[c for c in pii_cols if c in df.columns])
 
@@ -233,6 +238,8 @@ def run_comorbidity_risk_model(df: pd.DataFrame) -> None:
 
     auc = float(roc_auc_score(y_test, y_prob))
     f1 = float(f1_score(y_test, y_pred, zero_division=0))
+    acc = float(accuracy_score(y_test, y_pred))
+    acc_persen = round(acc * 100, 2)  # format persen 2 desimal, mis. 84.50
 
     eval_out = pd.DataFrame([{
         "model": "LightGBM + Multi-Hot Encoding",
@@ -240,6 +247,7 @@ def run_comorbidity_risk_model(df: pd.DataFrame) -> None:
         "jumlah_fitur_multihot": X_multihot.shape[1],
         "roc_auc": round(auc, 4),
         "f1_score": round(f1, 4),
+        "accuracy_persen": acc_persen,
         "prevalensi_positif_persen": round(float(y.mean() * 100), 2),
     }])
     eval_path = OUTPUT_DIR / "evaluasi_risiko_komorbid_lgbm.csv"
@@ -257,6 +265,7 @@ def run_comorbidity_risk_model(df: pd.DataFrame) -> None:
     sample_out.to_csv(sample_path, index=False)
 
     print(f"[OK] ROC-AUC Risiko Komorbid : {auc:.4f} | F1-Score: {f1:.4f}")
+    print(f"[OK] Akurasi (persen)        : {acc_persen:.2f}%")
     print(f"[OK] Tersimpan: {eval_path.name} & {sample_path.name}")
 
 
@@ -308,6 +317,28 @@ def run_dominant_disease_group_forecast(df: pd.DataFrame) -> None:
         test_pred = np.clip(np.round(model_eval.predict(test_df[feature_cols])), 0, None)
         mae_grp = float(mean_absolute_error(test_df["visits"], test_pred))
 
+        # MAPE dihitung hanya pada hari dengan kunjungan aktual > 0 agar
+        # terhindar dari pembagian nol (actual = 0 -> persentase tak terdefinisi)
+        mask_pos = test_df["visits"] > 0
+        if mask_pos.any():
+            mape_grp = float(
+                np.mean(
+                    np.abs(
+                        (test_df.loc[mask_pos, "visits"] - test_pred[mask_pos.values])
+                        / test_df.loc[mask_pos, "visits"]
+                    )
+                )
+                * 100
+            )
+        else:
+            mape_grp = float("nan")
+
+        r2_grp = (
+            float(r2_score(test_df["visits"], test_pred))
+            if len(test_df) >= 2
+            else float("nan")
+        )
+
         model_full = LGBMRegressor(
             n_estimators=100,
             learning_rate=0.05,
@@ -348,7 +379,13 @@ def run_dominant_disease_group_forecast(df: pd.DataFrame) -> None:
             "total_prediksi_30_hari": total_30d,
             "rata_rata_harian": round(total_30d / HORIZON, 2),
             "mae_uji_30d": round(mae_grp, 2),
+            "mape_persen": round(mape_grp, 2) if np.isfinite(mape_grp) else "",
+            "r2_score": round(r2_grp, 4) if np.isfinite(r2_grp) else "",
         })
+
+        mape_txt = f"{mape_grp:.2f}%" if np.isfinite(mape_grp) else "n/a (tidak ada hari dengan kunjungan > 0)"
+        r2_txt = f"{r2_grp:.4f}" if np.isfinite(r2_grp) else "n/a (sampel uji < 2 hari)"
+        print(f"[OK] {grp}: MAE uji 30d={mae_grp:.2f} | MAPE={mape_txt} | R2={r2_txt}")
 
     if not summary_rows:
         print("[WARN] Rentang hari historis belum mencukupi untuk proyeksi kelompok penyakit 30 hari.")

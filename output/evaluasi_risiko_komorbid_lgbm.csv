@@ -1,2 +1,2 @@
-model,target_prefix,jumlah_fitur_multihot,roc_auc,f1_score,prevalensi_positif_persen
-LightGBM + Multi-Hot Encoding,"N18,I50,I25,I10,E11",50,0.8463,0.2222,3.32
+model,target_prefix,jumlah_fitur_multihot,roc_auc,f1_score,accuracy_persen,prevalensi_positif_persen
+LightGBM + Multi-Hot Encoding,"N18,I50,I25,I10,E11",50,0.8463,0.2222,84.82,3.32

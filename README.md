@@ -16,6 +16,7 @@ project-dss-rajal/
 │   └── DataPasien_Jan-Okt.TXT        # Taruh file TXT ekspor E-Klaim Anda di sini
 ├── src/
 │   ├── predict_outpatient_30d.py     # Modul 1: volume kunjungan harian (XGBoost, Ridge, KNN)
+│   ├── disease_prediction_agent.py
 │   └── project-dss-rajal-lgbm_src_disease_prediction_agent.py
 │                                      # Modul 2: risiko komorbid & kelompok penyakit (LightGBM)
 ├── output/                           # Hasil agregasi, prediksi & evaluasi (CSV)
@@ -66,7 +67,7 @@ Jalankan setelah pipeline Modul 1:
 
 ```bash
 pip install -r requirements.txt      # sudah termasuk lightgbm
-python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py
+python src/disease_prediction_agent.py
 ```
 
 Output yang dihasilkan:

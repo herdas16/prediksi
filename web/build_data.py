@@ -186,6 +186,7 @@ def build_module2() -> dict:
             "features": as_int(ev.get("jumlah_fitur_multihot")),
             "rocAuc": round(as_float(ev.get("roc_auc")), 4),
             "f1": round(as_float(ev.get("f1_score")), 4),
+            "accuracy": round(as_float(ev.get("accuracy_persen")), 2),
             "prevalence": round(as_float(ev.get("prevalensi_positif_persen")), 2),
             "total": len(risk_sample),
             "categories": categories,
@@ -213,6 +214,8 @@ def build_module2() -> dict:
                 "total": as_int(row.get("total_prediksi_30_hari")),
                 "avg": round(as_float(row.get("rata_rata_harian")), 2),
                 "mae": round(as_float(row.get("mae_uji_30d")), 2),
+                "mape": round(as_float(row.get("mape_persen")), 2) if row.get("mape_persen") else None,
+                "r2": round(as_float(row.get("r2_score")), 4) if row.get("r2_score") else None,
                 "rank": as_int(row.get("peringkat_dominasi")),
             }
             for row in disease_summary
