@@ -1715,7 +1715,7 @@
         '<span class="rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 text-[0.72rem] font-semibold text-brand-deep">' + num.format(risk.total) + " episode uji</span></div>" +
         '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
         "<div><b>Artinya:</b> bagian ini memperkirakan kemungkinan seorang pasien mengalami <b>komplikasi atau diagnosis penyerta</b> (komorbid), berdasarkan diagnosis utama dan tindakan medisnya. Skor <b>tinggi bukan vonis</b> — ini sinyal agar pasien diperiksa lebih lanjut. Model belajar dari diagnosis yang memang muncul bersamaan pada data historis.</div></div>" +
-        '<div class="mt-3.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-3.5 max-[980px]:grid-cols-1">' +
+        '<div class="mt-3.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-[18px] max-[980px]:grid-cols-1">' +
         '<div class="rounded-xl border border-line-soft bg-surface-2 p-4">' +
         '<h4 class="text-[0.92rem] font-semibold">Sebaran Kategori Risiko</h4>' +
         '<p class="mt-0.5 text-[0.74rem] text-muted">Dari ' + num.format(risk.total) + " episode yang diuji</p>" +
@@ -1773,7 +1773,7 @@
       '<p class="mt-1 text-sm text-muted">Hasil LightGBM + Multi-Hot Encoding: siapa yang perlu diwaspadai, dan penyakit apa yang akan dominan 30 hari ke depan</p></div>' +
       '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
       "<div>Halaman ini <b>melengkapi</b> Prediksi 30 Hari. Halaman sebelumnya menjawab <b>berapa banyak</b> pasien yang akan datang; halaman ini menjawab <b>siapa yang berisiko</b> mengalami komplikasi dan <b>kelompok penyakit apa</b> yang akan paling banyak datang. Sumbernya sama: kunjungan rawat jalan non-kode Z.</div></div>" +
-      '<div class="grid grid-cols-4 gap-3.5 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1">' + kpis.map(kpiCard).join("") + "</div>" +
+      '<div class="grid grid-cols-4 gap-[18px] max-[980px]:grid-cols-2 max-[620px]:grid-cols-1">' + kpis.map(kpiCard).join("") + "</div>" +
       riskHtml + diseaseHtml + closing;
 
     if (disease) {
