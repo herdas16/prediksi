@@ -60,6 +60,7 @@
     Rendah: "text-low bg-low-wash",
     Normal: "text-normal bg-normal-wash",
     Tinggi: "text-high bg-high-wash",
+    Sedang: "text-[#b45309] bg-[#fdf1e0]",
   };
   const DENSITY_GRAD = {
     Rendah: "linear-gradient(90deg,#12b886,#0e9f6e)",
@@ -125,6 +126,7 @@
   const historical = DATA.historical;
   const evaluation = DATA.evaluation || [];
   const raw = DATA.raw || {};
+  const module2 = DATA.module2 || null;
   const thresholds = DATA.thresholds || { p30: 0, p75: 0 };
   const best = evaluation.find((e) => e.best) || evaluation[0] || { model: "—", mae: 0 };
 
@@ -878,6 +880,7 @@
   }
 
   function renderPembahasan(modelKey) {
+    if (modelKey === "lightgbm") { renderPembahasanLGBM(); return; }
     const key = MODEL_META[modelKey] ? modelKey : "xgboost";
     const meta = MODEL_META[key];
     const arr = forecast.map((d) => ({ date: d.date, day: d.day, weekend: d.weekend, value: d[key], status: statusOf(d[key]) }));
@@ -962,6 +965,537 @@
     renderModelChart("pbChart", arr, meta);
   }
 
+  /* ---------- Pembahasan Modul 2: LightGBM + Multi-Hot Encoding ---------- */
+  function statBox(label, value, unit, hint) {
+    return (
+      '<div class="' + STAT + '">' +
+      '<div class="' + STAT_LABEL + '">' + label + "</div>" +
+      '<div class="' + STAT_VALUE + '">' + value +
+      (unit ? '<small class="' + STAT_SMALL + '">' + unit + "</small>" : "") +
+      "</div>" +
+      '<div class="' + STAT_HINT + '">' + hint + "</div></div>"
+    );
+  }
+
+  function renderPembahasanLGBM() {
+    const accent = "#7c3aed";
+    const risk = module2 && module2.risk;
+    const disease = module2 && module2.disease;
+    const host = document.getElementById("pembahasanContent");
+    if (!host) return;
+
+    const header =
+      '<div class="mb-3.5">' +
+        '<h2 class="flex items-center gap-2.5 text-[1.25rem] font-semibold"><i class="h-3 w-3 rounded-full" style="background:' + accent + '"></i> Pembahasan Model — LightGBM + Multi-Hot Encoding</h2>' +
+        '<p class="mt-1 text-sm text-muted">Modul 2 · gradient boosting untuk risiko komorbid (classifier) &amp; proyeksi kelompok penyakit 30 hari (regressor)</p>' +
+      "</div>";
+
+    if (!risk && !disease) {
+      host.innerHTML =
+        header +
+        '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+      return;
+    }
+
+    const cats = (risk && risk.categories) || {};
+    const cRendah = cats.Rendah || 0;
+    const cSedang = cats.Sedang || 0;
+    const cTinggi = cats.Tinggi || 0;
+    const maxCat = Math.max(1, cRendah, cSedang, cTinggi);
+    const distribution = risk
+      ? ["Rendah", "Sedang", "Tinggi"].map((k) => riskBarRow(k, cats[k] || 0, risk.total, maxCat)).join("")
+      : "";
+
+    const groups = (disease && disease.groups) || [];
+    const dTotal = disease ? disease.total : 0;
+    const dDays = disease ? disease.days || 30 : 30;
+    const topGroup = groups[0] || { name: "—", total: 0, avg: 0, mae: 0 };
+    const topShare = dTotal ? dec((topGroup.total / dTotal) * 100, 1) : "0,0";
+    const coverage = disease && totalXgb ? dec((dTotal / totalXgb) * 100, 1) : "0,0";
+    const maeMin = groups.length ? Math.min.apply(null, groups.map((g) => g.mae)) : 0;
+    const maeMax = groups.length ? Math.max.apply(null, groups.map((g) => g.mae)) : 0;
+    const maeMinGroup = groups.find((g) => g.mae === maeMin);
+    const maeMaxGroup = groups.find((g) => g.mae === maeMax);
+    const shortName = (n) => String(n).split(" (")[0];
+
+    /* Kartu statistik (mengikuti format 5 kartu halaman model) */
+    const stats = [];
+    if (disease) {
+      stats.push(statBox("Total 30 Hari", num.format(dTotal), "pasien", groups.length + " kelompok · " + dDays + " hari"));
+      stats.push(statBox("Rata-rata / Hari", dec(dTotal / dDays, 1), "pasien", "Seluruh kelompok penyakit"));
+    }
+    if (risk) {
+      stats.push(statBox("ROC-AUC", dec(risk.rocAuc * 100, 1), "%", "Kemampuan memisahkan pasien berisiko"));
+      stats.push(statBox("Prevalensi Komorbid", dec(risk.prevalence, 2), "%", "F1 " + dec(risk.f1, 2) + " · kelas positif langka"));
+      stats.push(statBox("Episode Uji", num.format(risk.total), "episode", risk.features + " fitur multi-hot"));
+    }
+
+    /* Penjelasan hasil */
+    const paras = [];
+    if (risk) {
+      paras.push(
+        "Model ini punya dua peran. <b>Bentuk A</b> memperkirakan kemungkinan seorang pasien rawat jalan mengalami " +
+        "<b>komorbid</b> — diagnosis penyerta kronis — dari diagnosis utama dan tindakan yang tercatat. Target komorbid yang " +
+        "dipelajari: <b>" + esc((risk.targets || []).join(" · ")) + "</b>. Dari <b>" + num.format(risk.total) + " episode uji</b>, " +
+        "model menandai <b>" + num.format(cRendah) + "</b> berisiko Rendah, <b>" + num.format(cSedang) + "</b> Sedang, dan " +
+        "<b>" + num.format(cTinggi) + "</b> Tinggi (" + pct(risk.total ? cTinggi / risk.total : 0) + ")."
+      );
+      paras.push(
+        "Kemampuan memisahkan pasien berisiko diukur dengan <b>ROC-AUC " + dec(risk.rocAuc * 100, 1) + "%</b> — jauh di atas " +
+        "tebakan acak (50%) dan tergolong baik. <b>F1-Score " + dec(risk.f1, 2) + "</b> terlihat rendah, tetapi wajar: hanya " +
+        "<b>" + dec(risk.prevalence, 2) + "%</b> episode yang benar-benar punya komorbid target, sehingga model jarang " +
+        "mendapat contoh positif. Untuk skrining gunakan ROC-AUC dan skor probabilitas, bukan akurasi mentah."
+      );
+      if ((risk.top || []).length) {
+        const tops = risk.top;
+        const countLetter = (ch) => tops.filter((t) => String(t.diag).charAt(0) === ch).length;
+        const lo = Math.round(tops[tops.length - 1].probability * 1000) / 10;
+        const hi = Math.round(tops[0].probability * 1000) / 10;
+        paras.push(
+          "Polanya masuk akal secara klinis. Dari <b>" + tops.length + " episode berskor tertinggi</b> (" + dec(lo, 1) + "%–" + dec(hi, 1) + "%), " +
+          "<b>" + countLetter("E") + "</b> diawali kode <b>E</b> (didominasi diabetes tipe 2, E11), " +
+          "<b>" + countLetter("I") + "</b> kode <b>I</b> (hipertensi &amp; jantung, I10–I12/I50), " +
+          "<b>" + countLetter("N") + "</b> kode <b>N</b> (ginjal, N18/N93), " +
+          "<b>" + countLetter("R") + "</b> kode <b>R</b> (gejala umum), dan <b>" + countLetter("J") + "</b> kode <b>J</b> (saluran napas). " +
+          "Ini menandakan model menangkap pola komorbid kronis yang memang sering berjalan bersama — diabetes, hipertensi, serta gangguan jantung/ginjal."
+        );
+      }
+    }
+    if (disease && groups.length) {
+      const runner = groups.slice(1, 5).map((g) => esc(shortName(g.name)) + " " + num.format(g.total)).join(", ");
+      paras.push(
+        "<b>Bentuk B</b> memproyeksikan volume tiap kelompok ICD-10 untuk <b>" + dDays + " hari</b> (" +
+        (disease.start ? fmtFull(disease.start) : "—") + " – " + (disease.end ? fmtFull(disease.end) : "—") +
+        ") memakai satu model regresi per kelompok. Hasilnya <b>" + num.format(dTotal) + " pasien</b>, dipimpin " +
+        "<b>" + esc(shortName(topGroup.name)) + " — " + num.format(topGroup.total) + " pasien (" + topShare + "%, rata-rata " +
+        dec(topGroup.avg, 2) + "/hari)</b>, lalu " + runner + "."
+      );
+      paras.push(
+        "Galat uji (MAE) berkisar <b>" + dec(maeMin, 2) + "–" + dec(maeMax, 2) + " pasien/hari</b>. Paling kecil pada <b>" +
+        esc(shortName(maeMinGroup.name)) + " (" + dec(maeMin, 2) + ")</b> yang polanya relatif stabil, paling besar pada <b>" +
+        esc(shortName(maeMaxGroup.name)) + " (" + dec(maeMax, 2) + ")</b> yang volume hariannya paling fluktuatif. Kedelapan kelompok ini " +
+        "menyerap <b>" + coverage + "%</b> dari total kunjungan yang diprediksi Modul 1; sisanya tersebar di kelompok lain yang belum dipantau."
+      );
+      paras.push(
+        "Karena Bentuk B dihitung <b>rekursif</b> — prediksi hari ini dipakai sebagai lag hari berikutnya — makin jauh tanggalnya makin lebar " +
+        "ketidakpastiannya. Angka ini paling tepat dibaca sebagai <b>arah dan prioritas</b> (poli, obat, dan spesialis mana yang perlu disiapkan), " +
+        "bukan target harian yang kaku."
+      );
+    }
+    paras.push(
+      "Batasan yang perlu diingat: data E-Klaim bersifat <b>pascakunjungan</b> (kode ICD diisi setelah layanan), model tidak memakai kalender " +
+      "hari libur nasional maupun jadwal shift, dan skor risiko <b>bukan vonis diagnosis</b>. Semua angka adalah perkiraan dari pola " +
+      "Januari–September 2026 yang perlu divalidasi ulang secara berkala."
+    );
+
+    const narrativeCard =
+      '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Penjelasan Hasil</h3>' +
+      '<p class="' + SUB + '">Apa arti angka dari kedua bentuk prediksi?</p></div></div>' +
+      '<div class="text-[0.86rem] leading-relaxed text-ink-soft [&_b]:text-ink">' +
+      paras.map((p) => '<p class="mb-2.5 last:mb-0">' + p + "</p>").join("") +
+      "</div></div>";
+
+    const distCard = risk
+      ? '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Sebaran Kategori Risiko Komorbid</h3>' +
+        '<p class="' + SUB + '">LightGBM Classifier · ' + num.format(risk.total) + " episode uji</p></div></div>" +
+        '<div class="grid gap-3">' + distribution + "</div>" +
+        '<p class="mt-3 text-[0.72rem] text-muted">Ambang: <b>Rendah</b> &lt; 40% · <b>Sedang</b> 40–69% · <b>Tinggi</b> ≥ 70%. ' +
+        "Hanya <b>" + pct(risk.total ? cTinggi / risk.total : 0) + "</b> episode yang masuk kategori Tinggi.</p></div>"
+      : "";
+
+    const twoCol =
+      '<div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-[18px] max-[980px]:grid-cols-1">' +
+      narrativeCard + distCard +
+      "</div>";
+
+    const chartCard = disease
+      ? '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Grafik Proyeksi 30 Hari — Kelompok Penyakit</h3>' +
+        '<p class="' + SUB + '">' + (disease.start ? fmtFull(disease.start) + " – " + fmtFull(disease.end) : "30 hari") +
+        " · titik = perkiraan pasien/hari · kotak abu = akhir pekan</p></div></div>" +
+        '<div class="' + CHART + '" id="pbLgbmChart" role="img" aria-label="Grafik proyeksi harian kelompok penyakit"></div>' +
+        '<div class="legend mt-2.5 flex flex-wrap gap-1.5" id="pbLgbmLegend" role="group" aria-label="Tampilkan/sembunyikan kelompok penyakit"></div>' +
+        '<p class="mt-2 text-[0.75rem] text-muted">Empat kelompok teratas ditampilkan; klik nama kelompok pada legenda untuk menyembunyikan/menampilkan garisnya.</p>' +
+        '<div class="mt-2.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">' + EXPLAIN_ICON +
+        "<div><b>Cara membaca:</b> setiap garis = satu kelompok penyakit; tinggi garis = perkiraan jumlah pasien pada hari itu. <b>" +
+        esc(shortName(topGroup.name)) + "</b> memimpin dengan <b>" + num.format(topGroup.total) + " pasien (" + topShare +
+        "% dari 8 kelompok)</b>. Karena proyeksi bersifat rekursif, makin jauh tanggalnya makin lebar ketidakpastiannya.</div></div></div>"
+      : "";
+
+    const groupRows = groups
+      .map((g, i) => {
+        const share = dTotal ? (g.total / dTotal) * 100 : 0;
+        return (
+          '<tr class="' + ROW + '">' +
+          '<td class="' + TD + ' text-muted">' + (g.rank || i + 1) + "</td>" +
+          '<td class="' + TD + ' font-semibold">' + esc(g.name) + "</td>" +
+          '<td class="' + TD + ' text-right font-bold">' + num.format(g.total) + "</td>" +
+          '<td class="' + TD + ' text-right">' + dec(g.avg, 2) + "</td>" +
+          '<td class="' + TD + ' text-right">' + dec(g.mae, 2) + "</td>" +
+          '<td class="' + TD + ' text-right">' + dec(share, 1) + "%</td></tr>"
+        );
+      })
+      .join("");
+
+    const groupTableCard = disease
+      ? '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Tabel Peringkat Kelompok Penyakit — 30 Hari</h3>' +
+        '<p class="' + SUB + '">' + (disease.start ? fmtFull(disease.start) + " – " + fmtFull(disease.end) : "30 hari") +
+        " · diurutkan dari total prediksi terbesar</p></div></div>" +
+        '<div class="max-h-[420px] overflow-auto rounded-[10px] border border-line"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead><tr>' +
+        '<th class="' + TH + '">#</th><th class="' + TH + '">Kelompok ICD-10</th><th class="' + TH + ' text-right">Total</th>' +
+        '<th class="' + TH + ' text-right">Rata-rata/hari</th><th class="' + TH + ' text-right">MAE uji</th><th class="' + TH + ' text-right">Porsi</th>' +
+        "</tr></thead><tbody>" + groupRows + "</tbody></table></div>" +
+        '<p class="mt-2 text-[0.72rem] text-muted">MAE = rata-rata selisih absolut prediksi vs aktual saat uji 30 hari terakhir (makin kecil makin akurat).</p></div>'
+      : "";
+
+    const riskRows = (risk ? risk.top || [] : [])
+      .map(
+        (r, i) =>
+          '<tr class="' + ROW + '">' +
+          '<td class="' + TD + ' text-muted">' + (i + 1) + "</td>" +
+          '<td class="' + TD + ' font-mono font-semibold">' + esc(r.diag) + "</td>" +
+          '<td class="' + TD + ' text-[0.8rem]">' + esc(r.group) + "</td>" +
+          '<td class="' + TD + ' font-mono text-[0.76rem] text-muted">' + esc(r.proc === "-" ? "—" : r.proc) + "</td>" +
+          '<td class="' + TD + ' text-right font-bold">' + pct(r.probability) + "</td>" +
+          '<td class="' + TD + '">' + riskPill(r.category) + "</td></tr>"
+      )
+      .join("");
+
+    const riskTableCard = risk
+      ? '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Tabel 25 Episode dengan Risiko Komorbid Tertinggi</h3>' +
+        '<p class="' + SUB + '">Skor probabilitas dari data uji · identitas pasien sudah dihapus</p></div></div>' +
+        '<div class="max-h-[460px] overflow-auto rounded-[10px] border border-line"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead><tr>' +
+        '<th class="' + TH + '">#</th><th class="' + TH + '">Diagnosis Utama</th><th class="' + TH + '">Kelompok</th><th class="' + TH + '">Tindakan</th>' +
+        '<th class="' + TH + ' text-right">Probabilitas</th><th class="' + TH + '">Kategori</th>' +
+        "</tr></thead><tbody>" + riskRows + "</tbody></table></div></div>"
+      : "";
+
+    const whyCard =
+      '<div class="' + CARD + '"><div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">Kenapa Memakai Model Ini?</h3></div></div>' +
+      '<div class="text-[0.86rem] leading-relaxed text-ink-soft [&_b]:text-ink">' +
+        "<p class=\"mb-2.5 last:mb-0\"><b>LightGBM</b> adalah gradient boosting berbasis pohon yang tumbuh <i>leaf-wise</i> dan memakai histogram binning. " +
+        "Pada data tabular besar — 74.297 episode dengan puluhan fitur biner — ia cepat dilatih, hemat memori, dan biasanya kompetitif dibanding boosting lain, " +
+        "sehingga cocok untuk dashboard yang datanya diperbarui berkala.</p>" +
+        "<p class=\"mb-2.5 last:mb-0\"><b>Multi-Hot Encoding</b> dipakai karena <code>DIAGLIST</code> dan <code>PROCLIST</code> bersifat multi-label: satu episode bisa memuat " +
+        "beberapa diagnosis dan tindakan sekaligus. Mengubah 50 kode tersering menjadi vektor 0/1 menjaga informasi kombinasi, sehingga model bisa belajar pola " +
+        "seperti diabetes (E11) yang berjalan bersama gangguan ginjal (N18) atau jantung (I50) — pola yang justru menjadi inti prediksi komorbid.</p>" +
+        "<p class=\"mb-2.5 last:mb-0\">Pendekatan <b>dua bentuk</b> membuat hasilnya langsung bisa dipakai: <i>classifier</i> menyaring pasien berisiko untuk " +
+        "edukasi dan pemantauan lanjutan, sedangkan <i>regressor</i> per kelompok ICD-10 memberi arah perencanaan poli, stok obat, reagen laboratorium, dan " +
+        "jadwal dokter spesialis. Ini melengkapi Modul 1 yang hanya menghitung total volume kunjungan.</p>" +
+        "<p class=\"mb-2.5 last:mb-0\">Karena itu model ini ditampilkan sebagai <b>analisis pendukung Modul 2</b>, bukan pengganti Modul 1: total kapasitas tetap " +
+        "mengacu pada prediksi volume XGBoost, lalu rincian risiko dan kelompok penyakit dipakai untuk memprioritaskan sumber daya. Untuk skrining gunakan " +
+        "<b>ROC-AUC " + (risk ? dec(risk.rocAuc * 100, 1) : "—") + "%</b> dan skor probabilitas; F1 yang rendah adalah konsekuensi kelas positif yang langka " +
+        "(" + (risk ? dec(risk.prevalence, 2) : "—") + "%), bukan tanda model tidak berguna.</p>" +
+      "</div></div>";
+
+    const closing =
+      '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+      "<div><b>Cara memakai halaman ini:</b> baca bersama <b>Prediksi 30 Hari</b> (Modul 1). Modul 1 menjawab <b>berapa banyak</b> pasien yang akan datang; " +
+      "Modul 2 menjawab <b>siapa yang perlu diwaspadai</b> (Bentuk A) dan <b>kelompok penyakit apa yang akan dominan</b> (Bentuk B). Untuk operasional: pakai total " +
+      "volume menyiapkan kapasitas, peringkat kelompok menyiapkan poli/obat, dan daftar risiko untuk skrining pasien. Semua angka adalah perkiraan dari pola " +
+      "Januari–September 2026, bukan angka pasti.</div></div>";
+
+    host.innerHTML =
+      header +
+      '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+      "<div><b class=\"text-brand-deep\">Tentang model ini:</b> <b>LightGBM</b> adalah algoritma gradient boosting berbasis pohon yang tumbuh <i>leaf-wise</i> dan " +
+      "memakai histogram binning, sehingga cepat serta hemat memori pada data tabular besar. <b>Multi-Hot Encoding</b> mengubah daftar diagnosis dan tindakan " +
+      "multi-label (<code>DIAGLIST</code>/<code>PROCLIST</code>) menjadi vektor biner 0/1 untuk <b>50 kode tersering</b>. Modul 2 memakai keduanya dalam dua bentuk: " +
+      "<b>A</b> <i>LGBMClassifier</i> memprediksi peluang komorbid (Rendah &lt;40%, Sedang 40–69%, Tinggi ≥70%), dan <b>B</b> <i>LGBMRegressor</i> per kelompok ICD-10 " +
+      "memproyeksikan volume 30 hari secara rekursif dengan fitur <code>day_of_week</code>, <code>is_weekend</code>, <code>lag_1</code>, <code>lag_7</code>, dan " +
+      "<code>rolling_mean_7</code>.</div></div>" +
+      '<div class="grid grid-cols-5 gap-2.5 max-[980px]:grid-cols-3 max-[620px]:grid-cols-2">' + stats.join("") + "</div>" +
+      chartCard + twoCol + groupTableCard + riskTableCard + whyCard + closing;
+
+    if (disease) {
+      disease.series.forEach((s, i) => { pbLgbmVisible[i] = i < 4; });
+      bindDiseaseLegend("pbLgbmLegend", "pbLgbmChart", pbLgbmVisible);
+      drawDiseaseChart("pbLgbmChart", "pbLgbmLegend", pbLgbmVisible, "pbLgbmClip");
+    }
+  }
+
+  /* ---------- Halaman Modul 2: pola & kelompok penyakit ---------- */
+  const RISK_COLOR = { Rendah: C.low, Sedang: "#b45309", Tinggi: C.high };
+  const RISK_GRAD = {
+    Rendah: "linear-gradient(90deg,#12b886,#0e9f6e)",
+    Sedang: "linear-gradient(90deg,#f0a93c,#b45309)",
+    Tinggi: "linear-gradient(90deg,#f26d6d,#dc2626)",
+  };
+  const DISEASE_COLORS = ["#0e7490", "#b45309", "#5b6b7b", "#0e9f6e", "#7c3aed", "#db2777", "#2563eb", "#ca8a04"];
+  const m2Visible = {};
+  const pbLgbmVisible = {};
+
+  function dec(v, digits) {
+    return Number(v || 0).toFixed(digits == null ? 1 : digits).replace(".", ",");
+  }
+  function pct(v, digits) {
+    return dec((Number(v) || 0) * 100, digits == null ? 1 : digits) + "%";
+  }
+  function riskPill(label) {
+    return (
+      '<span class="' + PILL_BASE + " " + (PILL_COLOR[label] || "text-ink-soft bg-surface-2") +
+      '"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>' + esc(label) + "</span>"
+    );
+  }
+  function riskBarRow(name, count, total, maxc) {
+    const width = ((count / Math.max(1, maxc)) * 100).toFixed(1);
+    const share = total ? pct(count / total) : "0%";
+    return (
+      '<div class="grid grid-cols-[86px_minmax(0,1fr)_118px] items-center gap-3 max-[620px]:grid-cols-[74px_minmax(0,1fr)_96px]">' +
+      '<span class="inline-flex items-center gap-1.5 text-[0.84rem] font-semibold"><i class="h-2.5 w-2.5 flex-none rounded-full" style="background:' + RISK_COLOR[name] + '"></i>' + name + "</span>" +
+      '<div class="h-[26px] overflow-hidden rounded-lg border border-line-soft bg-surface-2"><div class="h-full rounded-l-[7px]" style="width:' + width + "%;background:" + RISK_GRAD[name] + '"></div></div>' +
+      '<span class="text-right text-[0.86rem] font-bold tabular-nums">' + num.format(count) + '<small class="ml-1 font-medium text-muted">(' + share + ")</small></span></div>"
+    );
+  }
+  function diseaseRow(g, maxTotal) {
+    const width = ((g.total / Math.max(1, maxTotal)) * 100).toFixed(1);
+    return (
+      '<div class="flex min-w-0 items-center gap-3 rounded-lg border border-line-soft bg-surface px-3 py-2">' +
+      '<span class="min-w-0 flex-1 truncate text-[0.84rem] font-semibold" title="' + esc(g.name) + '">' + esc(g.name) + "</span>" +
+      '<div class="block h-[20px] w-[34%] flex-none overflow-hidden rounded-md border border-line-soft bg-surface-2 max-[620px]:hidden"><div class="h-full rounded-l-md" style="width:' + width + '%;background:linear-gradient(90deg,#0e7490,#0b5566)"></div></div>' +
+      '<span class="w-[74px] flex-none text-right text-[0.9rem] font-bold tabular-nums">' + num.format(g.total) + '<small class="ml-0.5 text-[0.64rem] font-medium text-muted">pasien</small></span>' +
+      '<span class="w-[58px] flex-none text-right text-[0.72rem] text-muted tabular-nums">' + dec(g.avg, 2) + "/hr</span></div>"
+    );
+  }
+
+  function bindDiseaseLegend(legendId, chartId, vis) {
+    legendId = legendId || "m2DiseaseLegend";
+    chartId = chartId || "m2DiseaseChart";
+    vis = vis || m2Visible;
+    const disease = module2 && module2.disease;
+    const legend = document.getElementById(legendId);
+    if (!disease || !legend) return;
+    legend.innerHTML = disease.series
+      .map(
+        (s, i) =>
+          '<button type="button" data-disease="' + i + '" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.74rem] font-semibold text-ink-soft transition hover:border-[#c7d3dc]">' +
+          '<i class="h-2.5 w-2.5 flex-none rounded-full" style="background:' + DISEASE_COLORS[i % DISEASE_COLORS.length] + '"></i>' +
+          esc(s.name) + "</button>"
+      )
+      .join("");
+    legend.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        vis[b.dataset.disease] = !vis[b.dataset.disease];
+        applyDiseaseVisibility(chartId, legendId, vis);
+      });
+    });
+  }
+
+  function applyDiseaseVisibility(chartId, legendId, vis) {
+    chartId = chartId || "m2DiseaseChart";
+    legendId = legendId || "m2DiseaseLegend";
+    vis = vis || m2Visible;
+    document.querySelectorAll("#" + chartId + " g[data-disease]").forEach((g) => {
+      g.style.opacity = vis[g.dataset.disease] ? "1" : "0.06";
+    });
+    document.querySelectorAll("#" + legendId + " button").forEach((b) => {
+      b.classList.toggle("is-off", !vis[b.dataset.disease]);
+      b.setAttribute("aria-pressed", String(!!vis[b.dataset.disease]));
+    });
+  }
+
+  function drawDiseaseChart(hostId, legendId, vis, clipId) {
+    hostId = hostId || "m2DiseaseChart";
+    legendId = legendId || "m2DiseaseLegend";
+    vis = vis || m2Visible;
+    clipId = clipId || "m2clip";
+    const disease = module2 && module2.disease;
+    const host = document.getElementById(hostId);
+    if (!disease || !host) return;
+    const W = 920, H = 330, m = { t: 20, r: 18, b: 38, l: 46 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const n = disease.days;
+    const dates = disease.series[0] ? disease.series[0].points.map((p) => p.date) : [];
+    const values = disease.series.flatMap((s) => s.points.map((p) => p.value));
+    const { max, step } = niceScale(values);
+    const xf = (i) => m.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
+    const yf = (v) => m.t + ih - (v / max) * ih;
+    const bandW = n > 1 ? iw / (n - 1) : iw;
+
+    let svg = svgOpen(W, H);
+    svg += '<defs><clipPath id="' + clipId + '"><rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '"/></clipPath></defs>';
+    svg += '<g clip-path="url(#' + clipId + ')">';
+    dates.forEach((d, i) => {
+      const dow = new Date(d + "T00:00:00Z").getUTCDay();
+      if (dow === 0 || dow === 6) {
+        svg += '<rect x="' + (xf(i) - bandW / 2).toFixed(1) + '" y="' + m.t + '" width="' + bandW.toFixed(1) + '" height="' + ih + '" fill="#eef2f5"/>';
+      }
+    });
+    svg += "</g>";
+    for (let v = 0; v <= max; v += step) {
+      const y = yf(v).toFixed(1);
+      svg += '<line x1="' + m.l + '" y1="' + y + '" x2="' + (W - m.r) + '" y2="' + y + '" stroke="' + C.grid + '"/>';
+      svg += '<text x="' + (m.l - 8) + '" y="' + (Number(y) + 3.5) + '" text-anchor="end" fill="' + C.muted + '">' + v + "</text>";
+    }
+    svg += '<line x1="' + m.l + '" y1="' + (m.t + ih) + '" x2="' + (W - m.r) + '" y2="' + (m.t + ih) + '" stroke="' + C.axis + '"/>';
+    dates.forEach((d, i) => {
+      if (i % 5 === 0 || i === n - 1) {
+        svg += '<text x="' + xf(i).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="' + C.muted + '">' + fmtShort(d) + "</text>";
+      }
+    });
+    disease.series.forEach((s, idx) => {
+      const color = DISEASE_COLORS[idx % DISEASE_COLORS.length];
+      const path = s.points.map((p, i) => (i ? "L" : "M") + xf(i).toFixed(1) + " " + yf(p.value).toFixed(1)).join(" ");
+      svg += '<g data-disease="' + idx + '">';
+      svg += '<path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="' + (idx === 0 ? 2.8 : 2.1) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+      s.points.forEach((p, i) => {
+        svg += '<circle cx="' + xf(i).toFixed(1) + '" cy="' + yf(p.value).toFixed(1) + '" r="2.3" fill="#fff" stroke="' + color + '" stroke-width="1.4"/>';
+        svg += '<title>' + esc(s.name) + " · " + fmtFull(p.date) + " · " + p.value + " pasien</title>";
+      });
+      svg += "</g>";
+    });
+    svg += "</svg>";
+    host.innerHTML = svg;
+    applyDiseaseVisibility(hostId, legendId, vis);
+  }
+
+  function renderModule2() {
+    const host = document.getElementById("module2Content");
+    if (!host) return;
+    if (!module2 || (!module2.risk && !module2.disease)) {
+      host.innerHTML =
+        '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+      return;
+    }
+
+    const risk = module2.risk;
+    const disease = module2.disease;
+    const kpis = [];
+
+    if (risk) {
+      kpis.push({
+        accent: C.xgb, label: "Kemampuan Deteksi Risiko", value: dec(risk.rocAuc * 100, 1), unit: "%",
+        hint: "ROC-AUC · makin dekat 100% makin baik",
+      });
+      kpis.push({
+        accent: C.high, label: "Kasus Berisiko Tinggi", value: num.format(risk.categories.Tinggi || 0), unit: "episode",
+        hint: "dari <b>" + num.format(risk.total) + "</b> episode uji · <b>" + pct((risk.categories.Tinggi || 0) / Math.max(1, risk.total)) + "</b>",
+      });
+      kpis.push({
+        accent: C.ridge, label: "Prevalensi Komorbid", value: dec(risk.prevalence, 2), unit: "%",
+        hint: "hanya sebagian kecil episode punya diagnosis penyerta",
+      });
+    }
+    if (disease) {
+      kpis.push({
+        accent: C.low, label: "Kelompok Dipantau", value: disease.groups.length, unit: "kelompok",
+        hint: "proyeksi <b>" + disease.days + " hari</b> · total <b>" + num.format(disease.total) + " pasien</b>",
+      });
+    }
+
+    let riskHtml = "";
+    if (risk) {
+      const cats = ["Rendah", "Sedang", "Tinggi"];
+      const maxCount = Math.max(1, ...cats.map((k) => risk.categories[k] || 0));
+      const distribution = cats.map((k) => riskBarRow(k, risk.categories[k] || 0, risk.total, maxCount)).join("");
+
+      const groupRows = risk.byGroup
+        .map((g) => {
+          const total = g.total || 1;
+          const seg = (v) => (((v || 0) / total) * 100).toFixed(2);
+          return (
+            '<div class="min-w-0 rounded-lg border border-line-soft bg-surface px-2.5 py-2">' +
+            '<div class="flex items-baseline justify-between gap-2">' +
+            '<span class="min-w-0 truncate text-[0.8rem] font-semibold" title="' + esc(g.group) + '">' + esc(g.group) + "</span>" +
+            '<span class="flex-none text-[0.72rem] font-semibold tabular-nums text-muted">' + ((g.Sedang || 0) + (g.Tinggi || 0)) + "/" + g.total + "</span></div>" +
+            '<div class="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-[#e2e9ef]">' +
+            '<span style="width:' + seg(g.Rendah) + "%;background:" + RISK_COLOR.Rendah + '"></span>' +
+            '<span style="width:' + seg(g.Sedang) + "%;background:" + RISK_COLOR.Sedang + '"></span>' +
+            '<span style="width:' + seg(g.Tinggi) + "%;background:" + RISK_COLOR.Tinggi + '"></span></div>' +
+            '<div class="mt-1 text-[0.68rem] text-muted">' + (g.Tinggi || 0) + " tinggi · " + (g.Sedang || 0) + " sedang · " + (g.Rendah || 0) + " rendah</div></div>"
+          );
+        })
+        .join("");
+
+      const topRows = risk.top
+        .map(
+          (r, i) =>
+            '<tr class="' + ROW + '">' +
+            '<td class="' + TD + ' text-muted">' + (i + 1) + "</td>" +
+            '<td class="' + TD + ' font-mono text-[0.8rem] font-semibold">' + esc(r.diag) + "</td>" +
+            '<td class="' + TD + ' text-[0.8rem]">' + esc(r.group) + "</td>" +
+            '<td class="' + TD + ' font-mono text-[0.76rem] text-muted">' + esc(r.proc === "-" ? "—" : r.proc) + "</td>" +
+            '<td class="' + TD + ' text-right font-bold">' + pct(r.probability) + "</td>" +
+            '<td class="' + TD + '">' + riskPill(r.category) + "</td></tr>"
+        )
+        .join("");
+
+      riskHtml =
+        '<div class="' + CARD + '">' +
+        '<div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">A. Risiko Komplikasi / Diagnosis Penyerta</h3>' +
+        '<p class="' + SUB + '">LightGBM Classifier · Multi-Hot Encoding ' + risk.features + ' fitur</p></div>' +
+        '<span class="rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 text-[0.72rem] font-semibold text-brand-deep">' + num.format(risk.total) + " episode uji</span></div>" +
+        '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+        "<div><b>Artinya:</b> bagian ini memperkirakan kemungkinan seorang pasien mengalami <b>komplikasi atau diagnosis penyerta</b> (komorbid), berdasarkan diagnosis utama dan tindakan medisnya. Skor <b>tinggi bukan vonis</b> — ini sinyal agar pasien diperiksa lebih lanjut. Model belajar dari diagnosis yang memang muncul bersamaan pada data historis.</div></div>" +
+        '<div class="mt-3.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-3.5 max-[980px]:grid-cols-1">' +
+        '<div class="rounded-xl border border-line-soft bg-surface-2 p-4">' +
+        '<h4 class="text-[0.92rem] font-semibold">Sebaran Kategori Risiko</h4>' +
+        '<p class="mt-0.5 text-[0.74rem] text-muted">Dari ' + num.format(risk.total) + " episode yang diuji</p>" +
+        '<div class="mt-3 grid gap-2.5">' + distribution + "</div>" +
+        '<p class="mt-3 text-[0.72rem] text-muted">Ambang: <b>Rendah</b> &lt; 40% · <b>Sedang</b> 40–69% · <b>Tinggi</b> ≥ 70%</p></div>' +
+        '<div class="rounded-xl border border-line-soft bg-surface-2 p-4">' +
+        '<h4 class="text-[0.92rem] font-semibold">Kelompok dengan Kasus Berisiko</h4>' +
+        '<p class="mt-0.5 text-[0.74rem] text-muted">Jumlah episode Sedang + Tinggi per kelompok diagnosis</p>' +
+        '<div class="mt-3 grid grid-cols-1 max-h-[292px] gap-2 overflow-auto pr-1">' + groupRows + "</div></div></div>" +
+        '<div class="mt-4"><div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">' +
+        '<h4 class="text-[0.92rem] font-semibold">25 Episode dengan Skor Risiko Tertinggi</h4>' +
+        '<span class="text-[0.72rem] text-muted"><span class="hidden max-[620px]:inline">Geser tabel ke samping · </span>Diurutkan dari probabilitas terbesar</span></div>' +
+        '<div class="max-h-[420px] overflow-auto rounded-[10px] border border-line"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead><tr>' +
+        '<th class="' + TH + '">#</th><th class="' + TH + '">Diagnosis Utama</th><th class="' + TH + '">Kelompok</th><th class="' + TH + '">Tindakan</th><th class="' + TH + ' text-right">Probabilitas</th><th class="' + TH + '">Kategori</th>' +
+        "</tr></thead><tbody>" + topRows + "</tbody></table></div></div>" +
+        '<div class="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">' + EXPLAIN_ICON +
+        "<div><b>Cara membaca:</b> kolom <b>Probabilitas</b> adalah perkiraan peluang komplikasi (contoh 95,4% = sangat mungkin). <b>F1-Score " + dec(risk.f1, 2) + "</b> terlihat rendah, tetapi wajar karena hanya <b>" + dec(risk.prevalence, 2) + "%</b> episode yang benar-benar positif. Untuk skrining, gunakan <b>ROC-AUC " + dec(risk.rocAuc, 2) + "</b> (kemampuan memisahkan pasien berisiko) dan skor probabilitas, bukan akurasi mentah.</div></div></div>";
+    }
+
+    let diseaseHtml = "";
+    if (disease) {
+      const maxTotal = Math.max(1, ...disease.groups.map((g) => g.total));
+      const rows = disease.groups.map((g) => diseaseRow(g, maxTotal)).join("");
+      const top = disease.groups[0] || { name: "—", total: 0, avg: 0, mae: 0 };
+      const share = disease.total ? Math.round((top.total / disease.total) * 100) : 0;
+
+      diseaseHtml =
+        '<div class="' + CARD + '">' +
+        '<div class="' + CARD_HEAD + '"><div><h3 class="' + H3 + '">B. Proyeksi Kelompok Penyakit 30 Hari</h3>' +
+        '<p class="' + SUB + '">LightGBM Regressor per kelompok ICD-10 · ' + (disease.start ? fmtFull(disease.start) + " – " + fmtFull(disease.end) : "30 hari") + "</p></div>" +
+        '<span class="rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 text-[0.72rem] font-semibold text-brand-deep">' + disease.groups.length + " kelompok</span></div>" +
+        '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+        "<div><b>Artinya:</b> bagian ini menjawab <b>kelompok penyakit apa yang paling banyak datang bulan depan</b>. Setiap kelompok ICD-10 diprediksi terpisah, lalu diurutkan. Gunakan untuk menyiapkan poli, obat, dan tenaga spesialis — bukan untuk mendiagnosis pasien satu per satu.</div></div>" +
+        '<div class="mt-3.5 rounded-xl border border-line-soft bg-surface-2 p-4">' +
+        '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2"><div><h4 class="text-[0.92rem] font-semibold">Peringkat Kelompok Penyakit</h4>' +
+        '<p class="mt-0.5 text-[0.74rem] text-muted">Total prediksi 30 hari · rata-rata per hari · MAE uji (makin kecil makin akurat)</p></div>' +
+        '<span class="text-[0.72rem] text-muted">8 kelompok teratas</span></div>' +
+        '<div class="grid grid-cols-1 gap-2">' + rows + "</div>" +
+        '<p class="mt-2.5 text-[0.72rem] text-muted">Kedelapan kelompok ini mencakup <b>' + num.format(disease.total) + "</b> dari <b>" + num.format(totalXgb) + "</b> kunjungan yang diprediksi Modul 1 (" + Math.round((disease.total / Math.max(1, totalXgb)) * 100) + "%). Sisanya tersebar di kelompok lain yang belum dipantau.</p></div>" +
+        '<div class="mt-4 rounded-xl border border-line-soft bg-surface-2 p-4">' +
+        '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2"><div><h4 class="text-[0.92rem] font-semibold">Proyeksi Harian per Kelompok</h4>' +
+        '<p class="mt-0.5 text-[0.74rem] text-muted">Empat kelompok teratas ditampilkan; klik legenda untuk kelompok lain</p></div></div>' +
+        '<div class="' + CHART + '" id="m2DiseaseChart" role="img" aria-label="Grafik proyeksi harian kelompok penyakit"></div>' +
+        '<div class="legend mt-2.5 flex flex-wrap gap-1.5" id="m2DiseaseLegend" role="group" aria-label="Tampilkan/sembunyikan kelompok penyakit"></div>' +
+        '<div class="mt-2.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">' + EXPLAIN_ICON +
+        "<div><b>Cara membaca:</b> setiap garis = satu kelompok penyakit; tinggi garis = perkiraan jumlah pasien pada hari itu. <b>" + esc(top.name) + "</b> mendominasi dengan <b>" + num.format(top.total) + " pasien (" + share + "% dari 8 kelompok ini)</b>. Kotak abu = akhir pekan. Proyeksi ini bersifat rekursif, jadi makin jauh tanggalnya makin lebar ketidakpastiannya.</div></div></div></div>";
+    }
+
+    const closing =
+      '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+      "<div><b>Cara memakai halaman ini:</b> gabungkan dengan <b>Prediksi 30 Hari</b> — total kunjungan untuk kapasitas, kelompok penyakit untuk menyiapkan poli/obat, dan daftar risiko untuk skrining pasien. Semua angka adalah <b>perkiraan</b> dari pola Januari–September 2026, bukan angka pasti.</div></div>";
+
+    host.innerHTML =
+      '<div class="mb-3.5"><h2 class="text-[1.25rem] font-semibold">Pola & Kelompok Penyakit — Modul 2</h2>' +
+      '<p class="mt-1 text-sm text-muted">Hasil LightGBM + Multi-Hot Encoding: siapa yang perlu diwaspadai, dan penyakit apa yang akan dominan 30 hari ke depan</p></div>' +
+      '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+      "<div>Halaman ini <b>melengkapi</b> Prediksi 30 Hari. Halaman sebelumnya menjawab <b>berapa banyak</b> pasien yang akan datang; halaman ini menjawab <b>siapa yang berisiko</b> mengalami komplikasi dan <b>kelompok penyakit apa</b> yang akan paling banyak datang. Sumbernya sama: kunjungan rawat jalan non-kode Z.</div></div>" +
+      '<div class="grid grid-cols-4 gap-3.5 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1">' + kpis.map(kpiCard).join("") + "</div>" +
+      riskHtml + diseaseHtml + closing;
+
+    if (disease) {
+      disease.series.forEach((s, i) => { m2Visible[i] = i < 4; });
+      bindDiseaseLegend();
+      drawDiseaseChart();
+    }
+  }
+
   /* ---------- Meta / footer ---------- */
   function renderMeta() {
     const start = forecast.length ? forecast[0].date : null;
@@ -979,7 +1513,7 @@
   }
 
   /* ---------- Router ---------- */
-  const KNOWN_VIEWS = ["ringkasan", "prediksi", "data-mentah", "data-proses", "pembahasan", "historis"];
+  const KNOWN_VIEWS = ["ringkasan", "prediksi", "modul2", "data-mentah", "data-proses", "pembahasan", "historis"];
   const navGroup = document.querySelector(".nav__group");
   const navToggle = document.getElementById("navPembahasan");
 
@@ -1035,6 +1569,7 @@
   renderMonthRecap();
   renderForecastCalendar();
   renderBusyDays();
+  renderModule2();
   renderHistoStats();
   renderHistoMode();
   drawHisto();

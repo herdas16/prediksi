@@ -1,0 +1,923 @@
+primary_diag,icd_group,proclist,aktual_komorbid,probabilitas_risiko,kategori_risiko
+B07,Infeksi & Parasit (A00-B99),-,0,0.0011,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0068,Rendah
+S81.0,Cedera & Trauma (S00-T98),93.57;86.59,0,0.0008,Rendah
+L04.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0045,Rendah
+G40.6,Sistem Saraf (G00-G99),87.03,0,0.2081,Rendah
+E04.1,"Endokrin, Nutrisi & Metabolik (E00-E90)",88.71;06.01,0,0.4047,Sedang
+L20.8,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0045,Rendah
+H52.1,Mata & THT (H00-H95),16.21,0,0.0018,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0557,Rendah
+L04.0,Kulit & Jaringan Subkutan (L00-L99),86.01,0,0.424,Sedang
+T15.9,Cedera & Trauma (S00-T98),98.21,0,0.3243,Rendah
+N76.0,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+H10.4,Mata & THT (H00-H95),-,0,0.0009,Rendah
+D25.9,Darah & Imun (D50-D89),88.79,0,0.3005,Rendah
+R06.0,Gejala & Tanda Klinis Umum (R00-R99),93.94,0,0.0011,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.5131,Sedang
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.1363,Rendah
+I84.9,Sistem Kardiovaskular (I00-I99),-,0,0.0038,Rendah
+H61.2,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+L65.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.1095,Rendah
+H93.1,Mata & THT (H00-H95),95.41,0,0.0029,Rendah
+M51.2,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.4413,Sedang
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.7861,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0019,Rendah
+M75.0,Muskuloskeletal & Jaringan Ikat (M00-M99),88.35,0,0.334,Rendah
+G51.0,Sistem Saraf (G00-G99),-,1,0.3732,Rendah
+S67.0,Cedera & Trauma (S00-T98),88.23;96.59;86.59;86.23,0,0.0009,Rendah
+G82.2,Sistem Saraf (G00-G99),-,0,0.1756,Rendah
+R17,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.2873,Rendah
+K46.9,Sistem Pencernaan (K00-K93),-,0,0.4413,Sedang
+T63.4,Cedera & Trauma (S00-T98),99.29,0,0.5508,Sedang
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.4501,Sedang
+I11.9,Sistem Kardiovaskular (I00-I99),-,1,0.5792,Sedang
+T17.1,Cedera & Trauma (S00-T98),98.12,0,0.0009,Rendah
+R90.0,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.5738,Sedang
+S01.1,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0009,Rendah
+A15.2,Infeksi & Parasit (A00-B99),-,1,0.2714,Rendah
+H72.0,Mata & THT (H00-H95),-,0,0.0038,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0216,Rendah
+T21.3,Cedera & Trauma (S00-T98),-,0,0.1576,Rendah
+H66.0,Mata & THT (H00-H95),95.41;96.52,0,0.0007,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1546,Rendah
+T17.1,Cedera & Trauma (S00-T98),98.12,0,0.0009,Rendah
+K12.2,Sistem Pencernaan (K00-K93),24.99;23.49,0,0.0009,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+N92.6,Sistem Genitourinari / Ginjal (N00-N99),88.79;91.39,0,0.0016,Rendah
+I20.9,Sistem Kardiovaskular (I00-I99),89.52;88.72,0,0.8503,Tinggi
+H61.2,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+F32.1,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.003,Rendah
+O40,Kehamilan & Persalinan (O00-O99),88.78,0,0.0033,Rendah
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.5239,Sedang
+H52.1,Mata & THT (H00-H95),95.09,0,0.0019,Rendah
+J35.0,Sistem Pernapasan (J00-J99),-,0,0.0045,Rendah
+H61.2,Mata & THT (H00-H95),-,0,0.0009,Rendah
+M25.56,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.0737,Rendah
+H47.1,Mata & THT (H00-H95),89.11;16.21,0,0.0082,Rendah
+S01.4,Cedera & Trauma (S00-T98),93.57;86.59,0,0.0008,Rendah
+H66.2,Mata & THT (H00-H95),96.52,0,0.0999,Rendah
+L29.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0009,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+S30.1,Cedera & Trauma (S00-T98),88.76,0,0.0007,Rendah
+J42,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+O20.8,Kehamilan & Persalinan (O00-O99),88.78,0,0.0033,Rendah
+K05.2,Sistem Pencernaan (K00-K93),24.99,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,1,0.8463,Tinggi
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.79,0,0.0026,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0221,Rendah
+E04.8,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.242,Rendah
+M91.05,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.085,Rendah
+L80,Kulit & Jaringan Subkutan (L00-L99),-,0,0.3587,Rendah
+Q17.3,Kelainan Kongenital (Q00-Q99),-,0,0.4887,Sedang
+H11.9,Mata & THT (H00-H95),-,0,0.4552,Sedang
+N48.5,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.573,Sedang
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60;96.04,0,0.7594,Tinggi
+N39.0,Sistem Genitourinari / Ginjal (N00-N99),88.76;91.39,0,0.0009,Rendah
+C43.7,Neoplasma / Onkologi (C00-D48),-,0,0.5309,Sedang
+R22.9,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0011,Rendah
+N20.2,Sistem Genitourinari / Ginjal (N00-N99),91.39;88.76,0,0.0468,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.0005,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.7861,Tinggi
+H25.9,Mata & THT (H00-H95),95.09,0,0.0178,Rendah
+T17.1,Cedera & Trauma (S00-T98),98.12,0,0.001,Rendah
+I63.9,Sistem Kardiovaskular (I00-I99),-,0,0.3957,Rendah
+H10.9,Mata & THT (H00-H95),-,0,0.002,Rendah
+N91.1,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76;91.39,0,0.0005,Rendah
+E11.5,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.2434,Rendah
+L64.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.003,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),-,0,0.1756,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0693,Rendah
+A53.0,Infeksi & Parasit (A00-B99),-,0,0.0041,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.0;87.12,0,0.001,Rendah
+T15.1,Cedera & Trauma (S00-T98),98.21,0,0.3045,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0008,Rendah
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.0611,Rendah
+J35.0,Sistem Pernapasan (J00-J99),-,0,0.0045,Rendah
+I50.0,Sistem Kardiovaskular (I00-I99),-,0,0.6473,Sedang
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.001,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+K04.2,Sistem Pencernaan (K00-K93),23.70;23.2;96.54,0,0.0009,Rendah
+Q24.9,Kelainan Kongenital (Q00-Q99),-,0,0.0009,Rendah
+L20.8,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0009,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0897,Rendah
+Q20.1,Kelainan Kongenital (Q00-Q99),-,0,0.0011,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0114,Rendah
+H43.3,Mata & THT (H00-H95),-,0,0.6259,Sedang
+H93.1,Mata & THT (H00-H95),-,0,0.0038,Rendah
+H93.1,Mata & THT (H00-H95),95.41,0,0.1094,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),81.92;88.27,0,0.4668,Sedang
+B35.6,Infeksi & Parasit (A00-B99),-,0,0.1576,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0414,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0643,Rendah
+K00.6,Sistem Pencernaan (K00-K93),23.01;23.11;23.09;96.54,0,0.0009,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),90.59;89.52;99.60;96.05,0,0.6664,Sedang
+E05.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.7443,Tinggi
+I46.9,Sistem Kardiovaskular (I00-I99),99.60,0,0.3086,Rendah
+T15.8,Cedera & Trauma (S00-T98),98.21,0,0.4085,Sedang
+N81.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.1335,Rendah
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),87.49;89.52,0,0.5022,Sedang
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),89.52;88.72;90.59,0,0.9152,Tinggi
+N94.5,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0108,Rendah
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0045,Rendah
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.0711,Rendah
+K30,Sistem Pencernaan (K00-K93),88.76,0,0.0031,Rendah
+R90.0,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.6382,Sedang
+N20.0,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.5515,Sedang
+T26.1,Cedera & Trauma (S00-T98),-,0,0.003,Rendah
+K80.0,Sistem Pencernaan (K00-K93),-,0,0.0009,Rendah
+I10,Sistem Kardiovaskular (I00-I99),87.49;90.59,0,0.7111,Tinggi
+N93.8,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+A18.3,Infeksi & Parasit (A00-B99),-,0,0.0045,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1606,Rendah
+H25.8,Mata & THT (H00-H95),-,0,0.2815,Rendah
+G50.0,Sistem Saraf (G00-G99),-,0,0.4322,Sedang
+J20.9,Sistem Pernapasan (J00-J99),90.59;87.49,0,0.8985,Tinggi
+K80.0,Sistem Pencernaan (K00-K93),88.76;90.59,0,0.5609,Sedang
+D48.5,Darah & Imun (D50-D89),-,0,0.0045,Rendah
+Q21.0,Kelainan Kongenital (Q00-Q99),-,0,0.0009,Rendah
+R00.2,Gejala & Tanda Klinis Umum (R00-R99),89.52,0,0.0034,Rendah
+F32.1,Kesehatan Jiwa & Perilaku (F00-F99),94.42,0,0.0009,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.8988,Tinggi
+M79.09,Muskuloskeletal & Jaringan Ikat (M00-M99),99.29,0,0.4085,Sedang
+C44.2,Neoplasma / Onkologi (C00-D48),96.52,0,0.0784,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.1791,Rendah
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0732,Rendah
+I63.9,Sistem Kardiovaskular (I00-I99),87.03,0,0.4215,Sedang
+K04.0,Sistem Pencernaan (K00-K93),23.2;23.71,0,0.001,Rendah
+G62.9,Sistem Saraf (G00-G99),-,1,0.5181,Sedang
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),88.72;89.52,0,0.0048,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0149,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0021,Rendah
+M71.26,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.2344,Rendah
+S42.40,Cedera & Trauma (S00-T98),88.22,0,0.001,Rendah
+S80.0,Cedera & Trauma (S00-T98),-,0,0.6874,Sedang
+G40.6,Sistem Saraf (G00-G99),-,0,0.1583,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.4449,Sedang
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+K30,Sistem Pencernaan (K00-K93),-,0,0.0035,Rendah
+J45.9,Sistem Pernapasan (J00-J99),93.94,0,0.004,Rendah
+G40.6,Sistem Saraf (G00-G99),-,0,0.5738,Sedang
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+N23,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.004,Rendah
+M25.57,Muskuloskeletal & Jaringan Ikat (M00-M99),88.28,0,0.0665,Rendah
+P96.8,Kelompok ICD Lainnya,-,0,0.0009,Rendah
+H40.9,Mata & THT (H00-H95),89.11,0,0.0014,Rendah
+J45.9,Sistem Pernapasan (J00-J99),87.49,1,0.8675,Tinggi
+I10,Sistem Kardiovaskular (I00-I99),87.49,0,0.3991,Rendah
+H10.4,Mata & THT (H00-H95),-,0,0.0009,Rendah
+H90.1,Mata & THT (H00-H95),96.52,0,0.0561,Rendah
+C18.9,Neoplasma / Onkologi (C00-D48),88.76,0,0.3843,Rendah
+E11.5,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.6543,Sedang
+H16.9,Mata & THT (H00-H95),-,0,0.3129,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,1,0.6087,Sedang
+N84.2,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1314,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0008,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.0008,Rendah
+N91.1,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+H00.1,Mata & THT (H00-H95),-,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.001,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.0009,Rendah
+D27,Darah & Imun (D50-D89),88.79,0,0.0016,Rendah
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.0031,Rendah
+I12.0,Sistem Kardiovaskular (I00-I99),87.49;90.59,0,0.7397,Tinggi
+R50.9,Gejala & Tanda Klinis Umum (R00-R99),90.59,0,0.0063,Rendah
+S91.3,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0008,Rendah
+R47.8,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0011,Rendah
+H52.1,Mata & THT (H00-H95),16.21,0,0.0018,Rendah
+G62.9,Sistem Saraf (G00-G99),-,0,0.6382,Sedang
+I10,Sistem Kardiovaskular (I00-I99),87.49,0,0.0503,Rendah
+R33,Gejala & Tanda Klinis Umum (R00-R99),96.48,0,0.0025,Rendah
+N81.4,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.3572,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+I10,Sistem Kardiovaskular (I00-I99),90.59,0,0.8447,Tinggi
+S52.50,Cedera & Trauma (S00-T98),-,0,0.4552,Sedang
+P59.9,Kelompok ICD Lainnya,90.59,0,0.0012,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0362,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.9059,Tinggi
+J32.0,Sistem Pernapasan (J00-J99),96.53,0,0.0027,Rendah
+H61.2,Mata & THT (H00-H95),96.52,0,0.0784,Rendah
+S52.41,Cedera & Trauma (S00-T98),-,0,0.0043,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0096,Rendah
+G83.1,Sistem Saraf (G00-G99),90.59,0,0.0088,Rendah
+I84.9,Sistem Kardiovaskular (I00-I99),-,0,0.0829,Rendah
+H04.6,Mata & THT (H00-H95),-,0,0.2362,Rendah
+S42.10,Cedera & Trauma (S00-T98),-,0,0.003,Rendah
+T26.5,Cedera & Trauma (S00-T98),-,0,0.0009,Rendah
+N20.0,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.6212,Sedang
+H66.1,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.4694,Sedang
+D48.7,Darah & Imun (D50-D89),-,0,0.0232,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0018,Rendah
+H81.4,Mata & THT (H00-H95),87.03,0,0.3771,Rendah
+S90.1,Cedera & Trauma (S00-T98),88.28,0,0.0025,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.001,Rendah
+K04.2,Sistem Pencernaan (K00-K93),23.49;23.2,0,0.0009,Rendah
+G82.2,Sistem Saraf (G00-G99),-,0,0.6943,Sedang
+M13.99,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2144,Rendah
+A03.0,Infeksi & Parasit (A00-B99),90.59,0,0.0012,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.869,Tinggi
+H52.1,Mata & THT (H00-H95),95.09,0,0.0008,Rendah
+N13.6,Sistem Genitourinari / Ginjal (N00-N99),91.39;88.76,0,0.227,Rendah
+N83.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+H91.9,Mata & THT (H00-H95),-,0,0.003,Rendah
+N30.0,Sistem Genitourinari / Ginjal (N00-N99),90.59;91.39,0,0.0014,Rendah
+T16,Cedera & Trauma (S00-T98),98.11,0,0.001,Rendah
+J32.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.8148,Tinggi
+M65.39,Muskuloskeletal & Jaringan Ikat (M00-M99),81.92,0,0.1701,Rendah
+I84.1,Sistem Kardiovaskular (I00-I99),-,0,0.0829,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,1,0.8156,Tinggi
+J00,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+H10.9,Mata & THT (H00-H95),-,0,0.0006,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60;96.04,0,0.6046,Sedang
+G93.5,Sistem Saraf (G00-G99),87.09,0,0.0039,Rendah
+R51,Gejala & Tanda Klinis Umum (R00-R99),90.59,0,0.9229,Tinggi
+H10.9,Mata & THT (H00-H95),-,0,0.0007,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.051,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.7923,Tinggi
+L23.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0038,Rendah
+K08.3,Sistem Pencernaan (K00-K93),23.11;23.01,0,0.001,Rendah
+S61.9,Cedera & Trauma (S00-T98),93.57;86.59;99.29,0,0.1348,Rendah
+H60.8,Mata & THT (H00-H95),96.52,0,0.0461,Rendah
+K04.1,Sistem Pencernaan (K00-K93),87.12;23.09,0,0.0424,Rendah
+S52.50,Cedera & Trauma (S00-T98),-,0,0.2144,Rendah
+H52.1,Mata & THT (H00-H95),-,0,0.0031,Rendah
+M54.29,Muskuloskeletal & Jaringan Ikat (M00-M99),87.03,0,0.4432,Sedang
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.62,0,0.5719,Sedang
+H25.9,Mata & THT (H00-H95),95.09,0,0.0125,Rendah
+C22.9,Neoplasma / Onkologi (C00-D48),88.76,0,0.276,Rendah
+I11.0,Sistem Kardiovaskular (I00-I99),-,0,0.0682,Rendah
+N13.2,Sistem Genitourinari / Ginjal (N00-N99),90.59;91.39,0,0.5762,Sedang
+H60.8,Mata & THT (H00-H95),96.52,0,0.0008,Rendah
+M41.99,Muskuloskeletal & Jaringan Ikat (M00-M99),87.29,0,0.001,Rendah
+L97,Kulit & Jaringan Subkutan (L00-L99),-,0,0.1394,Rendah
+J15.9,Sistem Pernapasan (J00-J99),91.39;90.59,0,0.0012,Rendah
+H54.0,Mata & THT (H00-H95),-,0,0.003,Rendah
+J40,Sistem Pernapasan (J00-J99),87.49,0,0.2183,Rendah
+M54.29,Muskuloskeletal & Jaringan Ikat (M00-M99),87.22,0,0.1073,Rendah
+B35.0,Infeksi & Parasit (A00-B99),-,0,0.0011,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),89.52;87.49,0,0.4358,Sedang
+I84.9,Sistem Kardiovaskular (I00-I99),-,0,0.7443,Tinggi
+H52.1,Mata & THT (H00-H95),95.09,0,0.0074,Rendah
+I64,Sistem Kardiovaskular (I00-I99),-,0,0.3496,Rendah
+J00,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+R18,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.1557,Rendah
+G40.6,Sistem Saraf (G00-G99),-,0,0.1756,Rendah
+S00.7,Cedera & Trauma (S00-T98),93.57,0,0.0009,Rendah
+E05.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.0041,Rendah
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.1427,Rendah
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.3235,Rendah
+M54.17,Muskuloskeletal & Jaringan Ikat (M00-M99),93.39;93.34,0,0.2078,Rendah
+R06.0,Gejala & Tanda Klinis Umum (R00-R99),93.94,0,0.0037,Rendah
+Q54.9,Kelainan Kongenital (Q00-Q99),-,0,0.0009,Rendah
+I64,Sistem Kardiovaskular (I00-I99),87.03,0,0.0974,Rendah
+F90.0,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.0009,Rendah
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.1363,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.001,Rendah
+G40.9,Sistem Saraf (G00-G99),-,0,0.0009,Rendah
+M25.66,Muskuloskeletal & Jaringan Ikat (M00-M99),93.05;89.07;93.35;93.14,0,0.0724,Rendah
+I63.9,Sistem Kardiovaskular (I00-I99),87.03,0,0.2697,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.8991,Tinggi
+M79.89,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0038,Rendah
+G50.0,Sistem Saraf (G00-G99),87.03,0,0.4216,Sedang
+S52.30,Cedera & Trauma (S00-T98),-,0,0.0009,Rendah
+L20.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0011,Rendah
+I50.0,Sistem Kardiovaskular (I00-I99),-,0,0.2714,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+B07,Infeksi & Parasit (A00-B99),-,0,0.0011,Rendah
+E04.1,"Endokrin, Nutrisi & Metabolik (E00-E90)",88.71,0,0.5148,Sedang
+L63.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.6427,Sedang
+H52.1,Mata & THT (H00-H95),95.01,0,0.0118,Rendah
+N48.4,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.5645,Sedang
+L40.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.4887,Sedang
+H52.1,Mata & THT (H00-H95),95.09,0,0.0018,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0032,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.0709,Rendah
+H00.1,Mata & THT (H00-H95),08.21,0,0.001,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.0008,Rendah
+H04.5,Mata & THT (H00-H95),09.41,0,0.3324,Rendah
+M13.09,Muskuloskeletal & Jaringan Ikat (M00-M99),90.59;87.22,0,0.0063,Rendah
+S42.40,Cedera & Trauma (S00-T98),-,0,0.3812,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79;90.59,0,0.9542,Tinggi
+M67.4,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0011,Rendah
+G40.6,Sistem Saraf (G00-G99),-,0,0.6635,Sedang
+T16,Cedera & Trauma (S00-T98),98.11,0,0.0009,Rendah
+I50.0,Sistem Kardiovaskular (I00-I99),-,0,0.4395,Sedang
+L91.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.2714,Rendah
+F83,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.0009,Rendah
+C56,Neoplasma / Onkologi (C00-D48),88.76,1,0.6981,Sedang
+L27.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.2434,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),-,0,0.1181,Rendah
+N76.0,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+N92.6,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+C11.3,Neoplasma / Onkologi (C00-D48),-,0,0.0011,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.178,Rendah
+T15.0,Cedera & Trauma (S00-T98),98.21,0,0.2159,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.0201,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.1448,Rendah
+S61.0,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0008,Rendah
+H04.6,Mata & THT (H00-H95),-,0,0.6382,Sedang
+H43.3,Mata & THT (H00-H95),-,0,0.0732,Rendah
+H26.2,Mata & THT (H00-H95),-,0,0.3338,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0017,Rendah
+L04.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0011,Rendah
+G62.9,Sistem Saraf (G00-G99),-,0,0.6943,Sedang
+K08.9,Sistem Pencernaan (K00-K93),87.12,0,0.001,Rendah
+N60.2,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0038,Rendah
+H90.3,Mata & THT (H00-H95),95.41,0,0.5503,Sedang
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.206,Rendah
+B07,Infeksi & Parasit (A00-B99),-,0,0.0009,Rendah
+S61.0,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0008,Rendah
+R42,Gejala & Tanda Klinis Umum (R00-R99),87.03,0,0.0017,Rendah
+N94.6,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+I10,Sistem Kardiovaskular (I00-I99),90.59,1,0.8571,Tinggi
+I11.0,Sistem Kardiovaskular (I00-I99),87.49;88.72,0,0.7042,Tinggi
+M67.4,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0011,Rendah
+K83.0,Sistem Pencernaan (K00-K93),-,0,0.0038,Rendah
+J20.9,Sistem Pernapasan (J00-J99),90.59,0,0.0014,Rendah
+B37.3,Infeksi & Parasit (A00-B99),88.79,0,0.4294,Sedang
+D11.9,Darah & Imun (D50-D89),88.71,0,0.0025,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0083,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+G62.9,Sistem Saraf (G00-G99),-,0,0.548,Sedang
+A54.0,Infeksi & Parasit (A00-B99),-,0,0.0038,Rendah
+L85.3,Kulit & Jaringan Subkutan (L00-L99),-,0,0.5386,Sedang
+H52.2,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+N13.1,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0038,Rendah
+J44.9,Sistem Pernapasan (J00-J99),87.49,1,0.6034,Sedang
+I80.2,Sistem Kardiovaskular (I00-I99),88.77,0,0.3492,Rendah
+M65.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.4668,Sedang
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60,0,0.2351,Rendah
+R55,Gejala & Tanda Klinis Umum (R00-R99),87.03,0,0.0017,Rendah
+R17,Gejala & Tanda Klinis Umum (R00-R99),88.76;90.59,0,0.0056,Rendah
+N94.4,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+E04.1,"Endokrin, Nutrisi & Metabolik (E00-E90)",88.71,0,0.0689,Rendah
+I11.0,Sistem Kardiovaskular (I00-I99),88.76,0,0.5501,Sedang
+C30.0,Neoplasma / Onkologi (C00-D48),96.53,0,0.3684,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0893,Rendah
+N20.1,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.6042,Sedang
+C82.0,Neoplasma / Onkologi (C00-D48),-,0,0.0993,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.4866,Sedang
+N23,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.004,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.5645,Sedang
+H52.1,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+L21.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0038,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0677,Rendah
+I61.9,Sistem Kardiovaskular (I00-I99),-,0,0.0682,Rendah
+G51.3,Sistem Saraf (G00-G99),-,0,0.1394,Rendah
+M54.29,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.3943,Rendah
+N94.5,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0108,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1114,Rendah
+H40.9,Mata & THT (H00-H95),89.11;95.09,0,0.0093,Rendah
+E14.3,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.0732,Rendah
+Q43.1,Kelainan Kongenital (Q00-Q99),-,0,0.0011,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0113,Rendah
+H43.3,Mata & THT (H00-H95),-,0,0.5645,Sedang
+M10.09,Muskuloskeletal & Jaringan Ikat (M00-M99),88.37,0,0.5257,Sedang
+H52.1,Mata & THT (H00-H95),95.01,0,0.001,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99,0,0.001,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76;91.39,0,0.0009,Rendah
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),87.49,1,0.6721,Sedang
+H25.9,Mata & THT (H00-H95),95.09,0,0.0114,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.79,0,0.0026,Rendah
+S52.50,Cedera & Trauma (S00-T98),-,0,0.0009,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0344,Rendah
+E05.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",88.71,0,0.0025,Rendah
+I11.0,Sistem Kardiovaskular (I00-I99),89.52;88.72,0,0.9104,Tinggi
+I64,Sistem Kardiovaskular (I00-I99),87.03,0,0.1286,Rendah
+R59.0,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0009,Rendah
+L26,Kulit & Jaringan Subkutan (L00-L99),-,0,0.4132,Sedang
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.1885,Rendah
+L30.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0009,Rendah
+K41.9,Sistem Pencernaan (K00-K93),-,0,0.6703,Sedang
+K56.5,Sistem Pencernaan (K00-K93),88.76,0,0.4146,Sedang
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),89.52;87.49,0,0.7026,Tinggi
+T17.1,Cedera & Trauma (S00-T98),98.12,0,0.001,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),81.92;88.37,1,0.0317,Rendah
+H66.0,Mata & THT (H00-H95),-,0,0.0038,Rendah
+H35.9,Mata & THT (H00-H95),89.11,0,0.0582,Rendah
+K30,Sistem Pencernaan (K00-K93),88.76,0,0.0031,Rendah
+H90.5,Mata & THT (H00-H95),95.41;96.52,0,0.1632,Rendah
+I25.1,Sistem Kardiovaskular (I00-I99),89.52;88.72,0,0.7038,Tinggi
+H10.9,Mata & THT (H00-H95),-,0,0.3065,Rendah
+H02.3,Mata & THT (H00-H95),-,0,0.2144,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.8463,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0262,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0374,Rendah
+M65.24,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.6874,Sedang
+I21.9,Sistem Kardiovaskular (I00-I99),89.52;88.72,1,0.7455,Tinggi
+H52.1,Mata & THT (H00-H95),95.09,0,0.0096,Rendah
+R07.3,Gejala & Tanda Klinis Umum (R00-R99),87.49;89.52,0,0.1358,Rendah
+H61.2,Mata & THT (H00-H95),96.52,0,0.002,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),87.49;88.72,0,0.9332,Tinggi
+R60.9,Gejala & Tanda Klinis Umum (R00-R99),90.59;87.49,0,0.9134,Tinggi
+H52.2,Mata & THT (H00-H95),95.09,0,0.0852,Rendah
+N91.1,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.0009,Rendah
+B35.4,Infeksi & Parasit (A00-B99),-,0,0.0011,Rendah
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.3612,Rendah
+J44.8,Sistem Pernapasan (J00-J99),89.37;87.49,0,0.1363,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0101,Rendah
+R00.2,Gejala & Tanda Klinis Umum (R00-R99),89.52;88.72,0,0.4566,Sedang
+H52.1,Mata & THT (H00-H95),16.21,0,0.0018,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.1858,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0271,Rendah
+J00,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.001,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0052,Rendah
+S82.90,Cedera & Trauma (S00-T98),88.27,0,0.0009,Rendah
+I84.9,Sistem Kardiovaskular (I00-I99),-,0,0.0038,Rendah
+H90.3,Mata & THT (H00-H95),95.41,1,0.0618,Rendah
+L04.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0011,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.0201,Rendah
+H40.9,Mata & THT (H00-H95),89.11,0,0.1182,Rendah
+D23.2,Darah & Imun (D50-D89),96.52,0,0.0009,Rendah
+J35.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+K02.9,Sistem Pencernaan (K00-K93),23.2;87.12,0,0.0009,Rendah
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),89.52;87.49,0,0.6489,Sedang
+A01.0,Infeksi & Parasit (A00-B99),-,0,0.4322,Sedang
+Q25.0,Kelainan Kongenital (Q00-Q99),-,0,0.0045,Rendah
+H11.0,Mata & THT (H00-H95),-,0,0.0829,Rendah
+T16,Cedera & Trauma (S00-T98),96.52,0,0.0811,Rendah
+R10.0,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.6178,Sedang
+H52.1,Mata & THT (H00-H95),95.09,0,0.0038,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99,0,0.001,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),89.52;88.72,1,0.8639,Tinggi
+H52.1,Mata & THT (H00-H95),95.09,0,0.0018,Rendah
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.6428,Sedang
+J44.9,Sistem Pernapasan (J00-J99),89.37,0,0.1385,Rendah
+I12.0,Sistem Kardiovaskular (I00-I99),90.59,0,0.8988,Tinggi
+N13.6,Sistem Genitourinari / Ginjal (N00-N99),88.76;91.39,0,0.7154,Tinggi
+C43.9,Neoplasma / Onkologi (C00-D48),-,0,0.4181,Sedang
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.2955,Rendah
+K12.2,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+S42.20,Cedera & Trauma (S00-T98),88.21,0,0.0997,Rendah
+H81.4,Mata & THT (H00-H95),87.03,0,0.6507,Sedang
+G62.9,Sistem Saraf (G00-G99),-,0,0.4126,Sedang
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0544,Rendah
+G62.9,Sistem Saraf (G00-G99),-,0,0.003,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+H02.6,Mata & THT (H00-H95),-,0,0.085,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0685,Rendah
+E45,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.0014,Rendah
+T18.2,Cedera & Trauma (S00-T98),87.49,0,0.0399,Rendah
+J35.3,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+T15.9,Cedera & Trauma (S00-T98),96.51;98.21,0,0.0028,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+N45.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0054,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.007,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.0009,Rendah
+H00.1,Mata & THT (H00-H95),08.09,0,0.001,Rendah
+F80.9,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.0009,Rendah
+K08.9,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.0009,Rendah
+H81.1,Mata & THT (H00-H95),87.22,0,0.03,Rendah
+H81.1,Mata & THT (H00-H95),87.03,0,0.0083,Rendah
+N60.2,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0038,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60,0,0.3659,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0017,Rendah
+K30,Sistem Pencernaan (K00-K93),90.59;87.49,1,0.5441,Sedang
+M13.99,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.5518,Sedang
+F41.0,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.6456,Sedang
+H52.1,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+N61,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0732,Rendah
+J15.9,Sistem Pernapasan (J00-J99),88.39,0,0.0009,Rendah
+N13.2,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.3491,Rendah
+H26.2,Mata & THT (H00-H95),-,0,0.707,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0024,Rendah
+K00.9,Sistem Pencernaan (K00-K93),24.31;24.99,0,0.0009,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),88.72;91.39,0,0.4095,Sedang
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.6856,Sedang
+H60.8,Mata & THT (H00-H95),96.52,0,0.0009,Rendah
+J00,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+Q21.1,Kelainan Kongenital (Q00-Q99),-,0,0.0009,Rendah
+R06.0,Gejala & Tanda Klinis Umum (R00-R99),93.94,0,0.0011,Rendah
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.2322,Rendah
+S06.90,Cedera & Trauma (S00-T98),87.03,0,0.3638,Rendah
+B07,Infeksi & Parasit (A00-B99),-,0,0.4168,Sedang
+N60.2,Sistem Genitourinari / Ginjal (N00-N99),85.91,0,0.0039,Rendah
+H60.9,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+K07.4,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+M65.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.7443,Tinggi
+D34,Darah & Imun (D50-D89),88.71,0,0.0025,Rendah
+K00.6,Sistem Pencernaan (K00-K93),23.01,0,0.0009,Rendah
+J20.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+G40.6,Sistem Saraf (G00-G99),87.03,0,0.0083,Rendah
+S80.1,Cedera & Trauma (S00-T98),-,0,0.0034,Rendah
+N18.5,Sistem Genitourinari / Ginjal (N00-N99),90.59,1,0.8971,Tinggi
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.001,Rendah
+L40.0,Kulit & Jaringan Subkutan (L00-L99),90.59,0,0.8354,Tinggi
+H02.3,Mata & THT (H00-H95),-,0,0.1576,Rendah
+D48.6,Darah & Imun (D50-D89),88.73,0,0.0344,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.2776,Rendah
+C76.1,Neoplasma / Onkologi (C00-D48),86.01,0,0.149,Rendah
+N94.5,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.1949,Rendah
+H93.1,Mata & THT (H00-H95),95.41,0,0.0728,Rendah
+L30.1,Kulit & Jaringan Subkutan (L00-L99),-,0,0.5518,Sedang
+P59.9,Kelompok ICD Lainnya,90.59,0,0.0014,Rendah
+K00.1,Sistem Pencernaan (K00-K93),23.09,0,0.0009,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.7544,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0024,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.19,0,0.0009,Rendah
+D39.1,Darah & Imun (D50-D89),88.78,0,0.0039,Rendah
+S82.30,Cedera & Trauma (S00-T98),-,0,0.0011,Rendah
+R00.1,Gejala & Tanda Klinis Umum (R00-R99),89.52;87.49,0,0.1487,Rendah
+H25.9,Mata & THT (H00-H95),95.09,0,0.0192,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.8481,Tinggi
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),23.49;96.54;87.12,0,0.001,Rendah
+D44.0,Darah & Imun (D50-D89),88.71,0,0.4132,Sedang
+N92.6,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0016,Rendah
+D34,Darah & Imun (D50-D89),88.71,0,0.4226,Sedang
+D23.2,Darah & Imun (D50-D89),-,0,0.242,Rendah
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.6483,Sedang
+J35.3,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+N47,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0009,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60;96.05,0,0.7989,Tinggi
+M72.27,Muskuloskeletal & Jaringan Ikat (M00-M99),88.28,0,0.0753,Rendah
+H90.5,Mata & THT (H00-H95),95.41,0,0.1285,Rendah
+N20.0,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0024,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.2645,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+I21.1,Sistem Kardiovaskular (I00-I99),96.07;99.60,0,0.1914,Rendah
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.2042,Rendah
+K80.2,Sistem Pencernaan (K00-K93),-,0,0.2144,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.9021,Tinggi
+D39.1,Darah & Imun (D50-D89),88.79,0,0.007,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,1,0.5521,Sedang
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1539,Rendah
+T16,Cedera & Trauma (S00-T98),98.11,0,0.001,Rendah
+H25.8,Mata & THT (H00-H95),13.41;13.71,0,0.4326,Sedang
+H52.0,Mata & THT (H00-H95),95.01,0,0.0743,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+N80.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+J35.2,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+H81.1,Mata & THT (H00-H95),-,0,0.5162,Sedang
+S61.0,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0015,Rendah
+H10.9,Mata & THT (H00-H95),-,0,0.1414,Rendah
+M25.62,Muskuloskeletal & Jaringan Ikat (M00-M99),93.05;93.35;93.14,0,0.0009,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0008,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0314,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.5949,Sedang
+T17.2,Cedera & Trauma (S00-T98),-,0,0.2815,Rendah
+I11.0,Sistem Kardiovaskular (I00-I99),89.52;88.72,0,0.6505,Sedang
+G81.9,Sistem Saraf (G00-G99),93.39;93.35;93.14,0,0.0399,Rendah
+D48.6,Darah & Imun (D50-D89),88.73,0,0.0033,Rendah
+K07.3,Sistem Pencernaan (K00-K93),87.12,0,0.0033,Rendah
+R22.4,Gejala & Tanda Klinis Umum (R00-R99),88.37,0,0.001,Rendah
+H00.1,Mata & THT (H00-H95),08.09,0,0.4537,Sedang
+M13.99,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.6212,Sedang
+N34.2,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0041,Rendah
+N76.0,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0108,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.6909,Sedang
+H91.8,Mata & THT (H00-H95),95.41,0,0.0009,Rendah
+J35.1,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+H61.2,Mata & THT (H00-H95),96.52,0,0.0019,Rendah
+S20.8,Cedera & Trauma (S00-T98),87.49;89.52,0,0.1385,Rendah
+D36.7,Darah & Imun (D50-D89),-,0,0.3491,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.9021,Tinggi
+B37.3,Infeksi & Parasit (A00-B99),88.79,0,0.007,Rendah
+D03.7,Darah & Imun (D50-D89),-,0,0.0356,Rendah
+H52.1,Mata & THT (H00-H95),16.21,0,0.0018,Rendah
+L02.1,Kulit & Jaringan Subkutan (L00-L99),88.71,0,0.0007,Rendah
+H93.1,Mata & THT (H00-H95),95.41,0,0.0065,Rendah
+S52.50,Cedera & Trauma (S00-T98),-,0,0.1394,Rendah
+K14.9,Sistem Pencernaan (K00-K93),24.31;25.51,0,0.001,Rendah
+A16.2,Infeksi & Parasit (A00-B99),-,0,0.2309,Rendah
+L30.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.4648,Sedang
+C11.9,Neoplasma / Onkologi (C00-D48),-,0,0.6874,Sedang
+J32.0,Sistem Pernapasan (J00-J99),-,0,0.1341,Rendah
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.5062,Sedang
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.0009,Rendah
+T83.3,Cedera & Trauma (S00-T98),88.79,0,0.3005,Rendah
+F80.9,Kesehatan Jiwa & Perilaku (F00-F99),87.03,0,0.0015,Rendah
+Q74.0,Kelainan Kongenital (Q00-Q99),-,0,0.0009,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0803,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),88.72,0,0.6845,Sedang
+K00.1,Sistem Pencernaan (K00-K93),87.12;24.8,0,0.0009,Rendah
+R07.3,Gejala & Tanda Klinis Umum (R00-R99),87.49,0,0.4216,Sedang
+S01.5,Cedera & Trauma (S00-T98),93.57,0,0.0033,Rendah
+M79.09,Muskuloskeletal & Jaringan Ikat (M00-M99),-,1,0.2183,Rendah
+I34.0,Sistem Kardiovaskular (I00-I99),-,0,0.1341,Rendah
+N30.0,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0011,Rendah
+N13.3,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0024,Rendah
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.1114,Rendah
+S92.10,Cedera & Trauma (S00-T98),-,0,0.4909,Sedang
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.19,0,0.0009,Rendah
+N91.1,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.4453,Sedang
+G62.9,Sistem Saraf (G00-G99),-,0,0.3943,Rendah
+S72.30,Cedera & Trauma (S00-T98),-,0,0.1756,Rendah
+J06.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.007,Rendah
+H10.9,Mata & THT (H00-H95),-,0,0.0018,Rendah
+I64,Sistem Kardiovaskular (I00-I99),-,0,0.1181,Rendah
+N39.0,Sistem Genitourinari / Ginjal (N00-N99),90.59,0,0.0088,Rendah
+H10.3,Mata & THT (H00-H95),-,0,0.0829,Rendah
+N93.8,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.0077,Rendah
+I25.9,Sistem Kardiovaskular (I00-I99),-,0,0.6482,Sedang
+J03.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.3028,Rendah
+L04.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0034,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.1205,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.809,Tinggi
+M70.56,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.1195,Rendah
+H93.1,Mata & THT (H00-H95),95.41,0,0.1552,Rendah
+N81.1,Sistem Genitourinari / Ginjal (N00-N99),88.79,1,0.705,Tinggi
+H25.8,Mata & THT (H00-H95),-,0,0.3572,Rendah
+H40.9,Mata & THT (H00-H95),89.11,0,0.0229,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.0134,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.007,Rendah
+T01.9,Cedera & Trauma (S00-T98),99.29;86.59,0,0.0008,Rendah
+R59.0,Gejala & Tanda Klinis Umum (R00-R99),88.71,0,0.2738,Rendah
+T16,Cedera & Trauma (S00-T98),98.11,0,0.0025,Rendah
+M86.19,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0009,Rendah
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.6108,Sedang
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.0009,Rendah
+H53.2,Mata & THT (H00-H95),-,0,0.2362,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.0047,Rendah
+N76.2,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.1949,Rendah
+K92.0,Sistem Pencernaan (K00-K93),88.76,0,0.004,Rendah
+H65.9,Mata & THT (H00-H95),95.41,0,0.0019,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.0958,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),89.52;87.49,0,0.1893,Rendah
+H35.0,Mata & THT (H00-H95),-,0,0.5386,Sedang
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0761,Rendah
+L80,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0045,Rendah
+R56.0,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0009,Rendah
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.8502,Tinggi
+L20.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.5309,Sedang
+H61.2,Mata & THT (H00-H95),96.52,0,0.0424,Rendah
+T18.2,Cedera & Trauma (S00-T98),88.19,0,0.001,Rendah
+I84.1,Sistem Kardiovaskular (I00-I99),-,0,0.0045,Rendah
+J44.8,Sistem Pernapasan (J00-J99),87.49,0,0.791,Tinggi
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.1584,Rendah
+D25.9,Darah & Imun (D50-D89),-,0,0.0038,Rendah
+J90,Sistem Pernapasan (J00-J99),87.49,0,0.6003,Sedang
+K59.0,Sistem Pencernaan (K00-K93),88.19,0,0.001,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.79,0,0.004,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2924,Rendah
+L91.0,Kulit & Jaringan Subkutan (L00-L99),99.23,0,0.0033,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0195,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0217,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.176,Rendah
+C50.9,Neoplasma / Onkologi (C00-D48),85.91,0,0.0753,Rendah
+I89.1,Sistem Kardiovaskular (I00-I99),87.49;88.71,0,0.0444,Rendah
+M47.87,Muskuloskeletal & Jaringan Ikat (M00-M99),93.01;93.39;93.21,0,0.2159,Rendah
+T83.3,Cedera & Trauma (S00-T98),88.79,0,0.007,Rendah
+K04.2,Sistem Pencernaan (K00-K93),23.49;23.70;23.2,0,0.0009,Rendah
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.5219,Sedang
+T15.0,Cedera & Trauma (S00-T98),98.21,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+D35.1,Darah & Imun (D50-D89),-,0,0.6259,Sedang
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,1,0.9046,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0024,Rendah
+I10,Sistem Kardiovaskular (I00-I99),-,0,0.0163,Rendah
+N23,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0027,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;23.49;96.54,0,0.001,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60,0,0.007,Rendah
+I48,Sistem Kardiovaskular (I00-I99),-,1,0.1394,Rendah
+R04.0,Gejala & Tanda Klinis Umum (R00-R99),21.01,1,0.0724,Rendah
+J45.9,Sistem Pernapasan (J00-J99),93.94,0,0.0568,Rendah
+L91.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0011,Rendah
+K30,Sistem Pencernaan (K00-K93),88.76,0,0.0007,Rendah
+N18.5,Sistem Genitourinari / Ginjal (N00-N99),88.76;87.49,0,0.8072,Tinggi
+K35.8,Sistem Pencernaan (K00-K93),88.76,0,0.0009,Rendah
+B09,Infeksi & Parasit (A00-B99),-,0,0.1681,Rendah
+S01.8,Cedera & Trauma (S00-T98),93.57;86.59,0,0.0008,Rendah
+I50.9,Sistem Kardiovaskular (I00-I99),88.72;87.49,0,0.7333,Tinggi
+R33,Gejala & Tanda Klinis Umum (R00-R99),57.94,0,0.2623,Rendah
+L23.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.3491,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.0361,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),88.76;87.24,0,0.036,Rendah
+E88.2,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.0045,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),91.39;88.76,0,0.036,Rendah
+H52.1,Mata & THT (H00-H95),16.21,0,0.0023,Rendah
+L04.9,Kulit & Jaringan Subkutan (L00-L99),88.71,0,0.0025,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.1949,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0949,Rendah
+D34,Darah & Imun (D50-D89),88.71;86.01,0,0.1978,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.9342,Tinggi
+H02.0,Mata & THT (H00-H95),-,0,0.0009,Rendah
+N45.9,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.003,Rendah
+G40.9,Sistem Saraf (G00-G99),-,0,0.0009,Rendah
+B90.9,Infeksi & Parasit (A00-B99),-,1,0.6132,Sedang
+H93.1,Mata & THT (H00-H95),95.41,0,0.0065,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.902,Tinggi
+C50.9,Neoplasma / Onkologi (C00-D48),-,0,0.3943,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),90.59;88.76,1,0.443,Sedang
+D48.7,Darah & Imun (D50-D89),-,0,0.003,Rendah
+I64,Sistem Kardiovaskular (I00-I99),-,0,0.2374,Rendah
+M67.4,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.707,Tinggi
+D16.4,Darah & Imun (D50-D89),-,0,0.0732,Rendah
+J32.9,Sistem Pernapasan (J00-J99),-,0,0.0045,Rendah
+K59.0,Sistem Pencernaan (K00-K93),-,0,0.0011,Rendah
+P59.9,Kelompok ICD Lainnya,-,0,0.0011,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0071,Rendah
+K04.7,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.001,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0421,Rendah
+I11.0,Sistem Kardiovaskular (I00-I99),90.59;89.52,1,0.9297,Tinggi
+M79.29,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2309,Rendah
+M54.59,Muskuloskeletal & Jaringan Ikat (M00-M99),88.76,0,0.345,Rendah
+R07.4,Gejala & Tanda Klinis Umum (R00-R99),89.52,0,0.3009,Rendah
+H04.6,Mata & THT (H00-H95),-,0,0.0038,Rendah
+H26.1,Mata & THT (H00-H95),-,0,0.242,Rendah
+H40.9,Mata & THT (H00-H95),89.11,0,0.1829,Rendah
+M32.9,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0038,Rendah
+H11.0,Mata & THT (H00-H95),-,0,0.2564,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0509,Rendah
+I10,Sistem Kardiovaskular (I00-I99),-,1,0.0761,Rendah
+S91.1,Cedera & Trauma (S00-T98),88.28;96.59;86.59,0,0.0009,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0264,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.3913,Rendah
+D39.1,Darah & Imun (D50-D89),88.79,0,0.007,Rendah
+J94.8,Sistem Pernapasan (J00-J99),97.89,0,0.1403,Rendah
+M65.24,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2564,Rendah
+M54.39,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2175,Rendah
+M17.9,Muskuloskeletal & Jaringan Ikat (M00-M99),88.27,0,0.4036,Sedang
+H10.9,Mata & THT (H00-H95),-,0,0.059,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",-,0,0.4147,Sedang
+D36.9,Darah & Imun (D50-D89),86.3,0,0.0033,Rendah
+C34.9,Neoplasma / Onkologi (C00-D48),-,0,0.614,Sedang
+N73.8,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.8212,Tinggi
+J33.9,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+K05.2,Sistem Pencernaan (K00-K93),24.99;87.12,0,0.001,Rendah
+N42.9,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.1983,Rendah
+N20.1,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.227,Rendah
+S51.9,Cedera & Trauma (S00-T98),86.59;99.29,0,0.0036,Rendah
+D13.1,Darah & Imun (D50-D89),-,0,0.0045,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),88.72,0,0.6445,Sedang
+M84.15,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.003,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+K02.8,Sistem Pencernaan (K00-K93),23.49;23.70;23.2,0,0.001,Rendah
+H20.9,Mata & THT (H00-H95),95.09,0,0.066,Rendah
+N61,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0045,Rendah
+N20.0,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0829,Rendah
+S06.90,Cedera & Trauma (S00-T98),87.03,0,0.0646,Rendah
+J18.0,Sistem Pernapasan (J00-J99),-,0,0.4395,Sedang
+I11.0,Sistem Kardiovaskular (I00-I99),87.49;88.72,0,0.8532,Tinggi
+H52.1,Mata & THT (H00-H95),95.01,0,0.0431,Rendah
+L97,Kulit & Jaringan Subkutan (L00-L99),-,0,0.3812,Rendah
+K04.1,Sistem Pencernaan (K00-K93),87.12;96.54,0,0.001,Rendah
+D34,Darah & Imun (D50-D89),-,0,0.0038,Rendah
+H60.8,Mata & THT (H00-H95),96.52,0,0.0008,Rendah
+M54.29,Muskuloskeletal & Jaringan Ikat (M00-M99),87.03,0,0.1999,Rendah
+T18.2,Cedera & Trauma (S00-T98),88.19,0,0.0009,Rendah
+H25.8,Mata & THT (H00-H95),-,0,0.3459,Rendah
+H35.8,Mata & THT (H00-H95),-,0,0.6867,Sedang
+I64,Sistem Kardiovaskular (I00-I99),-,0,0.2714,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0102,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0224,Rendah
+K30,Sistem Pencernaan (K00-K93),88.76,0,0.0007,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.8506,Tinggi
+M60.84,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.3683,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0187,Rendah
+T15.9,Cedera & Trauma (S00-T98),96.51,0,0.0025,Rendah
+H81.1,Mata & THT (H00-H95),-,0,0.707,Tinggi
+C50.9,Neoplasma / Onkologi (C00-D48),-,0,0.7755,Tinggi
+H52.1,Mata & THT (H00-H95),95.09,0,0.001,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;96.04;99.60,0,0.6331,Sedang
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0083,Rendah
+R00.2,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0011,Rendah
+H73.0,Mata & THT (H00-H95),-,0,0.5309,Sedang
+M70.11,Muskuloskeletal & Jaringan Ikat (M00-M99),81.92,0,0.2412,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.0467,Rendah
+L30.0,Kulit & Jaringan Subkutan (L00-L99),-,0,0.2664,Rendah
+N97.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.3005,Rendah
+I84.1,Sistem Kardiovaskular (I00-I99),-,0,0.0038,Rendah
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0041,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),99.60;89.52,0,0.4211,Sedang
+N60.8,Sistem Genitourinari / Ginjal (N00-N99),88.73,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+J37.0,Sistem Pernapasan (J00-J99),-,0,0.0993,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+R06.0,Gejala & Tanda Klinis Umum (R00-R99),93.94,0,0.36,Rendah
+N30.9,Sistem Genitourinari / Ginjal (N00-N99),88.76;91.39,0,0.0007,Rendah
+M13.99,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.0038,Rendah
+H16.0,Mata & THT (H00-H95),96.51,0,0.255,Rendah
+S01.5,Cedera & Trauma (S00-T98),27.51,0,0.0009,Rendah
+K40.9,Sistem Pencernaan (K00-K93),-,0,0.0009,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0276,Rendah
+L40.0,Kulit & Jaringan Subkutan (L00-L99),90.59,0,0.7968,Tinggi
+O44.0,Kehamilan & Persalinan (O00-O99),88.78,0,0.0033,Rendah
+N04.9,Sistem Genitourinari / Ginjal (N00-N99),91.39,0,0.0009,Rendah
+L43.0,Kulit & Jaringan Subkutan (L00-L99),90.59,0,0.0063,Rendah
+C44.7,Neoplasma / Onkologi (C00-D48),-,0,0.3198,Rendah
+N23,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0434,Rendah
+I11.9,Sistem Kardiovaskular (I00-I99),-,0,0.8634,Tinggi
+N21.0,Sistem Genitourinari / Ginjal (N00-N99),91.39;88.76,0,0.227,Rendah
+H35.8,Mata & THT (H00-H95),16.21,0,0.0455,Rendah
+N23,Sistem Genitourinari / Ginjal (N00-N99),87.24,0,0.0028,Rendah
+H90.0,Mata & THT (H00-H95),95.41,0,0.0009,Rendah
+N35.9,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.1576,Rendah
+J00,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+C44.9,Neoplasma / Onkologi (C00-D48),-,0,0.306,Rendah
+H61.2,Mata & THT (H00-H95),96.52,0,0.0566,Rendah
+H52.0,Mata & THT (H00-H95),95.01,0,0.0614,Rendah
+J06.8,Sistem Pernapasan (J00-J99),-,0,0.0009,Rendah
+C54.1,Neoplasma / Onkologi (C00-D48),-,0,0.2815,Rendah
+I69.4,Sistem Kardiovaskular (I00-I99),-,0,0.2564,Rendah
+K04.1,Sistem Pencernaan (K00-K93),23.11;23.01,0,0.0095,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0815,Rendah
+F82,Kesehatan Jiwa & Perilaku (F00-F99),-,0,0.0011,Rendah
+R51,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0038,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0473,Rendah
+S61.9,Cedera & Trauma (S00-T98),93.57;86.59;99.29,0,0.0008,Rendah
+G82.1,Sistem Saraf (G00-G99),-,0,0.6943,Sedang
+S62.61,Cedera & Trauma (S00-T98),88.35,0,0.2915,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+D24,Darah & Imun (D50-D89),85.91,0,0.1705,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.0018,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0014,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60,0,0.576,Sedang
+K40.9,Sistem Pencernaan (K00-K93),-,0,0.0009,Rendah
+I25.9,Sistem Kardiovaskular (I00-I99),-,0,0.2374,Rendah
+H52.1,Mata & THT (H00-H95),95.09,0,0.01,Rendah
+S61.0,Cedera & Trauma (S00-T98),86.59;96.59;99.29,0,0.0015,Rendah
+S42.00,Cedera & Trauma (S00-T98),-,0,0.0011,Rendah
+H25.8,Mata & THT (H00-H95),-,0,0.614,Sedang
+C34.9,Neoplasma / Onkologi (C00-D48),87.49;90.59,0,0.8287,Tinggi
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,1,0.8903,Tinggi
+J44.9,Sistem Pernapasan (J00-J99),87.49,0,0.6495,Sedang
+H25.9,Mata & THT (H00-H95),-,0,0.0114,Rendah
+G40.9,Sistem Saraf (G00-G99),87.03;90.59,0,0.0016,Rendah
+M70.11,Muskuloskeletal & Jaringan Ikat (M00-M99),-,0,0.2183,Rendah
+I25.0,Sistem Kardiovaskular (I00-I99),89.52,0,0.4985,Sedang
+H52.1,Mata & THT (H00-H95),16.21,0,0.0018,Rendah
+N19,Sistem Genitourinari / Ginjal (N00-N99),91.39;87.49;88.72,0,0.1499,Rendah
+H53.1,Mata & THT (H00-H95),95.09,0,0.0806,Rendah
+G62.9,Sistem Saraf (G00-G99),88.27,0,0.2949,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.1252,Rendah
+H52.1,Mata & THT (H00-H95),-,0,0.0032,Rendah
+M47.27,Muskuloskeletal & Jaringan Ikat (M00-M99),93.21;93.34,0,0.334,Rendah
+N31.9,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.0038,Rendah
+J44.8,Sistem Pernapasan (J00-J99),-,0,0.0031,Rendah
+S82.30,Cedera & Trauma (S00-T98),-,0,0.0009,Rendah
+E11.9,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.9247,Tinggi
+J44.9,Sistem Pernapasan (J00-J99),-,0,0.6104,Sedang
+R33,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0041,Rendah
+S01.8,Cedera & Trauma (S00-T98),86.59,0,0.0009,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.0009,Rendah
+N19,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.6382,Sedang
+D39.1,Darah & Imun (D50-D89),88.79,0,0.8212,Tinggi
+A16.2,Infeksi & Parasit (A00-B99),90.59;87.49,0,0.2741,Rendah
+H00.1,Mata & THT (H00-H95),08.09,0,0.001,Rendah
+H25.9,Mata & THT (H00-H95),-,0,0.0084,Rendah
+S82.70,Cedera & Trauma (S00-T98),88.37,0,0.3288,Rendah
+A16.2,Infeksi & Parasit (A00-B99),-,0,0.3812,Rendah
+R07.3,Gejala & Tanda Klinis Umum (R00-R99),-,0,0.0993,Rendah
+L23.5,Kulit & Jaringan Subkutan (L00-L99),-,0,0.1193,Rendah
+S61.0,Cedera & Trauma (S00-T98),93.57;86.59;99.29,0,0.0015,Rendah
+T16,Cedera & Trauma (S00-T98),98.11,0,0.0028,Rendah
+J45.9,Sistem Pernapasan (J00-J99),93.94,0,0.0037,Rendah
+B35.6,Infeksi & Parasit (A00-B99),-,0,0.0356,Rendah
+H26.1,Mata & THT (H00-H95),89.11,0,0.0008,Rendah
+H26.1,Mata & THT (H00-H95),-,0,0.0829,Rendah
+L02.9,Kulit & Jaringan Subkutan (L00-L99),-,0,0.0038,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.1421,Rendah
+H35.8,Mata & THT (H00-H95),-,0,0.7267,Tinggi
+I11.9,Sistem Kardiovaskular (I00-I99),88.76,1,0.2895,Rendah
+H66.1,Mata & THT (H00-H95),96.52,0,0.0461,Rendah
+D24,Darah & Imun (D50-D89),-,0,0.0038,Rendah
+I46.9,Sistem Kardiovaskular (I00-I99),89.52;99.60,0,0.1636,Rendah
+S52.50,Cedera & Trauma (S00-T98),88.23,0,0.4537,Sedang
+B35.4,Infeksi & Parasit (A00-B99),-,0,0.1681,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),91.39;88.76,0,0.0005,Rendah
+S52.30,Cedera & Trauma (S00-T98),88.22,0,0.0025,Rendah
+H52.1,Mata & THT (H00-H95),95.01,0,0.001,Rendah
+B18.1,Infeksi & Parasit (A00-B99),-,0,0.0038,Rendah
+E45,"Endokrin, Nutrisi & Metabolik (E00-E90)",90.59,0,0.0014,Rendah
+J22,Sistem Pernapasan (J00-J99),87.49,0,0.0399,Rendah
+N73.9,Sistem Genitourinari / Ginjal (N00-N99),88.79,0,0.1791,Rendah
+H25.9,Mata & THT (H00-H95),13.41;13.71,0,0.1142,Rendah
+J22,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+D36.9,Darah & Imun (D50-D89),88.76,0,0.0027,Rendah
+S61.0,Cedera & Trauma (S00-T98),93.57;86.59,0,0.0008,Rendah
+R06.0,Gejala & Tanda Klinis Umum (R00-R99),93.94,0,0.0521,Rendah
+H43.3,Mata & THT (H00-H95),-,0,0.3198,Rendah
+N40,Sistem Genitourinari / Ginjal (N00-N99),88.76,0,0.0276,Rendah
+N93.9,Sistem Genitourinari / Ginjal (N00-N99),91.39;88.79,1,0.3849,Rendah
+R10.4,Gejala & Tanda Klinis Umum (R00-R99),88.76,0,0.0233,Rendah
+M41.99,Muskuloskeletal & Jaringan Ikat (M00-M99),87.24,0,0.001,Rendah
+E11.4,"Endokrin, Nutrisi & Metabolik (E00-E90)",88.21,0,0.3285,Rendah
+K04.7,Sistem Pencernaan (K00-K93),87.12;24.99,0,0.001,Rendah
+I25.9,Sistem Kardiovaskular (I00-I99),89.52,0,0.0687,Rendah
+R00.2,Gejala & Tanda Klinis Umum (R00-R99),87.49,0,0.403,Sedang
+J30.0,Sistem Pernapasan (J00-J99),-,0,0.0011,Rendah
+N31.9,Sistem Genitourinari / Ginjal (N00-N99),-,0,0.5181,Sedang

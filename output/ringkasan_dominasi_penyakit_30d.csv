@@ -1,0 +1,9 @@
+kelompok_penyakit,total_prediksi_30_hari,rata_rata_harian,mae_uji_30d,peringkat_dominasi
+Mata & THT (H00-H95),112,3.73,1.77,1
+Sistem Genitourinari / Ginjal (N00-N99),49,1.63,1.2,2
+Sistem Kardiovaskular (I00-I99),48,1.6,1.27,3
+Sistem Pencernaan (K00-K93),47,1.57,1.23,4
+Muskuloskeletal & Jaringan Ikat (M00-M99),46,1.53,0.8,5
+Cedera & Trauma (S00-T98),40,1.33,0.8,6
+Gejala & Tanda Klinis Umum (R00-R99),35,1.17,0.97,7
+Sistem Pernapasan (J00-J99),31,1.03,1.23,8

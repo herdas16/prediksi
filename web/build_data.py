@@ -7,6 +7,7 @@ Dijalankan setiap kali pipeline prediksi selesai:
 import csv
 import json
 import math
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -27,6 +28,11 @@ SAMPLE_COLS = [
 def read_csv(name: str) -> list[dict]:
     with open(OUTPUT_DIR / name, newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def read_csv_optional(name: str) -> list[dict]:
+    """Baca CSV bila ada; Modul 2 boleh belum dijalankan."""
+    return read_csv(name) if (OUTPUT_DIR / name).exists() else []
 
 
 def as_int(value: object, default: int = 0) -> int:
@@ -149,6 +155,94 @@ def scan_raw(path: Path) -> dict:
     }
 
 
+def build_module2() -> dict:
+    """Ringkas keluaran Modul 2 (LightGBM) untuk halaman dashboard."""
+    module2: dict = {}
+
+    risk_eval = read_csv_optional("evaluasi_risiko_komorbid_lgbm.csv")
+    risk_sample = read_csv_optional("prediksi_risiko_pasien_sample.csv")
+    if risk_eval and risk_sample:
+        ev = risk_eval[0]
+        categories = {"Rendah": 0, "Sedang": 0, "Tinggi": 0}
+        groups: dict[str, dict] = {}
+        for row in risk_sample:
+            category = (row.get("kategori_risiko") or "Rendah").strip()
+            categories[category] = categories.get(category, 0) + 1
+            group = (row.get("icd_group") or "—").strip()
+            item = groups.setdefault(
+                group, {"group": group, "total": 0, "Rendah": 0, "Sedang": 0, "Tinggi": 0}
+            )
+            item["total"] += 1
+            item[category] = item.get(category, 0) + 1
+
+        top = sorted(
+            risk_sample,
+            key=lambda r: as_float(r.get("probabilitas_risiko")),
+            reverse=True,
+        )[:25]
+        module2["risk"] = {
+            "model": (ev.get("model") or "LightGBM").strip(),
+            "targets": [t.strip() for t in (ev.get("target_prefix") or "").split(",") if t.strip()],
+            "features": as_int(ev.get("jumlah_fitur_multihot")),
+            "rocAuc": round(as_float(ev.get("roc_auc")), 4),
+            "f1": round(as_float(ev.get("f1_score")), 4),
+            "prevalence": round(as_float(ev.get("prevalensi_positif_persen")), 2),
+            "total": len(risk_sample),
+            "categories": categories,
+            "byGroup": sorted(
+                groups.values(), key=lambda x: (-x["Tinggi"], -x["Sedang"], x["group"])
+            ),
+            "top": [
+                {
+                    "diag": (r.get("primary_diag") or "—").strip(),
+                    "group": (r.get("icd_group") or "—").strip(),
+                    "proc": (r.get("proclist") or "—").strip(),
+                    "probability": round(as_float(r.get("probabilitas_risiko")), 4),
+                    "category": (r.get("kategori_risiko") or "—").strip(),
+                }
+                for r in top
+            ],
+        }
+
+    disease_summary = read_csv_optional("ringkasan_dominasi_penyakit_30d.csv")
+    disease_daily = read_csv_optional("prediksi_kelompok_penyakit_30d.csv")
+    if disease_summary and disease_daily:
+        groups = [
+            {
+                "name": (row.get("kelompok_penyakit") or "—").strip(),
+                "total": as_int(row.get("total_prediksi_30_hari")),
+                "avg": round(as_float(row.get("rata_rata_harian")), 2),
+                "mae": round(as_float(row.get("mae_uji_30d")), 2),
+                "rank": as_int(row.get("peringkat_dominasi")),
+            }
+            for row in disease_summary
+        ]
+        groups.sort(key=lambda g: g["rank"])
+
+        series_map: dict[str, list] = {}
+        for row in disease_daily:
+            name = (row.get("kelompok_penyakit") or "—").strip()
+            series_map.setdefault(name, []).append(
+                {"date": row.get("tanggal", ""), "value": as_int(row.get("prediksi_kunjungan"))}
+            )
+        for points in series_map.values():
+            points.sort(key=lambda p: p["date"])
+        dates = sorted({p["date"] for points in series_map.values() for p in points})
+
+        module2["disease"] = {
+            "days": len(dates),
+            "start": dates[0] if dates else "",
+            "end": dates[-1] if dates else "",
+            "total": sum(g["total"] for g in groups),
+            "groups": groups,
+            "series": [
+                {"name": g["name"], "points": series_map.get(g["name"], [])} for g in groups
+            ],
+        }
+
+    return module2
+
+
 def main() -> None:
     historical_raw = read_csv("historis_harian_rajal_non_z.csv")
     evaluation_raw = read_csv("evaluasi_model_rajal_non_z_30d.csv")
@@ -216,6 +310,7 @@ def main() -> None:
         "evaluation": evaluation,
         "forecast": forecast,
         "raw": raw,
+        "module2": build_module2(),
     }
 
     with open(TARGET, "w", encoding="utf-8") as fh:
@@ -225,7 +320,8 @@ def main() -> None:
 
     print(
         f"Wrote {TARGET} ({len(historical)} historis, {len(evaluation)} model, "
-        f"{len(forecast)} prediksi, raw samples {len(raw.get('samples', []))})"
+        f"{len(forecast)} prediksi, raw samples {len(raw.get('samples', []))}, "
+        f"modul2 {'ada' if data.get('module2') else 'kosong'})"
     )
 
 

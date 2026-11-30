@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sistematika Dashboard — Modul 1 (XGBoost · Ridge · KNN)</title>
+<style>
+  :root {
+    --bg: #eef2f5;
+    --surface: #ffffff;
+    --surface-2: #f6f9fb;
+    --ink: #0e1b26;
+    --ink-soft: #2c3b49;
+    --muted: #61707e;
+    --line: #dbe3ea;
+    --line-soft: #e8eef3;
+    --brand: #0e7490;
+    --brand-deep: #0b5566;
+    --brand-wash: #e6f4f7;
+    --xgb: #0e7490;
+    --ridge: #b45309;
+    --knn: #5b6b7b;
+    --low: #0e9f6e;
+    --normal: #2563eb;
+    --high: #dc2626;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 14px 30px -18px rgba(16, 24, 40, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(1200px 480px at 50% -220px, #ffffff 0%, rgba(255,255,255,0) 70%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 56px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-wash);
+    border: 1px solid #bfe3ea;
+    color: var(--brand-deep);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--low); }
+  h1 { margin: 14px 0 6px; font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.2; }
+  .sub { margin: 0; color: var(--muted); font-size: .95rem; max-width: 780px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: .8rem;
+    color: var(--ink-soft);
+  }
+  .chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .section { margin-top: 26px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.01em; }
+  .section-head p { margin: 4px 0 0; color: var(--muted); font-size: .84rem; }
+  .note {
+    display: flex;
+    gap: 10px;
+    background: var(--brand-wash);
+    border: 1px solid #cfe8ee;
+    color: #0b4f5f;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: .84rem;
+    margin-top: 12px;
+  }
+  .note svg { flex: none; margin-top: 2px; opacity: .8; }
+  .note b { color: var(--brand-deep); }
+
+  /* timeline */
+  .timeline { position: relative; margin-top: 14px; padding-left: 8px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 22px; top: 14px; bottom: 18px;
+    width: 2px; background: linear-gradient(180deg, #bfe3ea, #e2e9ef);
+  }
+  .titem { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  .tdot {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: .8rem;
+    display: grid; place-items: center; margin: 2px 0 0 7px;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tcard {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow);
+  }
+  .tcard h3 { margin: 0; font-size: .93rem; }
+  .tcard p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
+  .tmeta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: .7rem; font-weight: 700; color: var(--brand-deep);
+    background: var(--brand-wash); border: 1px solid #cfe8ee;
+    border-radius: 999px; padding: 2px 8px;
+  }
+  .tag.gray { color: var(--ink-soft); background: var(--surface-2); border-color: var(--line-soft); }
+
+  /* nav flow */
+  .navflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .navpill {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 11px; font-size: .8rem; font-weight: 600;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  .navpill small { display: block; color: var(--muted); font-weight: 500; font-size: .68rem; }
+  .navarrow { color: #9fb0bd; font-weight: 700; }
+  .navpill.active { border-color: #bfe3ea; background: var(--brand-wash); color: var(--brand-deep); }
+
+  /* page cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 16px 14px; box-shadow: var(--shadow);
+    border-top: 3px solid var(--brand);
+  }
+  .card h3 { margin: 0; font-size: .98rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .7rem; font-weight: 600; color: var(--brand-deep); background: var(--brand-wash); border: 1px solid #cfe8ee; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .q { margin: 6px 0 0; color: var(--muted); font-size: .8rem; font-style: italic; }
+  .card ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .card li { position: relative; padding-left: 16px; font-size: .8rem; color: var(--ink-soft); }
+  .card li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: #9fc6d1; }
+  .src { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .72rem; color: var(--muted); }
+  .src code { font-size: .7rem; }
+
+  /* models */
+  .models { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+  .model { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); border-top: 4px solid var(--xgb); }
+  .model.ridge { border-top-color: var(--ridge); }
+  .model.knn { border-top-color: var(--knn); }
+  .model h3 { margin: 0; font-size: 1rem; }
+  .role { margin: 3px 0 0; color: var(--muted); font-size: .78rem; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+  .metric { background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 9px; padding: 7px 8px; text-align: center; }
+  .metric span { display: block; font-size: .62rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+  .metric b { display: block; margin-top: 2px; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .model p.desc { margin: 10px 0 0; font-size: .8rem; color: var(--ink-soft); }
+
+  /* code + table */
+  pre {
+    margin: 12px 0 0; background: #0e1b26; color: #d7e6ee;
+    border-radius: 12px; padding: 14px 16px; overflow: auto;
+    font-size: .74rem; line-height: 1.6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef4f7; padding: 1px 5px; border-radius: 5px; font-size: .78em; color: #0b4f5f; }
+  .table-wrap { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: .82rem; min-width: 560px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); }
+  th { background: var(--surface-2); color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .best { background: var(--brand-wash); font-weight: 700; }
+
+  .footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+  .footer a { color: var(--brand-deep); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .76rem; color: var(--ink-soft); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 14px 40px; }
+    .hero { padding: 20px 18px; }
+    h1 { font-size: 1.4rem; }
+    .navarrow { display: none; }
+    .navflow { gap: 6px; }
+    .navpill { flex: 1 1 46%; }
+    .models { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .hero, .card, .model, .tcard, table { box-shadow: none; }
+    .section { break-inside: avoid; }
+    .card, .model, .titem { break-inside: avoid; }
+    pre { background: #f6f9fb; color: #0e1b26; border: 1px solid #dbe3ea; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow"><span class="dot"></span> Modul 1 · 3 Model Awal</span>
+    <h1>Sistematika Dashboard Web — Prediksi Kunjungan Rawat Jalan</h1>
+    <p class="sub">
+      Alur lengkap dari file ekspor E-Klaim sampai angka yang tampil di dashboard:
+      bagaimana data dibersihkan, bagaimana tiga model memprediksi, dan apa yang ditampilkan di setiap halaman.
+    </p>
+    <div class="chips">
+      <span class="chip"><b>272</b> hari historis</span>
+      <span class="chip"><b>4.610</b> kunjungan non-Z</span>
+      <span class="chip"><b>3</b> model: XGBoost · Ridge · KNN</span>
+      <span class="chip"><b>481</b> prediksi XGBoost / 30 hari</span>
+      <span class="chip"><b>6</b> halaman Modul 1</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>1. Alur Data</h2>
+        <p>Dari 74.297 baris mentah menjadi deret 272 hari dan prediksi 30 hari.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="titem">
+        <div class="tdot">1</div>
+        <div class="tcard">
+          <h3>Sumber data mentah</h3>
+          <p><code>data/DataPasien_Jan-Okt.TXT</code> — ekspor E-Klaim, tab-separated, ±114 MB.</p>
+          <div class="tmeta"><span class="tag">74.297 baris</span><span class="tag">78 kolom</span><span class="tag gray">PTD · ADMISSION_DATE · DIAGLIST</span></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tdot">2</div>
+        <div class="tcard">
+          <h3>Pembersihan &amp; filter</h3>
+          <p>Deduplikasi SEP → ambil rawat jalan (PTD = 2) → buang kunjungan dengan diagnosis utama berawalan <b>Z</b> (kontrol rutin).</p>
+          <div class="tmeta"><span class="tag">−69.687 kode Z</span><span class="tag">4.610 non-Z</span></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tdot">3</div>
+        <div class="tcard">
+          <h3>Agregasi harian &amp; fitur</h3>
+          <p>Satu baris = satu tanggal. Tanggal kosong diisi 0. Dibentuk 5 fitur: hari, akhir pekan, lag 1, lag 7, rata-rata 7 hari.</p>
+          <div class="tmeta"><span class="tag">272 hari</span><span class="tag gray">1 Jan – 29 Sep 2026</span><span class="tag">5 fitur</span></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tdot">4</div>
+        <div class="tcard">
+          <h3>Tiga model awal</h3>
+          <p>Latih pada data historis, uji pada 30 hari terakhir, lalu proyeksikan 30 hari ke depan secara berantai.</p>
+          <div class="tmeta"><span class="tag" style="color:#0e7490">XGBoost</span><span class="tag" style="color:#b45309">Ridge</span><span class="tag" style="color:#5b6b7b">KNN</span></div>
+        </div>
+      </div>
+
+      <div class="titem">
+        <div class="tdot">5</div>
+        <div class="tcard">
+          <h3>Jembatan ke dashboard</h3>
+          <p><code>predict_outpatient_30d.py</code> menulis 3 CSV → <code>web/build_data.py</code> menulis <code>web/data.js</code> → <code>app.js</code> merender halaman.</p>
+          <div class="tmeta"><span class="tag">3 CSV</span><span class="tag">window.DSS_DATA</span><span class="tag">6 halaman</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor" stroke="none"/></svg>
+      <div><b>Intinya:</b> dashboard tidak menghitung ulang prediksi di browser. Semua angka sudah dihitung Python, disimpan di <code>data.js</code>, lalu hanya ditampilkan oleh JavaScript.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>2. Alur Tampilan</h2>
+        <p>Enam halaman Modul 1 dihubungkan oleh hash router tanpa reload.</p>
+      </div>
+    </div>
+
+    <div class="navflow">
+      <span class="navpill active">Ringkasan<small>#/ringkasan</small></span>
+      <span class="navarrow">→</span>
+      <span class="navpill">Prediksi 30 Hari<small>#/prediksi</small></span>
+      <span class="navarrow">→</span>
+      <span class="navpill">Data Mentah<small>#/data-mentah</small></span>
+      <span class="navarrow">→</span>
+      <span class="navpill">Data Proses<small>#/data-proses</small></span>
+      <span class="navarrow">→</span>
+      <span class="navpill">Pembahasan<small>#/pembahasan/xgboost</small></span>
+      <span class="navarrow">→</span>
+      <span class="navpill">Data Historis<small>#/historis</small></span>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor" stroke="none"/></svg>
+      <div><b>Menu Pembahasan</b> punya tiga subhalaman: <code>#/pembahasan/xgboost</code>, <code>#/pembahasan/ridge</code>, dan <code>#/pembahasan/knn</code>. Halaman <b>Modul 2 · Penyakit</b> (<code>#/modul2</code>) adalah modul terpisah dan tidak termasuk hitungan enam halaman Modul 1 di atas.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>3. Apa yang Tampil di Setiap Halaman</h2>
+        <p>Setiap halaman menjawab satu pertanyaan operasional.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Ringkasan <span class="hash">#/ringkasan</span></h3>
+        <p class="q">“Berapa total kunjungan bulan depan, dan seberapa padat layanan?”</p>
+        <ul>
+          <li>4 KPI: total 481, rata-rata 16,0/hari, model terbaik, periode historis</li>
+          <li>Grafik 3 garis: XGBoost, Ridge, KNN (legenda bisa diklik)</li>
+          <li>Distribusi kepadatan: 18 Rendah · 12 Normal · 0 Tinggi</li>
+          <li>Perbandingan model: MAE, RMSE, akurasi</li>
+        </ul>
+        <div class="src">Sumber: <code>forecast</code>, <code>evaluation</code>, <code>historical</code></div>
+      </article>
+
+      <article class="card" style="border-top-color:#0e9f6e">
+        <h3>Prediksi 30 Hari <span class="hash">#/prediksi</span></h3>
+        <p class="q">“Tanggal berapa yang ramai, dan berapa total per bulan?”</p>
+        <ul>
+          <li>KPI: total, rata-rata, hari terpadat (5 Okt, 27), hari tersepi (11 Okt, 1)</li>
+          <li>Rekap per bulan: September 25 · Oktober 456 · total 481</li>
+          <li>Kalender kepadatan 30 hari dengan warna status</li>
+          <li>5 hari terpadat + tabel harian dengan filter status</li>
+        </ul>
+        <div class="src">Sumber: <code>forecast</code>, <code>thresholds</code></div>
+      </article>
+
+      <article class="card" style="border-top-color:#5b6b7b">
+        <h3>Data Mentah <span class="hash">#/data-mentah</span></h3>
+        <p class="q">“Dari file seperti apa angka ini berasal?”</p>
+        <ul>
+          <li>5 statistik: 74.297 baris · 78 kolom · 74.297 rawat jalan · 69.687 kode Z dibuang · 4.610 non-Z</li>
+          <li>Cuplikan 20 baris asli (nama &amp; SEP disamarkan)</li>
+          <li>Daftar 78 kolom; 3 kolom yang dipakai prediksi disorot</li>
+        </ul>
+        <div class="src">Sumber: <code>raw</code></div>
+      </article>
+
+      <article class="card" style="border-top-color:#b45309">
+        <h3>Data Proses <span class="hash">#/data-proses</span></h3>
+        <p class="q">“Bagaimana 74 ribu baris menjadi 272 hari deret waktu?”</p>
+        <ul>
+          <li>7 langkah pengolahan bernomor</li>
+          <li>Dari baca file → hapus PII → filter PTD → buang Z → agregasi → fitur</li>
+          <li>Tabel 272 baris tanggal, hari, jumlah kunjungan, jenis hari</li>
+        </ul>
+        <div class="src">Sumber: <code>raw</code>, <code>historical</code></div>
+      </article>
+
+      <article class="card" style="border-top-color:#7c3aed">
+        <h3>Pembahasan <span class="hash">#/pembahasan/xgboost</span></h3>
+        <p class="q">“Mengapa model ini dipakai, dan bagaimana perilakunya?”</p>
+        <ul>
+          <li>Penjelasan cara kerja model dalam bahasa awam</li>
+          <li>5 statistik: total, rata-rata, akurasi, hari tersibuk, hari tersepi</li>
+          <li>Grafik prediksi 30 hari dengan warna status</li>
+          <li>Sebaran kepadatan, tabel harian, dan alasan memilih model</li>
+        </ul>
+        <div class="src">Sumber: <code>forecast</code>, <code>evaluation</code></div>
+      </article>
+
+      <article class="card" style="border-top-color:#2563eb">
+        <h3>Data Historis <span class="hash">#/historis</span></h3>
+        <p class="q">“Pola masa lalu seperti apa yang dipelajari model?”</p>
+        <ul>
+          <li>4 statistik: rata-rata harian, hari kerja, akhir pekan, puncak 42</li>
+          <li>Mode: Per Bulan · Rata-rata 7 Hari · Harian</li>
+          <li>Grafik tren + rekap total per bulan</li>
+        </ul>
+        <div class="src">Sumber: <code>historical</code></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>4. Tiga Model Awal</h2>
+        <p>Dilatih pada data yang sama; dipilih berdasarkan MAE terkecil.</p>
+      </div>
+    </div>
+
+    <div class="models">
+      <article class="model">
+        <h3>XGBoost</h3>
+        <p class="role">Model utama — gradient boosting</p>
+        <div class="metrics">
+          <div class="metric"><span>MAE</span><b>4,40</b></div>
+          <div class="metric"><span>RMSE</span><b>6,35</b></div>
+          <div class="metric"><span>Akurasi</span><b>73,9%</b></div>
+        </div>
+        <p class="desc">Menggabungkan banyak pohon keputusan kecil. Paling baik menangkap pola naik-turun antarhari, sehingga dipakai sebagai acuan utama.</p>
+      </article>
+
+      <article class="model ridge">
+        <h3>Ridge Regression</h3>
+        <p class="role">Pembanding linear</p>
+        <div class="metrics">
+          <div class="metric"><span>MAE</span><b>5,33</b></div>
+          <div class="metric"><span>RMSE</span><b>6,94</b></div>
+          <div class="metric"><span>Akurasi</span><b>68,4%</b></div>
+        </div>
+        <p class="desc">Mencari hubungan garis lurus dengan penalti agar stabil. Sederhana dan mudah dijelaskan, tetapi kurang menangkap perubahan tajam.</p>
+      </article>
+
+      <article class="model knn">
+        <h3>KNN</h3>
+        <p class="role">Pembanding berbasis kemiripan</p>
+        <div class="metrics">
+          <div class="metric"><span>MAE</span><b>5,43</b></div>
+          <div class="metric"><span>RMSE</span><b>7,44</b></div>
+          <div class="metric"><span>Akurasi</span><b>67,8%</b></div>
+        </div>
+        <p class="desc">Melihat 5 hari lampau yang paling mirip, lalu merata-ratakan. Bagus mengikuti pola historis, tetapi bisa kurang tajam bila pola berubah.</p>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Model</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">Akurasi</th><th class="num">Total 30 hari</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr class="best"><td>XGBoost</td><td class="num">4,40</td><td class="num">6,35</td><td class="num">73,9%</td><td class="num">481</td><td>Terbaik</td></tr>
+        <tr><td>Ridge Regression</td><td class="num">5,33</td><td class="num">6,94</td><td class="num">68,4%</td><td class="num">498</td><td>Pembanding</td></tr>
+        <tr><td>KNN</td><td class="num">5,43</td><td class="num">7,44</td><td class="num">67,8%</td><td class="num">523</td><td>Pembanding</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#0e9f6e"></i> Rendah ≤ 18 pasien</span>
+      <span><i style="background:#2563eb"></i> Normal 19–28 pasien</span>
+      <span><i style="background:#dc2626"></i> Tinggi &gt; 28 pasien</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>5. Kontrak Data Dashboard</h2>
+        <p>Satu objek yang dibaca semua halaman: <code>window.DSS_DATA</code>.</p>
+      </div>
+    </div>
+
+<pre>window.DSS_DATA = {
+  generatedAt, source,
+  thresholds:  { p30: 18, p75: 28 },
+  accuracyRef: { mean: 16.87, days: 30 },
+  historical:  [ { date, visits, dow, weekend } ],      // 272 hari
+  evaluation:  [ { model, mae, rmse, best, accuracy } ], // 3 model
+  forecast:    [ { date, day, weekend,
+                   xgboost, ridge, knn, status } ],      // 30 hari
+  raw:         { file, totalRows, columns, rajal,
+                 zRemoved, nonZ, dateMin, dateMax, samples }
+};</pre>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor" stroke="none"/></svg>
+      <div><b>Konsistensi:</b> karena Ringkasan, Prediksi 30 Hari, dan Pembahasan membaca <code>forecast</code> yang sama, satu kali menjalankan ulang pipeline akan memperbarui semua halaman sekaligus.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>6. Berkas yang Terlibat</h2>
+        <p>Alur singkat dari Python ke browser.</p>
+      </div>
+    </div>
+
+<pre>data/DataPasien_Jan-Okt.TXT
+  └─ src/predict_outpatient_30d.py
+       ├─ output/historis_harian_rajal_non_z.csv
+       ├─ output/evaluasi_model_rajal_non_z_30d.csv
+       └─ output/hasil_prediksi_rajal_non_z_30d.csv
+            └─ web/build_data.py
+                 └─ web/data.js  (window.DSS_DATA)
+                      ├─ web/index.html
+                      ├─ web/app.js
+                      └─ web/styles.css  (hasil npm run build:css)</pre>
+  </section>
+
+  <footer class="footer">
+    <p>
+      Dokumen visual Modul 1 · dibuat untuk proyek DSS Prediksi Kunjungan Rawat Jalan (Non-Kode Z).
+      Versi rinci: <a href="01-alur-data.md">01-alur-data.md</a> ·
+      <a href="02-alur-tampilan.md">02-alur-tampilan.md</a> ·
+      <a href="03-peta-komponen.md">03-peta-komponen.md</a> ·
+      <a href="04-model-modul1.md">04-model-modul1.md</a>.
+    </p>
+    <p>Catatan: semua angka adalah hasil prediksi untuk perencanaan, bukan kepastian.</p>
+  </footer>
+
+</div>
+</body>
+</html>

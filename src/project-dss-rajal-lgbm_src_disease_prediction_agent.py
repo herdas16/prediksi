@@ -246,9 +246,9 @@ def run_comorbidity_risk_model(df: pd.DataFrame) -> None:
     eval_out.to_csv(eval_path, index=False)
 
     sample_out = pd.DataFrame({
-        "primary_diag": df.loc[X_test.index, "primary_diag"].values,
-        "icd_group": df.loc[X_test.index, "icd_group"].values,
-        "proclist": df.loc[X_test.index, "PROCLIST"].fillna("-").values if "PROCLIST" in df.columns else "-",
+        "primary_diag": df["primary_diag"].iloc[X_test.index].values,
+        "icd_group": df["icd_group"].iloc[X_test.index].values,
+        "proclist": df["PROCLIST"].iloc[X_test.index].fillna("-").values if "PROCLIST" in df.columns else "-",
         "aktual_komorbid": y_test,
         "probabilitas_risiko": np.round(y_prob, 4),
         "kategori_risiko": np.where(y_prob >= 0.7, "Tinggi", np.where(y_prob >= 0.4, "Sedang", "Rendah")),

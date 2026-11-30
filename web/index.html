@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DSS Prediksi Kunjungan Rawat Jalan · Non-Kode Z</title>
-  <link rel="stylesheet" href="styles.css?v=20261129" />
+  <link rel="stylesheet" href="styles.css?v=20261131" />
 </head>
 <body>
   <!-- ============================ TOPBAR ============================ -->
@@ -30,6 +30,7 @@
     <div class="mx-auto flex max-w-[1180px] flex-wrap items-center gap-0.5 px-6">
       <a href="#/ringkasan" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Ringkasan</a>
       <a href="#/prediksi" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Prediksi 30 Hari</a>
+      <a href="#/modul2" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Modul 2 · Penyakit</a>
       <a href="#/data-mentah" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Mentah</a>
       <a href="#/data-proses" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Proses</a>
       <div class="nav__group relative flex items-center">
@@ -38,6 +39,7 @@
           <a href="#/pembahasan/xgboost" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">XGBoost</b><span class="text-[0.72rem] font-medium text-muted">Model utama</span></a>
           <a href="#/pembahasan/ridge" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">Ridge Regression</b><span class="text-[0.72rem] font-medium text-muted">Pembanding linear</span></a>
           <a href="#/pembahasan/knn" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">KNN</b><span class="text-[0.72rem] font-medium text-muted">Pembanding berbasis jarak</span></a>
+          <a href="#/pembahasan/lightgbm" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">LightGBM + Multi-Hot</b><span class="text-[0.72rem] font-medium text-muted">Modul 2 · risiko &amp; kelompok penyakit</span></a>
         </div>
       </div>
       <a href="#/historis" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Historis</a>
@@ -312,6 +314,11 @@
       </div>
     </section>
 
+    <!-- ============================ MODUL 2: PENYAKIT ============================ -->
+    <section class="view space-y-[18px]" data-view="modul2">
+      <div id="module2Content"></div>
+    </section>
+
     <footer class="mt-1.5 border-t border-line pt-[18px] text-[0.78rem] text-muted">
       <p class="my-0.5">
         Sumber data: <strong id="footerSource">—</strong> · Cakupan: pasien rawat jalan non-kode Z ·
@@ -321,7 +328,7 @@
     </footer>
   </main>
 
-  <script src="data.js?v=20261129"></script>
-  <script src="app.js?v=20261129"></script>
+  <script src="data.js?v=20261131"></script>
+  <script src="app.js?v=20261131"></script>
 </body>
 </html>

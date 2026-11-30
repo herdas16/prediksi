@@ -1,0 +1,241 @@
+tanggal,kelompok_penyakit,prediksi_kunjungan
+2026-09-30,Mata & THT (H00-H95),9
+2026-10-01,Mata & THT (H00-H95),1
+2026-10-02,Mata & THT (H00-H95),6
+2026-10-03,Mata & THT (H00-H95),1
+2026-10-04,Mata & THT (H00-H95),0
+2026-10-05,Mata & THT (H00-H95),6
+2026-10-06,Mata & THT (H00-H95),1
+2026-10-07,Mata & THT (H00-H95),9
+2026-10-08,Mata & THT (H00-H95),1
+2026-10-09,Mata & THT (H00-H95),7
+2026-10-10,Mata & THT (H00-H95),1
+2026-10-11,Mata & THT (H00-H95),0
+2026-10-12,Mata & THT (H00-H95),7
+2026-10-13,Mata & THT (H00-H95),1
+2026-10-14,Mata & THT (H00-H95),9
+2026-10-15,Mata & THT (H00-H95),1
+2026-10-16,Mata & THT (H00-H95),7
+2026-10-17,Mata & THT (H00-H95),1
+2026-10-18,Mata & THT (H00-H95),0
+2026-10-19,Mata & THT (H00-H95),7
+2026-10-20,Mata & THT (H00-H95),1
+2026-10-21,Mata & THT (H00-H95),9
+2026-10-22,Mata & THT (H00-H95),1
+2026-10-23,Mata & THT (H00-H95),7
+2026-10-24,Mata & THT (H00-H95),1
+2026-10-25,Mata & THT (H00-H95),0
+2026-10-26,Mata & THT (H00-H95),7
+2026-10-27,Mata & THT (H00-H95),1
+2026-10-28,Mata & THT (H00-H95),9
+2026-10-29,Mata & THT (H00-H95),1
+2026-09-30,Sistem Pencernaan (K00-K93),4
+2026-10-01,Sistem Pencernaan (K00-K93),0
+2026-10-02,Sistem Pencernaan (K00-K93),1
+2026-10-03,Sistem Pencernaan (K00-K93),0
+2026-10-04,Sistem Pencernaan (K00-K93),0
+2026-10-05,Sistem Pencernaan (K00-K93),1
+2026-10-06,Sistem Pencernaan (K00-K93),4
+2026-10-07,Sistem Pencernaan (K00-K93),3
+2026-10-08,Sistem Pencernaan (K00-K93),1
+2026-10-09,Sistem Pencernaan (K00-K93),1
+2026-10-10,Sistem Pencernaan (K00-K93),1
+2026-10-11,Sistem Pencernaan (K00-K93),0
+2026-10-12,Sistem Pencernaan (K00-K93),1
+2026-10-13,Sistem Pencernaan (K00-K93),4
+2026-10-14,Sistem Pencernaan (K00-K93),3
+2026-10-15,Sistem Pencernaan (K00-K93),1
+2026-10-16,Sistem Pencernaan (K00-K93),1
+2026-10-17,Sistem Pencernaan (K00-K93),1
+2026-10-18,Sistem Pencernaan (K00-K93),0
+2026-10-19,Sistem Pencernaan (K00-K93),1
+2026-10-20,Sistem Pencernaan (K00-K93),4
+2026-10-21,Sistem Pencernaan (K00-K93),3
+2026-10-22,Sistem Pencernaan (K00-K93),1
+2026-10-23,Sistem Pencernaan (K00-K93),1
+2026-10-24,Sistem Pencernaan (K00-K93),1
+2026-10-25,Sistem Pencernaan (K00-K93),0
+2026-10-26,Sistem Pencernaan (K00-K93),1
+2026-10-27,Sistem Pencernaan (K00-K93),4
+2026-10-28,Sistem Pencernaan (K00-K93),3
+2026-10-29,Sistem Pencernaan (K00-K93),1
+2026-09-30,Sistem Kardiovaskular (I00-I99),2
+2026-10-01,Sistem Kardiovaskular (I00-I99),2
+2026-10-02,Sistem Kardiovaskular (I00-I99),1
+2026-10-03,Sistem Kardiovaskular (I00-I99),1
+2026-10-04,Sistem Kardiovaskular (I00-I99),1
+2026-10-05,Sistem Kardiovaskular (I00-I99),2
+2026-10-06,Sistem Kardiovaskular (I00-I99),2
+2026-10-07,Sistem Kardiovaskular (I00-I99),2
+2026-10-08,Sistem Kardiovaskular (I00-I99),2
+2026-10-09,Sistem Kardiovaskular (I00-I99),1
+2026-10-10,Sistem Kardiovaskular (I00-I99),1
+2026-10-11,Sistem Kardiovaskular (I00-I99),0
+2026-10-12,Sistem Kardiovaskular (I00-I99),3
+2026-10-13,Sistem Kardiovaskular (I00-I99),2
+2026-10-14,Sistem Kardiovaskular (I00-I99),2
+2026-10-15,Sistem Kardiovaskular (I00-I99),2
+2026-10-16,Sistem Kardiovaskular (I00-I99),1
+2026-10-17,Sistem Kardiovaskular (I00-I99),1
+2026-10-18,Sistem Kardiovaskular (I00-I99),0
+2026-10-19,Sistem Kardiovaskular (I00-I99),3
+2026-10-20,Sistem Kardiovaskular (I00-I99),2
+2026-10-21,Sistem Kardiovaskular (I00-I99),2
+2026-10-22,Sistem Kardiovaskular (I00-I99),2
+2026-10-23,Sistem Kardiovaskular (I00-I99),1
+2026-10-24,Sistem Kardiovaskular (I00-I99),1
+2026-10-25,Sistem Kardiovaskular (I00-I99),0
+2026-10-26,Sistem Kardiovaskular (I00-I99),3
+2026-10-27,Sistem Kardiovaskular (I00-I99),2
+2026-10-28,Sistem Kardiovaskular (I00-I99),2
+2026-10-29,Sistem Kardiovaskular (I00-I99),2
+2026-09-30,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-01,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-02,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-03,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-04,Sistem Genitourinari / Ginjal (N00-N99),0
+2026-10-05,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-06,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-07,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-08,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-09,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-10,Sistem Genitourinari / Ginjal (N00-N99),1
+2026-10-11,Sistem Genitourinari / Ginjal (N00-N99),0
+2026-10-12,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-13,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-14,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-15,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-16,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-17,Sistem Genitourinari / Ginjal (N00-N99),1
+2026-10-18,Sistem Genitourinari / Ginjal (N00-N99),0
+2026-10-19,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-20,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-21,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-22,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-23,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-24,Sistem Genitourinari / Ginjal (N00-N99),1
+2026-10-25,Sistem Genitourinari / Ginjal (N00-N99),0
+2026-10-26,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-27,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-28,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-10-29,Sistem Genitourinari / Ginjal (N00-N99),2
+2026-09-30,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-01,Muskuloskeletal & Jaringan Ikat (M00-M99),3
+2026-10-02,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-03,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-04,Muskuloskeletal & Jaringan Ikat (M00-M99),0
+2026-10-05,Muskuloskeletal & Jaringan Ikat (M00-M99),3
+2026-10-06,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-07,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-08,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-09,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-10,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-11,Muskuloskeletal & Jaringan Ikat (M00-M99),0
+2026-10-12,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-13,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-14,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-15,Muskuloskeletal & Jaringan Ikat (M00-M99),3
+2026-10-16,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-17,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-18,Muskuloskeletal & Jaringan Ikat (M00-M99),0
+2026-10-19,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-20,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-21,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-22,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-23,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-24,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-25,Muskuloskeletal & Jaringan Ikat (M00-M99),0
+2026-10-26,Muskuloskeletal & Jaringan Ikat (M00-M99),3
+2026-10-27,Muskuloskeletal & Jaringan Ikat (M00-M99),2
+2026-10-28,Muskuloskeletal & Jaringan Ikat (M00-M99),1
+2026-10-29,Muskuloskeletal & Jaringan Ikat (M00-M99),3
+2026-09-30,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-01,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-02,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-03,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-04,Gejala & Tanda Klinis Umum (R00-R99),0
+2026-10-05,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-06,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-07,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-08,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-09,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-10,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-11,Gejala & Tanda Klinis Umum (R00-R99),0
+2026-10-12,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-13,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-14,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-15,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-16,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-17,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-18,Gejala & Tanda Klinis Umum (R00-R99),0
+2026-10-19,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-20,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-21,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-22,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-23,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-24,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-25,Gejala & Tanda Klinis Umum (R00-R99),0
+2026-10-26,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-27,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-10-28,Gejala & Tanda Klinis Umum (R00-R99),2
+2026-10-29,Gejala & Tanda Klinis Umum (R00-R99),1
+2026-09-30,Cedera & Trauma (S00-T98),1
+2026-10-01,Cedera & Trauma (S00-T98),3
+2026-10-02,Cedera & Trauma (S00-T98),1
+2026-10-03,Cedera & Trauma (S00-T98),1
+2026-10-04,Cedera & Trauma (S00-T98),1
+2026-10-05,Cedera & Trauma (S00-T98),1
+2026-10-06,Cedera & Trauma (S00-T98),1
+2026-10-07,Cedera & Trauma (S00-T98),1
+2026-10-08,Cedera & Trauma (S00-T98),3
+2026-10-09,Cedera & Trauma (S00-T98),1
+2026-10-10,Cedera & Trauma (S00-T98),1
+2026-10-11,Cedera & Trauma (S00-T98),1
+2026-10-12,Cedera & Trauma (S00-T98),1
+2026-10-13,Cedera & Trauma (S00-T98),1
+2026-10-14,Cedera & Trauma (S00-T98),1
+2026-10-15,Cedera & Trauma (S00-T98),3
+2026-10-16,Cedera & Trauma (S00-T98),1
+2026-10-17,Cedera & Trauma (S00-T98),1
+2026-10-18,Cedera & Trauma (S00-T98),1
+2026-10-19,Cedera & Trauma (S00-T98),1
+2026-10-20,Cedera & Trauma (S00-T98),1
+2026-10-21,Cedera & Trauma (S00-T98),1
+2026-10-22,Cedera & Trauma (S00-T98),3
+2026-10-23,Cedera & Trauma (S00-T98),1
+2026-10-24,Cedera & Trauma (S00-T98),1
+2026-10-25,Cedera & Trauma (S00-T98),1
+2026-10-26,Cedera & Trauma (S00-T98),1
+2026-10-27,Cedera & Trauma (S00-T98),1
+2026-10-28,Cedera & Trauma (S00-T98),1
+2026-10-29,Cedera & Trauma (S00-T98),3
+2026-09-30,Sistem Pernapasan (J00-J99),2
+2026-10-01,Sistem Pernapasan (J00-J99),1
+2026-10-02,Sistem Pernapasan (J00-J99),1
+2026-10-03,Sistem Pernapasan (J00-J99),0
+2026-10-04,Sistem Pernapasan (J00-J99),0
+2026-10-05,Sistem Pernapasan (J00-J99),1
+2026-10-06,Sistem Pernapasan (J00-J99),2
+2026-10-07,Sistem Pernapasan (J00-J99),2
+2026-10-08,Sistem Pernapasan (J00-J99),1
+2026-10-09,Sistem Pernapasan (J00-J99),1
+2026-10-10,Sistem Pernapasan (J00-J99),1
+2026-10-11,Sistem Pernapasan (J00-J99),0
+2026-10-12,Sistem Pernapasan (J00-J99),1
+2026-10-13,Sistem Pernapasan (J00-J99),1
+2026-10-14,Sistem Pernapasan (J00-J99),2
+2026-10-15,Sistem Pernapasan (J00-J99),1
+2026-10-16,Sistem Pernapasan (J00-J99),1
+2026-10-17,Sistem Pernapasan (J00-J99),1
+2026-10-18,Sistem Pernapasan (J00-J99),0
+2026-10-19,Sistem Pernapasan (J00-J99),2
+2026-10-20,Sistem Pernapasan (J00-J99),2
+2026-10-21,Sistem Pernapasan (J00-J99),1
+2026-10-22,Sistem Pernapasan (J00-J99),1
+2026-10-23,Sistem Pernapasan (J00-J99),1
+2026-10-24,Sistem Pernapasan (J00-J99),0
+2026-10-25,Sistem Pernapasan (J00-J99),0
+2026-10-26,Sistem Pernapasan (J00-J99),1
+2026-10-27,Sistem Pernapasan (J00-J99),1
+2026-10-28,Sistem Pernapasan (J00-J99),2
+2026-10-29,Sistem Pernapasan (J00-J99),1

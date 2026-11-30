@@ -25,3 +25,4 @@ data/*.TXT
 # Materi & dokumentasi hasil prediksi (internal, TIDAK untuk publik).
 # Berisi bahan belajar/presentasi & dokumen untuk pengguna.
 materi-hasil-prediksi/
+docs/
