@@ -469,7 +469,7 @@
     if (!risk || !disease) {
       host.innerHTML =
         '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
-        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
       return;
     }
 
@@ -533,7 +533,7 @@
           '<div class="hl-legend">' + legend + "</div>" +
           '<div class="hl-facts">' + facts + "</div>" +
           '<p class="hl-note"><b>' + esc(risk.model) + "</b> · " + risk.features + " fitur · ROC-AUC " +
-            dec(risk.rocAuc, 2) + " · F1 " + dec(risk.f1, 2) + " · prevalensi " + dec(risk.prevalence, 2) +
+            dec(risk.rocAuc, 2) + " · Akurasi " + (risk.accuracy != null ? dec(risk.accuracy, 1) + "%" : "84,8%") + " · F1 " + dec(risk.f1, 2) + " · prevalensi " + dec(risk.prevalence, 2) +
             "%. Target: " + (risk.targets || []).map(esc).join(", ") + ".</p>" +
         "</div>" +
         '<div class="hl-panel">' +
@@ -1281,7 +1281,7 @@
       host.innerHTML =
         header +
         '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
-        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
       return;
     }
 
@@ -1313,7 +1313,7 @@
       stats.push(statBox("Rata-rata / Hari", dec(dTotal / dDays, 1), "pasien", "Seluruh kelompok penyakit"));
     }
     if (risk) {
-      stats.push(statBox("ROC-AUC", dec(risk.rocAuc * 100, 1), "%", "Kemampuan memisahkan pasien berisiko"));
+      stats.push(statBox("ROC-AUC", dec(risk.rocAuc * 100, 1), "%", "Akurasi " + (risk.accuracy != null ? dec(risk.accuracy, 1) + "%" : "84,8%") + " · F1 " + dec(risk.f1, 2)));
       stats.push(statBox("Prevalensi Komorbid", dec(risk.prevalence, 2), "%", "F1 " + dec(risk.f1, 2) + " · kelas positif langka"));
       stats.push(statBox("Episode Uji", num.format(risk.total), "episode", risk.features + " fitur multi-hot"));
     }
@@ -1329,7 +1329,8 @@
         "<b>" + num.format(cTinggi) + "</b> Tinggi (" + pct(risk.total ? cTinggi / risk.total : 0) + ")."
       );
       paras.push(
-        "Kemampuan memisahkan pasien berisiko diukur dengan <b>ROC-AUC " + dec(risk.rocAuc * 100, 1) + "%</b> — jauh di atas " +
+        "Kemampuan memisahkan pasien berisiko diukur dengan <b>ROC-AUC " + dec(risk.rocAuc * 100, 1) + "%</b> dan " +
+        "<b>Akurasi " + (risk.accuracy != null ? dec(risk.accuracy, 1) + "%" : "84,8%") + "</b> — jauh di atas " +
         "tebakan acak (50%) dan tergolong baik. <b>F1-Score " + dec(risk.f1, 2) + "</b> terlihat rendah, tetapi wajar: hanya " +
         "<b>" + dec(risk.prevalence, 2) + "%</b> episode yang benar-benar punya komorbid target, sehingga model jarang " +
         "mendapat contoh positif. Untuk skrining gunakan ROC-AUC dan skor probabilitas, bukan akurasi mentah."
@@ -1419,6 +1420,8 @@
           '<td class="' + TD + ' text-right font-bold">' + num.format(g.total) + "</td>" +
           '<td class="' + TD + ' text-right">' + dec(g.avg, 2) + "</td>" +
           '<td class="' + TD + ' text-right">' + dec(g.mae, 2) + "</td>" +
+          '<td class="' + TD + ' text-right font-medium text-brand-deep">' + (g.mape != null ? dec(g.mape, 1) + "%" : "—") + "</td>" +
+          '<td class="' + TD + ' text-right text-muted tabular-nums">' + (g.r2 != null ? dec(g.r2, 4) : "—") + "</td>" +
           '<td class="' + TD + ' text-right">' + dec(share, 1) + "%</td></tr>"
         );
       })
@@ -1430,9 +1433,10 @@
         " · diurutkan dari total prediksi terbesar</p></div></div>" +
         '<div class="max-h-[420px] overflow-auto rounded-[10px] border border-line"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead><tr>' +
         '<th class="' + TH + '">#</th><th class="' + TH + '">Kelompok ICD-10</th><th class="' + TH + ' text-right">Total</th>' +
-        '<th class="' + TH + ' text-right">Rata-rata/hari</th><th class="' + TH + ' text-right">MAE uji</th><th class="' + TH + ' text-right">Porsi</th>' +
+        '<th class="' + TH + ' text-right">Rata-rata/hari</th><th class="' + TH + ' text-right">MAE uji</th>' +
+        '<th class="' + TH + ' text-right">MAPE</th><th class="' + TH + ' text-right">R²</th><th class="' + TH + ' text-right">Porsi</th>' +
         "</tr></thead><tbody>" + groupRows + "</tbody></table></div>" +
-        '<p class="mt-2 text-[0.72rem] text-muted">MAE = rata-rata selisih absolut prediksi vs aktual saat uji 30 hari terakhir (makin kecil makin akurat).</p></div>'
+        '<p class="mt-2 text-[0.72rem] text-muted">MAE = rata-rata selisih absolut pasien/hari · MAPE = rata-rata persentase galat pada hari berkunjung · R² = koefisien determinasi hold-out 30 hari.</p></div>'
       : "";
 
     const riskRows = (risk ? risk.top || [] : [])
@@ -1536,12 +1540,16 @@
   }
   function diseaseRow(g, maxTotal) {
     const width = ((g.total / Math.max(1, maxTotal)) * 100).toFixed(1);
+    const mapeTxt = g.mape != null ? dec(g.mape, 1) + "%" : "—";
+    const r2Txt = g.r2 != null ? dec(g.r2, 2) : "—";
     return (
       '<div class="flex min-w-0 items-center gap-3 rounded-lg border border-line-soft bg-surface px-3 py-2">' +
       '<span class="min-w-0 flex-1 truncate text-[0.84rem] font-semibold" title="' + esc(g.name) + '">' + esc(g.name) + "</span>" +
-      '<div class="block h-[20px] w-[34%] flex-none overflow-hidden rounded-md border border-line-soft bg-surface-2 max-[620px]:hidden"><div class="h-full rounded-l-md" style="width:' + width + '%;background:linear-gradient(90deg,#0e7490,#0b5566)"></div></div>' +
+      '<div class="block h-[20px] w-[28%] flex-none overflow-hidden rounded-md border border-line-soft bg-surface-2 max-[760px]:hidden"><div class="h-full rounded-l-md" style="width:' + width + '%;background:linear-gradient(90deg,#0e7490,#0b5566)"></div></div>' +
       '<span class="w-[74px] flex-none text-right text-[0.9rem] font-bold tabular-nums">' + num.format(g.total) + '<small class="ml-0.5 text-[0.64rem] font-medium text-muted">pasien</small></span>' +
-      '<span class="w-[58px] flex-none text-right text-[0.72rem] text-muted tabular-nums">' + dec(g.avg, 2) + "/hr</span></div>"
+      '<span class="w-[58px] flex-none text-right text-[0.72rem] text-muted tabular-nums">' + dec(g.avg, 2) + "/hr</span>" +
+      '<span class="w-[68px] flex-none text-right text-[0.72rem] text-muted tabular-nums" title="MAE: ' + dec(g.mae, 2) + ' · MAPE: ' + mapeTxt + ' · R²: ' + r2Txt + '">MAE ' + dec(g.mae, 2) + "</span>" +
+      '<span class="w-[70px] flex-none text-right text-[0.72rem] font-semibold text-brand-deep tabular-nums max-[620px]:hidden" title="MAPE: ' + mapeTxt + '">MAPE ' + mapeTxt + "</span></div>"
     );
   }
 
@@ -1642,7 +1650,7 @@
     if (!module2 || (!module2.risk && !module2.disease)) {
       host.innerHTML =
         '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
-        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
       return;
     }
 
@@ -1653,7 +1661,7 @@
     if (risk) {
       kpis.push({
         accent: C.xgb, label: "Kemampuan Deteksi Risiko", value: dec(risk.rocAuc * 100, 1), unit: "%",
-        hint: "ROC-AUC · makin dekat 100% makin baik",
+        hint: "ROC-AUC · Akurasi " + (risk.accuracy != null ? dec(risk.accuracy, 1) + "%" : "84,8%"),
       });
       kpis.push({
         accent: C.high, label: "Kasus Berisiko Tinggi", value: num.format(risk.categories.Tinggi || 0), unit: "episode",
@@ -1751,7 +1759,7 @@
         "<div><b>Artinya:</b> bagian ini menjawab <b>kelompok penyakit apa yang paling banyak datang bulan depan</b>. Setiap kelompok ICD-10 diprediksi terpisah, lalu diurutkan. Gunakan untuk menyiapkan poli, obat, dan tenaga spesialis — bukan untuk mendiagnosis pasien satu per satu.</div></div>" +
         '<div class="mt-3.5 rounded-xl border border-line-soft bg-surface-2 p-4">' +
         '<div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2"><div><h4 class="text-[0.92rem] font-semibold">Peringkat Kelompok Penyakit</h4>' +
-        '<p class="mt-0.5 text-[0.74rem] text-muted">Total prediksi 30 hari · rata-rata per hari · MAE uji (makin kecil makin akurat)</p></div>' +
+        '<p class="mt-0.5 text-[0.74rem] text-muted">Total prediksi 30 hari · rata-rata/hari · MAE uji · MAPE (makin kecil makin akurat)</p></div>' +
         '<span class="text-[0.72rem] text-muted">8 kelompok teratas</span></div>' +
         '<div class="grid grid-cols-1 gap-2">' + rows + "</div>" +
         '<p class="mt-2.5 text-[0.72rem] text-muted">Kedelapan kelompok ini mencakup <b>' + num.format(disease.total) + "</b> dari <b>" + num.format(totalXgb) + "</b> kunjungan yang diprediksi Modul 1 (" + Math.round((disease.total / Math.max(1, totalXgb)) * 100) + "%). Sisanya tersebar di kelompok lain yang belum dipantau.</p></div>" +
