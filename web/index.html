@@ -3,132 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard DSS prediksi kunjungan pasien rawat jalan non-kode Z: proyeksi 30 hari, kepadatan layanan, dan proyeksi kelompok penyakit." />
+  <meta name="theme-color" content="#0e7490" />
   <title>DSS Prediksi Kunjungan Rawat Jalan · Non-Kode Z</title>
-  <link rel="stylesheet" href="styles.css?v=20261131" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
   <!-- ============================ TOPBAR ============================ -->
   <header class="border-b border-line bg-gradient-to-b from-white to-[#fbfdfe]">
-    <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-5 px-6 py-[18px] max-[620px]:flex-col max-[620px]:items-start">
+    <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-5 px-6 py-[18px] max-[620px]:flex-col max-[620px]:items-start max-[620px]:px-3.5">
       <div class="flex items-center gap-3.5">
         <span class="grid h-11 w-11 flex-none place-items-center rounded-[13px] bg-gradient-to-br from-brand to-brand-deep text-white shadow-[0_8px_18px_-8px_rgba(14,116,144,0.7)]" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
           </svg>
         </span>
-        <div>
-          <h1 class="text-[1.16rem] font-bold">DSS Prediksi Kunjungan Rawat Jalan</h1>
-          <p class="mt-0.5 text-[0.8rem] text-muted">Non-Kode Z · Horizon 30 Hari · Rawat Jalan (PTD = 2)</p>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-[1.16rem] font-bold leading-tight max-[620px]:text-[1.02rem]">DSS Prediksi Kunjungan Rawat Jalan</h1>
+            <span class="chip chip--brand max-[980px]:hidden">Non-Kode Z</span>
+          </div>
+          <p class="mt-1 text-[0.8rem] leading-snug text-muted">Horizon 30 hari · rawat jalan (PTD = 2) · model XGBoost, Ridge, KNN &amp; LightGBM</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-end gap-2.5 text-[0.78rem] text-muted max-[620px]:justify-start" id="topbarMeta"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2 text-[0.78rem] text-muted max-[620px]:justify-start" id="topbarMeta"></div>
     </div>
   </header>
 
   <!-- ============================ NAV ============================ -->
-  <nav class="nav sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur-md" aria-label="Navigasi halaman">
-    <div class="mx-auto flex max-w-[1180px] flex-wrap items-center gap-0.5 px-6">
-      <a href="#/ringkasan" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Ringkasan</a>
-      <a href="#/prediksi" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Prediksi 30 Hari</a>
-      <a href="#/modul2" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Modul 2 · Penyakit</a>
-      <a href="#/data-mentah" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Mentah</a>
-      <a href="#/data-proses" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Proses</a>
-      <div class="nav__group relative flex items-center">
-        <button type="button" class="nav__toggle whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:text-brand-deep" id="navPembahasan" aria-haspopup="true" aria-expanded="false">Pembahasan ▾</button>
-        <div class="nav__menu absolute left-0 top-full z-40 min-w-[240px] rounded-xl border border-line bg-surface p-1.5 shadow-card" id="navPembahasanMenu" role="menu">
-          <a href="#/pembahasan/xgboost" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">XGBoost</b><span class="text-[0.72rem] font-medium text-muted">Model utama</span></a>
-          <a href="#/pembahasan/ridge" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">Ridge Regression</b><span class="text-[0.72rem] font-medium text-muted">Pembanding linear</span></a>
-          <a href="#/pembahasan/knn" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">KNN</b><span class="text-[0.72rem] font-medium text-muted">Pembanding berbasis jarak</span></a>
-          <a href="#/pembahasan/lightgbm" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">LightGBM + Multi-Hot</b><span class="text-[0.72rem] font-medium text-muted">Modul 2 · risiko &amp; kelompok penyakit</span></a>
+  <nav class="nav sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur-md max-[620px]:static" aria-label="Navigasi halaman">
+    <div class="mx-auto max-w-[1180px] px-6 max-[620px]:px-3.5">
+      <div class="nav__scroll">
+        <a href="#/ringkasan" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Ringkasan</a>
+        <a href="#/prediksi" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Prediksi 30 Hari</a>
+        <a href="#/modul2" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Modul 2 · Penyakit</a>
+        <a href="#/data-mentah" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Data Mentah</a>
+        <a href="#/data-proses" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Data Proses</a>
+        <div class="nav__group relative flex flex-none items-center">
+          <button type="button" class="nav__toggle whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]" id="navPembahasan" aria-haspopup="true" aria-expanded="false" aria-controls="navPembahasanMenu">Pembahasan <span aria-hidden="true">▾</span></button>
+          <div class="nav__menu absolute left-0 top-full z-40 min-w-[240px] rounded-xl border border-line bg-surface p-1.5 shadow-card" id="navPembahasanMenu" role="menu">
+            <a href="#/pembahasan/xgboost" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">XGBoost</b><span class="text-[0.72rem] font-medium text-muted">Model utama</span></a>
+            <a href="#/pembahasan/ridge" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">Ridge Regression</b><span class="text-[0.72rem] font-medium text-muted">Pembanding linear</span></a>
+            <a href="#/pembahasan/knn" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">KNN</b><span class="text-[0.72rem] font-medium text-muted">Pembanding berbasis jarak</span></a>
+            <a href="#/pembahasan/lightgbm" role="menuitem" class="flex flex-col items-start gap-px rounded-lg px-3 py-2.5 hover:bg-brand-wash"><b class="text-sm font-bold text-ink">LightGBM + Multi-Hot</b><span class="text-[0.72rem] font-medium text-muted">Modul 2 · risiko &amp; kelompok penyakit</span></a>
+          </div>
         </div>
+        <a href="#/historis" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Data Historis</a>
       </div>
-      <a href="#/historis" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:border-[#bfe3ea] hover:text-brand-deep">Data Historis</a>
     </div>
   </nav>
 
-  <main class="mx-auto max-w-[1180px] px-6 pb-10 pt-7 max-[620px]:px-3.5">
+  <main id="main" class="mx-auto max-w-[1180px] px-6 pb-10 pt-7 max-[620px]:px-3.5" tabindex="-1">
     <!-- ============================ RINGKASAN ============================ -->
     <section class="view space-y-[18px]" data-view="ringkasan">
-      <div class="mb-3.5">
-        <h2 class="text-[1.25rem] font-semibold">Ringkasan Operasional</h2>
-        <p class="mt-1 text-sm text-muted">Pertanyaan kunci: berapa volume kunjungan bulan depan, dan seberapa padat layanan?</p>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Ringkasan eksekutif</span>
+          <h2 class="page-title">Ringkasan Operasional</h2>
+          <p class="page-sub">Berapa volume kunjungan bulan depan, kapan puncaknya, dan seberapa siap layanan — dalam satu tampilan.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="summaryChips"></div>
       </div>
-      <div class="flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]">
-        <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
-        <div>Angka di atas adalah <b class="text-brand-deep">perkiraan jumlah kunjungan pasien rawat jalan</b> untuk 30 hari ke depan, di luar kunjungan kontrol rutin (kode Z). Perkiraan dibuat dari pola kunjungan Januari–September 2026, jadi sifatnya <b class="text-brand-deep">gambaran, bukan angka pasti</b>.</div>
-      </div>
+
+      <!-- Sorotan utama -->
+      <div id="heroSummary"></div>
+
+      <!-- KPI utama -->
       <div class="grid grid-cols-4 gap-3.5 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1" id="kpiGrid"></div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4 max-[620px]:flex-col">
+      <!-- Grafik proyeksi -->
+      <div class="card">
+        <div class="card__head max-[620px]:flex-col">
           <div>
-            <h3 class="text-base font-semibold">Proyeksi Kunjungan 30 Hari ke Depan</h3>
-            <p class="mt-1 text-[0.78rem] text-muted" id="forecastRange"></p>
+            <p class="card__eyebrow">Proyeksi tiga model</p>
+            <h3 class="card__title">Kunjungan Harian — 30 Hari ke Depan</h3>
+            <p class="card__sub" id="forecastRange"></p>
           </div>
           <div class="legend flex flex-wrap gap-1.5" id="forecastLegend" role="group" aria-label="Tampilkan/sembunyikan model"></div>
         </div>
         <div class="w-full [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" id="forecastChart" role="img" aria-label="Grafik garis prediksi tiga model"></div>
-        <div class="mt-2.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">
+        <div class="explain explain--soft">
           <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
           <div><b class="text-ink">Cara membaca:</b> setiap titik = perkiraan jumlah pasien pada hari itu. Garis <b class="text-ink">XGBoost</b> adalah model utama (paling akurat). Kotak abu = akhir pekan, yang biasanya lebih sepi. Semakin tinggi garis, semakin banyak tenaga yang perlu disiapkan.</div>
         </div>
         <p class="mt-2 text-[0.75rem] text-muted">Tip: klik nama model pada legenda untuk menampilkan atau menyembunyikan garisnya.</p>
       </div>
 
-      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-[18px] max-[980px]:grid-cols-1">
-        <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-          <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <!-- Kepadatan + perbandingan model -->
+      <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] items-start gap-[18px] max-[980px]:grid-cols-1">
+        <div class="card">
+          <div class="card__head">
             <div>
-              <h3 class="text-base font-semibold">Distribusi Status Kepadatan</h3>
-              <p class="mt-1 text-[0.78rem] text-muted">Berdasarkan prediksi XGBoost (model utama)</p>
+              <p class="card__eyebrow">Kesiapan tenaga</p>
+              <h3 class="card__title">Distribusi Status Kepadatan</h3>
+              <p class="card__sub">Berdasarkan prediksi XGBoost (model utama)</p>
             </div>
+            <span class="chip chip--plain" id="densitySummary"></span>
           </div>
-          <div class="mb-3.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">
+          <div class="grid gap-3" id="density"></div>
+          <div class="mt-4 flex flex-wrap gap-1.5" id="densityThresholds" aria-label="Ambang batas status kepadatan"></div>
+          <div class="explain explain--plain mt-3">
             <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
             <div><b class="text-ink">Arti warna:</b> <b class="text-ink">Rendah</b> = hari sepi, petugas standar cukup. <b class="text-ink">Normal</b> = seperti hari biasa. <b class="text-ink">Tinggi</b> = perlu tambahan tenaga/dokter agar antrean tidak menumpuk. Angka “hr” = jumlah hari.</div>
           </div>
-          <div class="grid gap-3" id="density"></div>
         </div>
 
-        <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-          <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+        <div class="card">
+          <div class="card__head">
             <div>
-              <h3 class="text-base font-semibold">Perbandingan Model</h3>
-              <p class="mt-1 text-[0.78rem] text-muted">Hold-out 30 hari terakhir · MAE &amp; RMSE (pasien/hari, makin kecil makin baik)</p>
+              <p class="card__eyebrow">Kualitas prediksi</p>
+              <h3 class="card__title">Perbandingan Model</h3>
+              <p class="card__sub">Hold-out 30 hari terakhir · MAE &amp; RMSE (pasien/hari, makin kecil makin baik)</p>
             </div>
           </div>
-          <div class="mb-3.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">
-            <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
-            <div><b class="text-ink">Arti angka:</b> <b class="text-ink">MAE</b> = rata-rata selisih prediksi dengan kenyataan. Contoh MAE 4,4 berarti prediksi meleset <b class="text-ink">±4 pasien per hari</b>. Semakin kecil nilainya, semakin akurat modelnya. <b class="text-ink">RMSE</b> mirip, tapi lebih menghukum kesalahan besar.</div>
-          </div>
           <div class="grid gap-3.5" id="modelBars"></div>
-          <p class="mt-2 text-[0.75rem] text-muted" id="bestNote"></p>
+          <p class="mt-2 text-[0.75rem] leading-relaxed text-muted" id="bestNote"></p>
         </div>
+      </div>
+
+      <!-- Sorotan Modul 2 -->
+      <div class="card" id="m2HighlightCard">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Modul 2 · LightGBM + Multi-Hot Encoding</p>
+            <h3 class="card__title">Sinyal Penyakit &amp; Risiko Komorbid</h3>
+            <p class="card__sub">Kelompok penyakit yang perlu disiapkan dan pasien yang perlu diskrining bulan depan</p>
+          </div>
+          <a href="#/modul2" class="card__link">Buka halaman Modul 2 <span aria-hidden="true">→</span></a>
+        </div>
+        <div id="m2Highlight"></div>
+      </div>
+
+      <!-- Tautan cepat -->
+      <div>
+        <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="card__eyebrow">Navigasi</p>
+            <h3 class="text-[1.02rem] font-semibold tracking-tight">Jelajahi Detail</h3>
+          </div>
+          <p class="text-[0.78rem] text-muted">Semua halaman berjalan offline dari perangkat ini</p>
+        </div>
+        <div class="grid grid-cols-4 gap-3.5 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1" id="quickLinks"></div>
+      </div>
+
+      <div class="explain">
+        <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+        <div>Angka di halaman ini adalah <b class="text-brand-deep">perkiraan jumlah kunjungan pasien rawat jalan</b> untuk 30 hari ke depan, di luar kunjungan kontrol rutin (kode Z). Perkiraan dibuat dari pola kunjungan Januari–September 2026, jadi sifatnya <b class="text-brand-deep">gambaran, bukan angka pasti</b>.</div>
       </div>
     </section>
 
     <!-- ============================ PREDIKSI 30 HARI ============================ -->
     <section class="view space-y-[18px]" data-view="prediksi">
-      <div class="mb-3.5">
-        <h2 class="text-[1.25rem] font-semibold">Prediksi Harian — 30 Hari</h2>
-        <p class="mt-1 text-sm text-muted">Rincian angka prediksi tiap hari untuk tiga model, beserta total per bulan</p>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Rencana tenaga</span>
+          <h2 class="page-title">Prediksi Harian — 30 Hari</h2>
+          <p class="page-sub">Rincian angka prediksi tiap hari untuk tiga model, beserta total per bulan.</p>
+        </div>
+        <span class="chip chip--plain">XGBoost · Ridge · KNN</span>
       </div>
 
       <!-- Sorotan angka utama (pengganti "cuma tabel") -->
-      <div class="flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]" id="forecastSummaryNote"></div>
+      <div class="explain" id="forecastSummaryNote"></div>
 
       <div class="grid grid-cols-4 gap-3.5 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1" id="forecastKpis"></div>
 
       <!-- Rekap total per bulan -->
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <div class="card">
+        <div class="card__head">
           <div>
-            <h3 class="text-base font-semibold">Rekap Total per Bulan (Hasil Prediksi)</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Jumlah kunjungan yang diperkirakan pada setiap bulan dalam periode prediksi</p>
+            <p class="card__eyebrow">Agregat bulanan</p>
+            <h3 class="card__title">Rekap Total per Bulan (Hasil Prediksi)</h3>
+            <p class="card__sub">Jumlah kunjungan yang diperkirakan pada setiap bulan dalam periode prediksi</p>
           </div>
-          <span class="rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 text-[0.72rem] font-semibold text-brand-deep" id="monthRecapRange"></span>
+          <span class="chip chip--brand" id="monthRecapRange"></span>
         </div>
-        <div class="overflow-auto rounded-[10px] border border-line">
+        <div class="table-wrap">
           <table class="w-full border-separate border-spacing-0 text-[0.84rem]">
             <thead>
               <tr>
@@ -143,48 +195,55 @@
             <tbody id="monthRecapBody"></tbody>
           </table>
         </div>
-        <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]" id="monthRecapNote"></div>
+        <div class="explain mt-3" id="monthRecapNote"></div>
       </div>
 
-      <div class="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-[18px] max-[980px]:grid-cols-1">
+      <div class="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-[18px] max-[980px]:grid-cols-1">
         <!-- Kalender kepadatan -->
-        <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-          <div class="mb-2.5">
-            <h3 class="text-base font-semibold">Kalender Kepadatan 30 Hari</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Satu kotak = satu hari · angka besar = perkiraan jumlah pasien</p>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <p class="card__eyebrow">Peta kepadatan</p>
+              <h3 class="card__title">Kalender Kepadatan 30 Hari</h3>
+              <p class="card__sub">Satu kotak = satu hari · angka besar = perkiraan jumlah pasien</p>
+            </div>
           </div>
           <div class="mt-3 grid grid-cols-7 gap-1.5 text-center text-[0.68rem] font-bold uppercase tracking-wide text-muted">
             <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
           </div>
           <div class="mt-1.5 grid grid-cols-7 gap-1.5" id="calendarGrid"></div>
           <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.74rem] font-semibold text-ink-soft" id="calendarLegend"></div>
-          <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft" id="calendarNote"></div>
+          <div class="explain explain--plain mt-3" id="calendarNote"></div>
         </div>
 
         <!-- Hari paling padat -->
-        <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-          <div class="mb-2.5">
-            <h3 class="text-base font-semibold">Hari yang Perlu Perhatian</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Lima prediksi tertinggi — siapkan tenaga ekstra</p>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <p class="card__eyebrow">Prioritas roster</p>
+              <h3 class="card__title">Hari yang Perlu Perhatian</h3>
+              <p class="card__sub">Lima prediksi tertinggi — siapkan tenaga ekstra</p>
+            </div>
           </div>
           <div class="mt-3 grid gap-2" id="busyDays"></div>
-          <div class="mt-3 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft" id="busyNote"></div>
+          <div class="explain explain--plain mt-3" id="busyNote"></div>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4 max-[620px]:flex-col">
+      <div class="card">
+        <div class="card__head max-[620px]:flex-col">
           <div>
-            <h3 class="text-base font-semibold">Tabel Prediksi Harian</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Nilai bulat kunjungan per hari</p>
+            <p class="card__eyebrow">Rincian harian</p>
+            <h3 class="card__title">Tabel Prediksi Harian</h3>
+            <p class="card__sub">Nilai bulat kunjungan per hari</p>
           </div>
           <div class="seg inline-flex gap-0.5 rounded-[10px] border border-line bg-surface-2 p-[3px]" id="tableFilter" role="group" aria-label="Filter status kepadatan"></div>
         </div>
-        <div class="mb-3.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft">
+        <div class="explain explain--plain mb-3.5">
           <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
           <div><b class="text-ink">Cara pakai:</b> lihat tanggal dan angka prediksi pasiennya. Kolom <b class="text-ink">Status Kepadatan</b> memberi isyarat cepat: <b style="color:#0e9f6e">hijau</b> = sepi, <b style="color:#2563eb">biru</b> = normal, <b style="color:#dc2626">merah</b> = padat. Gunakan tombol filter untuk menyorot hari yang perlu perhatian.</div>
         </div>
-        <div class="max-h-[460px] overflow-auto rounded-[10px] border border-line">
+        <div class="table-wrap max-h-[460px]">
           <table class="w-full border-separate border-spacing-0 text-[0.84rem]">
             <thead>
               <tr>
@@ -204,24 +263,29 @@
 
     <!-- ============================ DATA MENTAH ============================ -->
     <section class="view space-y-[18px]" data-view="data-mentah">
-      <div class="mb-3.5">
-        <h2 class="text-[1.25rem] font-semibold">Data Mentah (Sebelum Diolah)</h2>
-        <p class="mt-1 text-sm text-muted">Cuplikan file asli <span id="rawFileName">DataPasien_Jan-Okt.TXT</span> yang menjadi sumber prediksi</p>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Sumber data</span>
+          <h2 class="page-title">Data Mentah (Sebelum Diolah)</h2>
+          <p class="page-sub">Cuplikan file asli <span id="rawFileName">DataPasien_Jan-Okt.TXT</span> yang menjadi sumber prediksi.</p>
+        </div>
+        <span class="chip chip--plain">Privasi: nama &amp; nomor disamarkan</span>
       </div>
-      <div class="flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]">
+      <div class="explain">
         <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
         <div>Ini adalah <b class="text-brand-deep">data mentah</b> — baris-baris asli dari file ekspor E-Klaim, sebelum dibersihkan. Satu baris = satu episode kunjungan. Karena file aslinya sangat besar (±114 MB), hanya <b class="text-brand-deep">cuplikan</b> yang ditampilkan. <b class="text-brand-deep">Nama pasien, nomor rekam medis, dan nomor kartu sengaja disamarkan</b> demi privasi.</div>
       </div>
       <div class="grid grid-cols-5 gap-2.5 max-[980px]:grid-cols-3 max-[620px]:grid-cols-2" id="rawStats"></div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <div class="card">
+        <div class="card__head">
           <div>
-            <h3 class="text-base font-semibold">Cuplikan Baris Data Asli</h3>
-            <p class="mt-1 text-[0.78rem] text-muted" id="rawNote">—</p>
+            <p class="card__eyebrow">Cuplikan file</p>
+            <h3 class="card__title">Cuplikan Baris Data Asli</h3>
+            <p class="card__sub" id="rawNote">—</p>
           </div>
         </div>
-        <div class="max-h-[460px] overflow-auto rounded-[10px] border border-line">
+        <div class="table-wrap max-h-[460px]">
           <table class="w-full border-separate border-spacing-0 text-[0.78rem] [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
             <thead id="rawTableHead"></thead>
             <tbody id="rawTableBody"></tbody>
@@ -229,11 +293,12 @@
         </div>
       </div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <div class="card">
+        <div class="card__head">
           <div>
-            <h3 class="text-base font-semibold">Daftar Kolom pada File</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Hanya sebagian kolom yang dipakai untuk prediksi (PTD, ADMISSION_DATE, DIAGLIST)</p>
+            <p class="card__eyebrow">Struktur file</p>
+            <h3 class="card__title">Daftar Kolom pada File</h3>
+            <p class="card__sub">Hanya sebagian kolom yang dipakai untuk prediksi (PTD, ADMISSION_DATE, DIAGLIST)</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5" id="rawColumns"></div>
@@ -242,33 +307,39 @@
 
     <!-- ============================ DATA PROSES ============================ -->
     <section class="view space-y-[18px]" data-view="data-proses">
-      <div class="mb-3.5">
-        <h2 class="text-[1.25rem] font-semibold">Data yang Sudah Diolah</h2>
-        <p class="mt-1 text-sm text-muted">Dari 74 ribu baris mentah menjadi deret kunjungan harian yang siap diprediksi</p>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Alur pengolahan</span>
+          <h2 class="page-title">Data yang Sudah Diolah</h2>
+          <p class="page-sub">Dari 74 ribu baris mentah menjadi deret kunjungan harian yang siap diprediksi.</p>
+        </div>
+        <span class="chip chip--plain">5 fitur · lag 1 &amp; 7 hari</span>
       </div>
-      <div class="flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]">
+      <div class="explain">
         <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
         <div>Data mentah <b class="text-brand-deep">tidak langsung</b> dipakai. Ia dibersihkan lewat beberapa langkah agar menjadi <b class="text-brand-deep">jumlah kunjungan per hari</b>. Langkah di bawah menunjukkan berapa banyak data yang tersisa di setiap tahap, lalu tabel menampilkan hasil akhirnya.</div>
       </div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <div class="card">
+        <div class="card__head">
           <div>
-            <h3 class="text-base font-semibold">Alur Pengolahan Data</h3>
-            <p class="mt-1 text-[0.78rem] text-muted">Dari file mentah → deret harian non-kode Z</p>
+            <p class="card__eyebrow">Pipeline</p>
+            <h3 class="card__title">Alur Pengolahan Data</h3>
+            <p class="card__sub">Dari file mentah → deret harian non-kode Z</p>
           </div>
         </div>
         <ol class="grid gap-2" id="processSteps"></ol>
       </div>
 
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4">
+      <div class="card">
+        <div class="card__head">
           <div>
-            <h3 class="text-base font-semibold">Hasil Olahan: Kunjungan per Hari</h3>
-            <p class="mt-1 text-[0.78rem] text-muted" id="processSub">—</p>
+            <p class="card__eyebrow">Hasil akhir</p>
+            <h3 class="card__title">Hasil Olahan: Kunjungan per Hari</h3>
+            <p class="card__sub" id="processSub">—</p>
           </div>
         </div>
-        <div class="max-h-[560px] overflow-auto rounded-[10px] border border-line">
+        <div class="table-wrap max-h-[560px]">
           <table class="w-full border-separate border-spacing-0 text-[0.84rem]">
             <thead>
               <tr>
@@ -291,19 +362,24 @@
 
     <!-- ============================ DATA HISTORIS ============================ -->
     <section class="view space-y-[18px]" data-view="historis">
-      <div class="mb-3.5">
-        <h2 class="text-[1.25rem] font-semibold">Pola Kunjungan Masa Lalu</h2>
-        <p class="mt-1 text-sm text-muted">Dasar yang dipakai model untuk belajar sebelum memprediksi</p>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Rekam jejak</span>
+          <h2 class="page-title">Pola Kunjungan Masa Lalu</h2>
+          <p class="page-sub">Dasar yang dipakai model untuk belajar sebelum memprediksi.</p>
+        </div>
+        <span class="chip chip--plain">Non-kode Z · harian</span>
       </div>
-      <div class="rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <div class="mb-2.5 flex flex-wrap items-start justify-between gap-4 max-[620px]:flex-col">
+      <div class="card">
+        <div class="card__head max-[620px]:flex-col">
           <div>
-            <h3 class="text-base font-semibold">Data Historis Kunjungan Non-Z</h3>
-            <p class="mt-1 text-[0.78rem] text-muted" id="histoSub"></p>
+            <p class="card__eyebrow">Data historis</p>
+            <h3 class="card__title">Data Historis Kunjungan Non-Z</h3>
+            <p class="card__sub" id="histoSub"></p>
           </div>
           <div class="seg inline-flex gap-0.5 rounded-[10px] border border-line bg-surface-2 p-[3px]" id="histoMode" role="group" aria-label="Tampilan grafik historis"></div>
         </div>
-        <div class="mb-4 flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]">
+        <div class="explain mb-4">
           <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
           <div>Grafik ini adalah <b class="text-brand-deep">rekam jejak kunjungan pasien</b> yang dipakai model untuk belajar. Polanya naik-turun mengikuti hari: <b class="text-brand-deep">Senin–Jumat lebih ramai</b>, sedangkan <b class="text-brand-deep">Sabtu–Minggu jauh lebih sepi</b>. Pilih tampilan di kanan atas — <b class="text-brand-deep">Per Bulan</b> menampilkan <b class="text-brand-deep">total kunjungan tiap bulan</b> (paling mudah dibaca), <b class="text-brand-deep">Rata-rata 7 Hari</b> untuk melihat arah tren, atau <b class="text-brand-deep">Harian</b> untuk detail tiap hari.</div>
         </div>
@@ -319,16 +395,21 @@
       <div id="module2Content"></div>
     </section>
 
-    <footer class="mt-1.5 border-t border-line pt-[18px] text-[0.78rem] text-muted">
-      <p class="my-0.5">
-        Sumber data: <strong id="footerSource">—</strong> · Cakupan: pasien rawat jalan non-kode Z ·
-        Model utama: XGBoost Regressor.
-      </p>
-      <p class="my-0.5 text-[#8a97a3]" id="footerTime"></p>
+    <footer class="mt-2 border-t border-line pt-5">
+      <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3 text-[0.78rem] leading-relaxed text-muted">
+        <div class="max-w-[62ch]">
+          <p class="font-semibold text-ink-soft">DSS Prediksi Kunjungan Rawat Jalan</p>
+          <p class="mt-1">Sumber data: <strong id="footerSource">—</strong> · Cakupan: pasien rawat jalan non-kode Z · Model utama: XGBoost Regressor.</p>
+        </div>
+        <div class="text-right max-[620px]:text-left">
+          <p id="footerTime"></p>
+          <p class="mt-1">Situs statis · berjalan offline · tanpa CDN</p>
+        </div>
+      </div>
     </footer>
   </main>
 
   <script src="data.js?v=20261131"></script>
-  <script src="app.js?v=20261131"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>

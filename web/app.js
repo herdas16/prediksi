@@ -33,35 +33,52 @@
     inkSoft: "#2c3b49",
   };
 
-  /* ---------- kelas Tailwind yang dipakai berulang ---------- */
-  const CARD = "rounded-2xl border border-line bg-surface p-5 shadow-card";
-  const CARD_HEAD = "mb-2.5 flex flex-wrap items-start justify-between gap-4";
-  const H3 = "text-base font-semibold";
-  const SUB = "mt-1 text-[0.78rem] text-muted";
-  const EXPLAIN =
-    "flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f]";
-  const EXPLAIN_TIGHT =
-    "mt-2.5 flex items-start gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[0.82rem] leading-relaxed text-ink-soft";
+  /* ---------- kelas komponen (didefinisikan di web/tailwind.css) ---------- */
+  const CARD = "card";
+  const CARD_HEAD = "card__head";
+  const H3 = "card__title";
+  const SUB = "card__sub";
+  const EXPLAIN = "explain";
+  const EXPLAIN_TIGHT = "explain explain--soft mt-2.5";
   const EXPLAIN_ICON =
     '<svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>';
-  const STAT = "rounded-[11px] border border-line bg-surface-2 px-3.5 py-2.5";
-  const STAT_LABEL = "text-[0.68rem] font-bold uppercase tracking-wide text-muted";
-  const STAT_VALUE = "mt-1 text-[1.2rem] font-bold tabular-nums tracking-tight";
-  const STAT_SMALL = "ml-1 text-[0.72rem] font-semibold text-muted";
-  const STAT_HINT = "mt-0.5 text-[0.7rem] text-muted";
+  const STAT = "stat";
+  const STAT_LABEL = "stat__label";
+  const STAT_VALUE = "stat__value";
+  const STAT_SMALL = "stat__small";
+  const STAT_HINT = "stat__hint";
   const CHART = "w-full [&_svg]:block [&_svg]:h-auto [&_svg]:w-full";
   const TH =
     "sticky top-0 z-[2] border-b border-line bg-surface-2 px-3.5 py-2.5 text-left text-[0.72rem] font-bold uppercase tracking-wide text-muted";
   const TD = "border-b border-line-soft px-3.5 py-[9px] tabular-nums";
   const ROW = "even:bg-[#fbfdfe] hover:bg-brand-wash";
 
-  const PILL_BASE = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.74rem] font-bold";
+  const PILL_BASE = "pill";
   const PILL_COLOR = {
-    Rendah: "text-low bg-low-wash",
-    Normal: "text-normal bg-normal-wash",
-    Tinggi: "text-high bg-high-wash",
-    Sedang: "text-[#b45309] bg-[#fdf1e0]",
+    Rendah: "pill--low",
+    Normal: "pill--normal",
+    Tinggi: "pill--high",
+    Sedang: "pill--mid",
   };
+
+  /* ikon line-art untuk kartu KPI (stroke = currentColor) */
+  const KPI_ICON = {
+    volume: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    average: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+    star: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    period: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+    peak: '<path d="M4 16l5-6 4 3 6-8"/><path d="M15 5h4v4"/>',
+    low: '<path d="M4 8l5 6 4-3 6 8"/><path d="M15 19h4v-4"/>',
+    disease: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>',
+    risk: '<path d="M12 4l8 14H4z"/><path d="M12 10v4"/><circle cx="12" cy="16.4" r="0.6" fill="currentColor" stroke="none"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  };
+  function kpiIcon(name, color) {
+    return (
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:' +
+      color + '" aria-hidden="true">' + (KPI_ICON[name] || KPI_ICON.volume) + "</svg>"
+    );
+  }
   const DENSITY_GRAD = {
     Rendah: "linear-gradient(90deg,#12b886,#0e9f6e)",
     Normal: "linear-gradient(90deg,#4f86f7,#2563eb)",
@@ -143,6 +160,12 @@
     const { y, d, m } = dateParts(iso);
     return d + " " + MONTHS[m - 1] + " " + y;
   }
+  function fmtStamp(iso) {
+    if (!iso) return "—";
+    const [d, t] = String(iso).split("T");
+    if (!d || !t) return iso;
+    return fmtFull(d) + " " + t.slice(0, 5).replace(":", ".");
+  }
   function sum(arr, key) {
     return arr.reduce((acc, r) => acc + r[key], 0);
   }
@@ -183,31 +206,33 @@
 
   function kpiCard(c) {
     return (
-      '<div class="relative overflow-hidden rounded-2xl border border-line bg-surface px-[18px] py-4 shadow-card">' +
-      '<span class="absolute inset-y-0 left-0 w-1" style="background:' + c.accent + '"></span>' +
-      '<div class="text-[0.76rem] font-semibold uppercase tracking-wide text-muted">' + c.label + "</div>" +
-      '<div class="mt-2 text-[1.9rem] font-bold tabular-nums tracking-tight">' + esc(c.value) +
-      (c.unit ? '<small class="ml-1 text-[0.85rem] font-semibold text-muted">' + c.unit + "</small>" : "") + "</div>" +
-      '<div class="mt-1.5 text-[0.78rem] text-muted">' + c.hint + "</div></div>"
+      '<article class="kpi">' +
+      '<span class="kpi__accent" style="background:' + c.accent + '"></span>' +
+      '<div class="kpi__top"><span class="kpi__label">' + c.label + "</span>" +
+      (c.icon ? '<span class="kpi__icon" style="background:' + c.accent + '14">' + kpiIcon(c.icon, c.accent) + "</span>" : "") +
+      "</div>" +
+      '<div class="kpi__value">' + esc(c.value) +
+      (c.unit ? '<small class="kpi__unit">' + c.unit + "</small>" : "") + "</div>" +
+      '<div class="kpi__hint">' + c.hint + "</div></article>"
     );
   }
 
   function renderKpis() {
     const cards = [
       {
-        accent: C.xgb, label: "Total Prediksi 30 Hari", value: num.format(totalXgb), unit: "kunjungan",
+        accent: C.xgb, icon: "volume", label: "Total Prediksi 30 Hari", value: num.format(totalXgb), unit: "kunjungan",
         hint: "XGBoost · Ridge <b>" + num.format(totalRidge) + "</b> · KNN <b>" + num.format(totalKnn) + "</b>",
       },
       {
-        accent: C.normal, label: "Rata-rata per Hari", value: avgDay.toFixed(1), unit: "pasien",
+        accent: C.normal, icon: "average", label: "Rata-rata per Hari", value: avgDay.toFixed(1), unit: "pasien",
         hint: "Estimasi volume harian non-kode Z",
       },
       {
-        accent: C.low, label: "Model Terbaik", value: best.model, unit: "",
+        accent: C.low, icon: "star", label: "Model Terbaik", value: best.model, unit: "",
         hint: "MAE <b>" + best.mae + "</b> · RMSE <b>" + (best.rmse ?? "—") + "</b> pasien/hari",
       },
       {
-        accent: C.ridge, label: "Periode Historis", value: num.format(historical.length), unit: "hari",
+        accent: C.ridge, icon: "period", label: "Periode Historis", value: num.format(historical.length), unit: "hari",
         hint: histStart ? fmtFull(histStart) + " – " + fmtFull(histEnd) : "—",
       },
     ];
@@ -298,6 +323,26 @@
     const order = ["Rendah", "Normal", "Tinggi"];
     const maxc = Math.max(1, ...order.map((k) => counts[k]));
     document.getElementById("density").innerHTML = order.map((k) => densityRow(k, counts[k], maxc)).join("");
+
+    const summary = document.getElementById("densitySummary");
+    if (summary) {
+      summary.innerHTML = order
+        .map(
+          (k) =>
+            '<span class="inline-flex items-center gap-1"><i class="h-2 w-2 flex-none rounded-full" style="background:' +
+            STATUS_COLOR[k] + '"></i><b class="text-ink">' + counts[k] + "</b> " + k + "</span>"
+        )
+        .join('<span class="text-line" aria-hidden="true">·</span>');
+    }
+
+    const axis = document.getElementById("densityThresholds");
+    if (axis) {
+      axis.innerHTML =
+        '<span class="mr-0.5 self-center text-[0.64rem] font-bold uppercase tracking-[0.1em] text-muted">Ambang</span>' +
+        '<span class="threshold"><i style="background:' + STATUS_COLOR.Rendah + '"></i>Rendah ≤ ' + thresholds.p30 + "</span>" +
+        '<span class="threshold"><i style="background:' + STATUS_COLOR.Normal + '"></i>Normal ' + (thresholds.p30 + 1) + "–" + thresholds.p75 + "</span>" +
+        '<span class="threshold"><i style="background:' + STATUS_COLOR.Tinggi + '"></i>Tinggi &gt; ' + thresholds.p75 + "</span>";
+    }
   }
 
   function renderModels() {
@@ -327,6 +372,239 @@
       "Model <b>" + esc(best.model) + "</b> dipilih karena MAE terendah (" + best.mae + " pasien/hari). " +
       "Akurasi = perkiraan ketepatan (100% − MAE ÷ rata-rata kunjungan harian saat uji ≈ " + refMean + "). " +
       "Semakin tinggi akurasi, semakin dekat prediksi dengan kenyataan.";
+  }
+
+  /* ---------- Ringkasan: hero, sorotan Modul 2, tautan cepat ---------- */
+  function statusCounts() {
+    const counts = { Rendah: 0, Normal: 0, Tinggi: 0 };
+    forecast.forEach((d) => { if (counts[d.status] != null) counts[d.status]++; });
+    return counts;
+  }
+
+  function renderHeroSummary() {
+    const host = document.getElementById("heroSummary");
+    if (!host || !forecast.length) return;
+    const counts = statusCounts();
+    const n = forecast.length;
+    const peak = forecast.reduce((a, b) => (b.xgboost > a.xgboost ? b : a));
+    const low = forecast.reduce((a, b) => (b.xgboost < a.xgboost ? b : a));
+    const wk = forecast.filter((d) => !d.weekend);
+    const we = forecast.filter((d) => d.weekend);
+    const start = forecast[0].date;
+    const end = forecast[n - 1].date;
+    const share = (k) => (n ? Math.round((counts[k] / n) * 100) : 0);
+    const acc = best.accuracy != null ? dec(best.accuracy, 1) : "—";
+
+    const row = (k, label, note, color) =>
+      '<div class="hero__row">' +
+        '<div class="hero__row-head"><span class="hero__row-label">' + label + "</span>" +
+        '<span class="hero__row-value"><b>' + counts[k] + "</b> hari · " + share(k) + "%</span></div>" +
+        '<div class="hero__bar"><div class="hero__bar-fill" style="width:' + share(k) + "%;background:" + color + '"></div></div>' +
+        '<p class="hero__row-note">' + note + "</p>" +
+      "</div>";
+
+    host.innerHTML =
+      '<section class="hero" aria-labelledby="heroTitle">' +
+        '<div class="hero__grid">' +
+          "<div>" +
+            '<p class="hero__eyebrow">Proyeksi 30 hari · ' + fmtFull(start) + " – " + fmtFull(end) + "</p>" +
+            '<h2 id="heroTitle" class="mt-1.5 text-[1.02rem] font-semibold text-white/90">Perkiraan kunjungan rawat jalan non-kode Z</h2>' +
+            '<div class="hero__figure"><span class="hero__number">' + num.format(totalXgb) + "</span>" +
+            '<span class="hero__unit">kunjungan<small>total ' + n + " hari</small></span></div>" +
+            '<p class="mt-3.5 max-w-[52ch] text-[0.86rem] leading-relaxed text-white/85">' +
+              "Rata-rata <b class=\"text-white\">" + dec(avgDay, 1) + " pasien/hari</b>. Puncak " +
+              '<b class="text-white">' + peak.xgboost + " pasien</b> pada " + fmtFull(peak.date) + " (" + esc(peak.day) + "); " +
+              "hari tersepi <b class=\"text-white\">" + low.xgboost + " pasien</b> pada " + fmtFull(low.date) + ". " +
+              "<b class=\"text-white\">Tidak ada hari berstatus Tinggi</b> pada periode ini." +
+            "</p>" +
+            '<div class="hero__meta">' +
+              '<div><p class="hero__meta-label">Rata-rata / hari</p><p class="hero__meta-value">' + dec(avgDay, 1) +
+                '</p><span class="hero__meta-note">kerja ' + dec(mean(wk.map((d) => d.xgboost)), 1) + " · pekan " + dec(mean(we.map((d) => d.xgboost)), 1) + "</span></div>" +
+              '<div><p class="hero__meta-label">Puncak</p><p class="hero__meta-value">' + peak.xgboost +
+                '</p><span class="hero__meta-note">' + esc(peak.day) + ", " + fmtShort(peak.date) + "</span></div>" +
+              '<div><p class="hero__meta-label">Kesiapan</p><p class="hero__meta-value">' + counts.Rendah + "/" + n +
+                '</p><span class="hero__meta-note">hari berstatus Rendah</span></div>' +
+            "</div>" +
+            '<div class="hero__chips">' +
+              '<span class="hero__chip">Model: ' + esc(best.model) + "</span>" +
+              '<span class="hero__chip">MAE ' + dec(best.mae, 1) + " pasien/hari</span>" +
+              '<span class="hero__chip">Akurasi ≈ ' + acc + "%</span>" +
+              '<span class="hero__chip">Sumber: ' + esc(DATA.source || "—") + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<aside class="hero__panel" aria-label="Kesiapan tenaga">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              "<div><p class=\"hero__panel-title\">Kesiapan tenaga</p>" +
+              '<p class="hero__panel-note">Status kepadatan 30 hari</p></div>' +
+              '<span class="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[0.64rem] font-bold">' +
+                counts.Rendah + "/" + n + " sepi</span>" +
+            "</div>" +
+            row("Rendah", "Rendah", "hari sepi — petugas standar cukup", "#34d399") +
+            row("Normal", "Normal", "seperti hari biasa — antrean terpantau", "#60a5fa") +
+            row("Tinggi", "Tinggi", "perlu tambahan tenaga / dokter", "#f87171") +
+            '<div class="hero__flag hero__flag--ok">' +
+              '<svg class="mt-0.5 flex-none" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' +
+              "<span>Bulan ini <b>tanpa hari Tinggi</b>. Tambahan tenaga bisa diarahkan ke hari kerja yang ramai (rata-rata " + dec(mean(wk.map((d) => d.xgboost)), 1) + " pasien).</span>" +
+            "</div>" +
+            '<div class="mt-3 grid grid-cols-2 gap-2">' +
+              '<a class="hero__cta" href="#/prediksi"><span>Rincian harian</span><span aria-hidden="true">→</span></a>' +
+              '<a class="hero__cta hero__cta--ghost" href="#/modul2"><span>Risiko penyakit</span><span aria-hidden="true">→</span></a>' +
+            "</div>" +
+          "</aside>" +
+        "</div>" +
+        '<p class="hero__note"><svg class="mt-0.5 flex-none" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>' +
+          "<span><b>Perkiraan, bukan angka pasti.</b> Dihitung dari pola kunjungan Januari–September 2026 · dibuat " + fmtStamp(DATA.generatedAt) + ".</span></p>" +
+      "</section>";
+  }
+
+  function groupLabel(name) {
+    return String(name).replace(/\s*\([^)]*\)\s*$/, "").replace(/^Sistem\s+/i, "");
+  }
+
+  function renderM2Highlight() {
+    const host = document.getElementById("m2Highlight");
+    if (!host) return;
+    const risk = module2 && module2.risk;
+    const disease = module2 && module2.disease;
+    if (!risk || !disease) {
+      host.innerHTML =
+        '<div class="' + EXPLAIN + '">' + EXPLAIN_ICON +
+        "<div>Hasil Modul 2 belum tersedia. Jalankan <code>python src/project-dss-rajal-lgbm_src_disease_prediction_agent.py</code>, lalu <code>python web/build_data.py</code>.</div></div>";
+      return;
+    }
+
+    const RC = { Rendah: C.low, Sedang: "#b45309", Tinggi: C.high };
+    const cats = risk.categories || {};
+    const total = risk.total || 0;
+    const order = ["Rendah", "Sedang", "Tinggi"];
+    const share = (k) => (cats[k] || 0) / Math.max(1, total);
+
+    const stack = order
+      .filter((k) => (cats[k] || 0) > 0)
+      .map(
+        (k) =>
+          '<span style="width:' + (share(k) * 100).toFixed(2) + "%;background:" + RC[k] +
+          '" title="' + k + ": " + num.format(cats[k] || 0) + ' pasien"></span>'
+      )
+      .join("");
+    const legend = order
+      .map(
+        (k) =>
+          '<span class="inline-flex items-center gap-1.5"><i class="h-2 w-2 flex-none rounded-full" style="background:' +
+          RC[k] + '"></i>' + k + ' <b class="text-ink">' + num.format(cats[k] || 0) + "</b>" +
+          '<span class="text-muted">(' + dec(share(k) * 100, 1) + "%)</span></span>"
+      )
+      .join("");
+
+    const facts = [
+      { label: "Total pasien", value: num.format(total) },
+      { label: "ROC-AUC", value: dec(risk.rocAuc, 2) },
+      { label: "Risiko tinggi", value: num.format(cats.Tinggi || 0) },
+    ]
+      .map(
+        (f) =>
+          '<div class="hl-fact"><p class="hl-fact__label">' + f.label + '</p><p class="hl-fact__value">' + f.value + "</p></div>"
+      )
+      .join("");
+
+    const groups = (disease.groups || []).slice(0, 3);
+    const maxTotal = groups.length ? groups[0].total : 1;
+    const rows = groups
+      .map(
+        (g, i) =>
+          '<div class="hl-row">' +
+            '<span class="hl-rank">' + (i + 1) + "</span>" +
+            '<span class="min-w-0"><span class="hl-name" title="' + esc(g.name) + '">' + esc(groupLabel(g.name)) + "</span>" +
+              '<span class="hl-track"><span class="hl-fill" style="width:' + ((g.total / Math.max(1, maxTotal)) * 100).toFixed(1) + '%"></span></span></span>' +
+            '<span class="hl-num">' + num.format(g.total) + "<small>pasien</small></span>" +
+          "</div>"
+      )
+      .join("");
+    const coverage = (disease.total / Math.max(1, totalXgb)) * 100;
+    const shareTop = groups.length ? (groups[0].total / Math.max(1, disease.total)) * 100 : 0;
+
+    host.innerHTML =
+      '<div class="hl-grid">' +
+        '<div class="hl-panel">' +
+          '<p class="hl-panel__title">Distribusi risiko komorbid</p>' +
+          '<p class="hl-panel__sub">' + num.format(total) + " pasien dinilai model · horizon " + disease.days + " hari</p>" +
+          '<div class="hl-stack" role="img" aria-label="Distribusi risiko: ' +
+            order.map((k) => k + " " + num.format(cats[k] || 0)).join(", ") + '">' + stack + "</div>" +
+          '<div class="hl-legend">' + legend + "</div>" +
+          '<div class="hl-facts">' + facts + "</div>" +
+          '<p class="hl-note"><b>' + esc(risk.model) + "</b> · " + risk.features + " fitur · ROC-AUC " +
+            dec(risk.rocAuc, 2) + " · F1 " + dec(risk.f1, 2) + " · prevalensi " + dec(risk.prevalence, 2) +
+            "%. Target: " + (risk.targets || []).map(esc).join(", ") + ".</p>" +
+        "</div>" +
+        '<div class="hl-panel">' +
+          '<p class="hl-panel__title">Kelompok penyakit teratas</p>' +
+          '<p class="hl-panel__sub">Proyeksi kunjungan ' + disease.days + " hari · " + (disease.groups || []).length + " kelompok</p>" +
+          '<div class="hl-list">' + rows + "</div>" +
+          '<p class="hl-note">Delapan kelompok mencakup <b>' + num.format(disease.total) + "</b> dari <b>" + num.format(totalXgb) +
+            "</b> kunjungan (" + dec(coverage, 1) + "%). <b>" + esc(groupLabel(groups.length ? groups[0].name : "")) +
+            "</b> mendominasi dengan " + dec(shareTop, 1) + "% proyeksi.</p>" +
+          '<a class="card__link mt-3" href="#/modul2">Lihat seluruh kelompok &amp; daftar risiko <span aria-hidden="true">→</span></a>' +
+        "</div>" +
+      "</div>";
+  }
+
+  function renderQuickLinks() {
+    const host = document.getElementById("quickLinks");
+    if (!host) return;
+    const items = [
+      {
+        href: "#/prediksi",
+        title: "Prediksi 30 Hari",
+        desc: "Rincian angka per hari, kalender kepadatan, dan rekap per bulan.",
+        meta: forecast.length + " hari",
+        color: "#0e7490",
+        wash: "#e6f4f7",
+        icon: KPI_ICON.period,
+      },
+      {
+        href: "#/modul2",
+        title: "Modul 2 · Penyakit",
+        desc: "Kelompok penyakit dominan dan daftar pasien berisiko komorbid.",
+        meta: "LightGBM",
+        color: "#7c3aed",
+        wash: "#f1eafe",
+        icon: KPI_ICON.disease,
+      },
+      {
+        href: "#/data-proses",
+        title: "Data Proses",
+        desc: "Alur pembersihan: dari 74 ribu baris mentah ke deret kunjungan harian.",
+        meta: "5 fitur",
+        color: "#0e9f6e",
+        wash: "#e6f8f0",
+        icon: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+      },
+      {
+        href: "#/pembahasan/xgboost",
+        title: "Pembahasan Model",
+        desc: "Metrik hold-out, residual, dan alasan XGBoost dipilih sebagai model utama.",
+        meta: "MAE " + dec(best.mae, 1),
+        color: "#b45309",
+        wash: "#fdf1e0",
+        icon: '<path d="M4 18l5-6 4 3 6-9"/><path d="M4 20h16"/>',
+      },
+    ];
+    host.innerHTML = items
+      .map(
+        (it) =>
+          '<a class="quick-link" href="' + it.href + '">' +
+            '<span class="quick-link__icon" style="background:' + it.wash + ";color:" + it.color + '">' +
+              '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              it.icon + "</svg></span>" +
+            '<span class="min-w-0 flex-1">' +
+              '<span class="quick-link__title">' + it.title + "</span>" +
+              '<span class="quick-link__desc">' + it.desc + "</span>" +
+              '<span class="quick-link__meta">' + it.meta + "</span>" +
+            "</span>" +
+            '<span class="quick-link__arrow" aria-hidden="true">→</span>' +
+          "</a>"
+      )
+      .join("");
   }
 
   /* ---------- Forecast table ---------- */
@@ -412,24 +690,33 @@
 
     const cards = [
       {
-        accent: C.xgb, label: "Total 30 Hari", value: num.format(totalXgb), unit: "kunjungan",
+        accent: C.xgb, icon: "volume", label: "Total 30 Hari", value: num.format(totalXgb), unit: "kunjungan",
         hint: "XGBoost · Ridge <b>" + num.format(totalRidge) + "</b> · KNN <b>" + num.format(totalKnn) + "</b>",
       },
       {
-        accent: C.normal, label: "Rata-rata per Hari", value: avgDay.toFixed(1), unit: "pasien",
+        accent: C.normal, icon: "average", label: "Rata-rata per Hari", value: avgDay.toFixed(1), unit: "pasien",
         hint: "Hari kerja <b>" + mean(wk.map((d) => d.xgboost)).toFixed(1) +
           "</b> · akhir pekan <b>" + mean(we.map((d) => d.xgboost)).toFixed(1) + "</b>",
       },
       {
-        accent: C.ridge, label: "Hari Terpadat", value: peak.xgboost, unit: "pasien",
+        accent: C.ridge, icon: "peak", label: "Hari Terpadat", value: peak.xgboost, unit: "pasien",
         hint: fmtFull(peak.date) + " · " + esc(peak.day) + " · status <b>" + esc(peak.status) + "</b>",
       },
       {
-        accent: C.low, label: "Hari Tersepi", value: low.xgboost, unit: "pasien",
+        accent: C.low, icon: "low", label: "Hari Tersepi", value: low.xgboost, unit: "pasien",
         hint: fmtFull(low.date) + " · " + esc(low.day) + " · status <b>" + esc(low.status) + "</b>",
       },
     ];
     document.getElementById("forecastKpis").innerHTML = cards.map(kpiCard).join("");
+
+    const chips = document.getElementById("summaryChips");
+    if (chips) {
+      chips.innerHTML =
+        '<span class="chip chip--brand"><span class="chip__dot"></span>' + forecast.length + " hari</span>" +
+        '<span class="chip chip--plain">' + fmtShort(start) + " – " + fmtShort(end) + " " + dateParts(end).y + "</span>" +
+        '<span class="chip chip--plain">3 model</span>' +
+        '<span class="chip chip--plain">≈ ' + avgDay.toFixed(1) + " pasien/hari</span>";
+    }
   }
 
   function renderMonthRecap() {
@@ -1500,16 +1787,22 @@
   function renderMeta() {
     const start = forecast.length ? forecast[0].date : null;
     const end = forecast.length ? forecast[forecast.length - 1].date : null;
-    document.getElementById("topbarMeta").innerHTML =
-      '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 font-semibold text-brand-deep"><span class="h-[7px] w-[7px] rounded-full bg-low"></span> Model: ' + esc(best.model) + "</span>" +
-      (start ? '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-2 px-2.5 py-1 text-ink-soft">Prediksi ' + fmtShort(start) + " – " + fmtShort(end) + "</span>" : "");
+    const genDate = DATA.generatedAt ? DATA.generatedAt.slice(0, 10) : null;
+    const meta = document.getElementById("topbarMeta");
+    if (meta) {
+      meta.innerHTML =
+        '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#bfe3ea] bg-brand-wash px-2.5 py-1 font-semibold text-brand-deep"><span class="h-[7px] w-[7px] rounded-full bg-low"></span> Model: ' + esc(best.model) + "</span>" +
+        (start ? '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-2 px-2.5 py-1 text-ink-soft">Prediksi ' + fmtShort(start) + " – " + fmtShort(end) + "</span>" : "") +
+        (genDate ? '<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-2 px-2.5 py-1 text-ink-soft">Diperbarui ' + fmtFull(genDate) + "</span>" : "");
+    }
     if (start && end) {
       document.getElementById("forecastRange").textContent =
         "Periode " + fmtFull(start) + " – " + fmtFull(end) + " (" + forecast.length + " hari)";
     }
-    document.getElementById("footerSource").textContent = DATA.source || "—";
-    document.getElementById("footerTime").textContent =
-      "Dibuat: " + (DATA.generatedAt ? DATA.generatedAt.replace("T", " ") : "—") + " · data.js";
+    const src = document.getElementById("footerSource");
+    if (src) src.textContent = DATA.source || "—";
+    const ft = document.getElementById("footerTime");
+    if (ft) ft.textContent = "Dibuat: " + fmtStamp(DATA.generatedAt) + " · data.js";
   }
 
   /* ---------- Router ---------- */
@@ -1559,6 +1852,7 @@
   /* ---------- boot ---------- */
   renderMeta();
   renderKpis();
+  renderHeroSummary();
   renderLegend();
   renderForecastChart();
   renderDensity();
@@ -1570,6 +1864,8 @@
   renderForecastCalendar();
   renderBusyDays();
   renderModule2();
+  renderM2Highlight();
+  renderQuickLinks();
   renderHistoStats();
   renderHistoMode();
   drawHisto();

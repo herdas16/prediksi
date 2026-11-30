@@ -12,26 +12,410 @@
   body {
     @apply bg-bg text-ink antialiased;
     line-height: 1.45;
-    background-image: radial-gradient(
-      1200px 480px at 50% -220px,
-      #ffffff 0%,
-      rgba(255, 255, 255, 0) 70%
-    );
+    background-image:
+      radial-gradient(1200px 480px at 50% -220px, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(900px 460px at 100% -80px, rgba(14, 116, 144, 0.05) 0%, rgba(14, 116, 144, 0) 62%);
   }
   h1,
   h2,
   h3 {
     @apply tracking-tight;
   }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand/60 ring-offset-2 ring-offset-surface;
+  }
+  ::selection {
+    background: #0e7490;
+    color: #fff;
+  }
+  code {
+    @apply rounded bg-surface-2 px-1 py-0.5 font-mono text-[0.86em] text-ink-soft;
+  }
 }
 
 /* ============================================================
-   STATE HOOKS
-   Kelas di bawah ini hanya "pengait" status yang di-toggle oleh
-   JavaScript (router, dropdown, filter, legenda). Seluruh tampilan
-   visual memakai utility class di index.html / app.js.
+   DESIGN SYSTEM
+   Kelas komponen dipakai bersama oleh index.html & app.js.
    ============================================================ */
 @layer components {
+  /* ---------- Aksesibilitas ---------- */
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-50 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-card;
+  }
+
+  /* ---------- Kepala halaman ---------- */
+  .page-head {
+    @apply mb-1 flex flex-wrap items-end justify-between gap-x-6 gap-y-3;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand;
+  }
+  .page-title {
+    @apply mt-1 text-[1.5rem] font-bold leading-tight tracking-tight text-ink;
+  }
+  .page-sub {
+    @apply mt-1.5 max-w-[68ch] text-[0.86rem] leading-relaxed text-muted;
+  }
+
+  /* ---------- Kartu ---------- */
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-card;
+  }
+  .card__head {
+    @apply mb-3 flex flex-wrap items-start justify-between gap-3;
+  }
+  .card__title {
+    @apply text-base font-semibold text-ink;
+  }
+  .card__sub {
+    @apply mt-1 text-[0.78rem] leading-relaxed text-muted;
+  }
+  .card__eyebrow {
+    @apply text-[0.66rem] font-bold uppercase tracking-[0.14em] text-muted;
+  }
+  .card__link {
+    @apply inline-flex items-center gap-1 whitespace-nowrap text-[0.76rem] font-semibold text-brand-deep transition-colors hover:text-brand;
+  }
+
+  /* ---------- Kotak penjelasan ---------- */
+  .explain {
+    @apply flex items-start gap-2.5 rounded-xl border border-[#cfe8ee] bg-brand-wash px-3.5 py-3 text-[0.82rem] leading-relaxed text-[#0b4f5f];
+  }
+  .explain--soft {
+    @apply border-line bg-surface-2 text-ink-soft;
+  }
+  .explain--plain {
+    @apply mt-0 border-line bg-surface-2 text-ink-soft;
+  }
+
+  /* ---------- Statistik kecil ---------- */
+  .stat {
+    @apply rounded-[11px] border border-line bg-surface-2 px-3.5 py-2.5;
+  }
+  .stat__label {
+    @apply text-[0.68rem] font-bold uppercase tracking-wide text-muted;
+  }
+  .stat__value {
+    @apply mt-1 text-[1.2rem] font-bold tabular-nums tracking-tight;
+  }
+  .stat__small {
+    @apply ml-1 text-[0.72rem] font-semibold text-muted;
+  }
+  .stat__hint {
+    @apply mt-0.5 text-[0.7rem] text-muted;
+  }
+
+  /* ---------- Label status ---------- */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.74rem] font-bold;
+  }
+  .pill--low {
+    @apply text-low bg-low-wash;
+  }
+  .pill--normal {
+    @apply text-normal bg-normal-wash;
+  }
+  .pill--high {
+    @apply text-high bg-high-wash;
+  }
+  .pill--mid {
+    color: #b45309;
+    background: #fdf1e0;
+  }
+
+  /* ---------- Chip ---------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.72rem] font-semibold text-ink-soft;
+  }
+  .chip--brand {
+    @apply border-[#bfe3ea] bg-brand-wash text-brand-deep;
+  }
+  .chip--plain {
+    @apply text-muted;
+  }
+  .chip__dot {
+    @apply h-[7px] w-[7px] flex-none rounded-full bg-low;
+  }
+
+  /* ---------- KPI ---------- */
+  .kpi {
+    @apply relative h-full overflow-hidden rounded-2xl border border-line bg-surface px-[18px] py-4 shadow-card;
+  }
+  .kpi__accent {
+    @apply absolute inset-y-0 left-0 w-1;
+  }
+  .kpi__top {
+    @apply flex items-start justify-between gap-3;
+  }
+  .kpi__label {
+    @apply text-[0.74rem] font-semibold uppercase tracking-wide text-muted;
+  }
+  .kpi__icon {
+    @apply grid h-9 w-9 flex-none place-items-center rounded-[10px];
+  }
+  .kpi__value {
+    @apply mt-2 text-[1.92rem] font-bold leading-none tabular-nums tracking-tight;
+  }
+  .kpi__unit {
+    @apply ml-1 text-[0.85rem] font-semibold text-muted;
+  }
+  .kpi__hint {
+    @apply mt-2 text-[0.78rem] leading-snug text-muted;
+  }
+
+  /* ---------- Hero ringkasan ---------- */
+  .hero {
+    @apply relative overflow-hidden rounded-2xl border p-6 text-white;
+    border-color: #0a4f5f;
+    background:
+      radial-gradient(900px 320px at 100% -20%, rgba(56, 189, 248, 0.3), transparent 60%),
+      radial-gradient(600px 280px at 0% 120%, rgba(16, 185, 129, 0.18), transparent 60%),
+      linear-gradient(135deg, #0b5566 0%, #0e7490 62%, #0b6b7d 100%);
+    box-shadow: 0 24px 50px -28px rgba(11, 85, 102, 0.75);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .hero__eyebrow {
+    @apply text-[0.68rem] font-bold uppercase tracking-[0.16em];
+    color: #a9d6e0;
+  }
+  .hero__figure {
+    @apply mt-2 flex items-end gap-3.5;
+  }
+  .hero__number {
+    @apply text-[3.4rem] font-bold leading-none tabular-nums tracking-tight;
+  }
+  .hero__unit {
+    @apply flex flex-col pb-1 text-[0.95rem] font-bold leading-tight;
+  }
+  .hero__unit small {
+    @apply mt-0.5 text-[0.7rem] font-medium;
+    color: #bfe0e8;
+  }
+  .hero__meta {
+    @apply mt-5 grid grid-cols-3 gap-3;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 0.9rem;
+  }
+  .hero__meta-label {
+    @apply text-[0.62rem] font-bold uppercase tracking-[0.12em];
+    color: #a9d6e0;
+  }
+  .hero__meta-value {
+    @apply mt-1 text-[1.02rem] font-bold leading-none tabular-nums;
+  }
+  .hero__meta-note {
+    @apply mt-1 block text-[0.66rem] font-medium leading-snug;
+    color: #bfe0e8;
+  }
+  .hero__chips {
+    @apply mt-4 flex flex-wrap gap-1.5;
+  }
+  .hero__chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.68rem] font-semibold;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e6f6f9;
+  }
+  .hero__panel {
+    @apply rounded-xl p-4;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+  }
+  .hero__panel-title {
+    @apply text-[0.7rem] font-bold uppercase tracking-[0.12em];
+    color: #d5edf2;
+  }
+  .hero__panel-note {
+    @apply text-[0.66rem] font-semibold;
+    color: #a9d6e0;
+  }
+  .hero__flag {
+    @apply mt-2.5 flex items-start gap-2 rounded-lg px-2.5 py-2 text-[0.72rem] font-semibold leading-snug;
+  }
+  .hero__flag--ok {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    color: #d8fbe9;
+  }
+  .hero__flag--warn {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(248, 113, 113, 0.34);
+    color: #ffe3e3;
+  }
+  .hero__bar {
+    @apply mt-1 h-1.5 overflow-hidden rounded-full;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .hero__bar-fill {
+    @apply h-full rounded-full;
+  }
+  .hero__row {
+    @apply mt-2.5;
+  }
+  .hero__row-head {
+    @apply flex items-baseline justify-between gap-2 text-[0.74rem];
+  }
+  .hero__row-label {
+    @apply font-semibold text-white;
+  }
+  .hero__row-value {
+    @apply tabular-nums;
+    color: #c9e7ee;
+  }
+  .hero__row-value b {
+    @apply font-bold text-white;
+  }
+  .hero__row-note {
+    @apply mt-1 text-[0.64rem] leading-none;
+    color: #a9d6e0;
+  }
+  .hero__cta {
+    @apply flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-[0.76rem] font-bold text-brand-deep transition;
+  }
+  .hero__cta:hover {
+    background: #e6f4f7;
+  }
+  .hero__cta--ghost {
+    @apply bg-transparent text-white;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .hero__cta--ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .hero__note {
+    @apply mt-5 flex items-start gap-2 pt-3 text-[0.72rem] leading-relaxed;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #bfe0e8;
+  }
+  .hero__note b {
+    @apply text-white;
+  }
+
+  /* ---------- Ambang batas kepadatan ---------- */
+  .threshold {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[0.7rem] font-semibold text-ink-soft;
+  }
+  .threshold i {
+    @apply h-2 w-2 flex-none rounded-full;
+  }
+
+  /* ---------- Highlight Modul 2 ---------- */
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  .hl-panel {
+    @apply rounded-xl border border-line-soft bg-surface-2 p-4;
+  }
+  .hl-panel__title {
+    @apply text-[0.92rem] font-semibold text-ink;
+  }
+  .hl-panel__sub {
+    @apply mt-0.5 text-[0.74rem] leading-snug text-muted;
+  }
+  .hl-stack {
+    @apply mt-3 flex h-3 overflow-hidden rounded-full bg-[#e2e9ef];
+  }
+  .hl-legend {
+    @apply mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.74rem] text-muted;
+  }
+  .hl-facts {
+    @apply mt-3 grid grid-cols-3 gap-2;
+  }
+  .hl-fact {
+    @apply rounded-lg border border-line bg-surface px-2.5 py-2;
+  }
+  .hl-fact__label {
+    @apply text-[0.6rem] font-bold uppercase tracking-[0.1em] text-muted;
+  }
+  .hl-fact__value {
+    @apply mt-0.5 text-[0.92rem] font-bold tabular-nums text-ink;
+  }
+  .hl-note {
+    @apply mt-3 text-[0.72rem] leading-relaxed text-muted;
+  }
+  .hl-list {
+    @apply mt-3 grid gap-2;
+  }
+  .hl-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .hl-rank {
+    @apply grid h-[22px] w-[22px] place-items-center rounded-full bg-brand-wash text-[0.66rem] font-bold text-brand-deep;
+  }
+  .hl-name {
+    @apply block truncate text-[0.82rem] font-semibold text-ink;
+  }
+  .hl-track {
+    @apply mt-1 h-1.5 overflow-hidden rounded-full bg-[#e2e9ef];
+  }
+  .hl-fill {
+    @apply h-full rounded-full;
+    background: linear-gradient(90deg, #0e7490, #0b5566);
+  }
+  .hl-num {
+    @apply text-right text-[0.88rem] font-bold tabular-nums text-ink;
+  }
+  .hl-num small {
+    @apply ml-0.5 text-[0.64rem] font-medium text-muted;
+  }
+
+  /* ---------- Tautan cepat ---------- */
+  .quick-link {
+    @apply flex h-full items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-card transition duration-200;
+  }
+  .quick-link:hover {
+    @apply -translate-y-0.5 border-[#bfe3ea];
+    box-shadow: 0 18px 36px -22px rgba(11, 85, 102, 0.45);
+  }
+  .quick-link__icon {
+    @apply grid h-10 w-10 flex-none place-items-center rounded-xl;
+  }
+  .quick-link__title {
+    @apply block text-[0.92rem] font-semibold text-ink;
+  }
+  .quick-link__desc {
+    @apply mt-0.5 block text-[0.76rem] leading-snug text-muted;
+  }
+  .quick-link__meta {
+    @apply mt-2 inline-flex items-center rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[0.68rem] font-semibold text-ink-soft;
+  }
+  .quick-link__arrow {
+    @apply ml-auto flex-none self-center text-muted transition;
+  }
+  .quick-link:hover .quick-link__arrow {
+    @apply text-brand;
+    transform: translateX(2px);
+  }
+
+  /* ---------- Tabel ---------- */
+  .table-wrap {
+    @apply overflow-auto rounded-[10px] border border-line;
+  }
+
+  /* ---------- Navigasi ---------- */
+  .nav__scroll {
+    @apply flex flex-wrap items-center gap-0.5;
+  }
+
+  /* ============================================================
+     STATE HOOKS
+     Kelas di bawah ini hanya "pengait" status yang di-toggle oleh
+     JavaScript (router, dropdown, filter, legenda).
+     ============================================================ */
   .view {
     @apply hidden;
   }
@@ -49,7 +433,7 @@
 
   .nav a.is-active,
   .nav__toggle.is-active {
-    @apply text-brand-deep border-brand;
+    @apply border-brand bg-brand-wash/70 text-brand-deep;
   }
   .nav__menu a.is-active {
     @apply bg-brand-wash;
@@ -61,6 +445,51 @@
 
   .legend button.is-off {
     @apply opacity-40;
+  }
+}
+
+/* ============================================================
+   MEDIA / PENYESUAIAN
+   ============================================================ */
+@media (max-width: 980px) {
+  .hero__grid,
+  .hl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding: 1.25rem;
+  }
+  .hero__number {
+    font-size: 2.6rem;
+  }
+  .hero__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero__figure {
+    gap: 0.75rem;
+  }
+  .card {
+    padding: 1rem;
+  }
+  .page-title {
+    font-size: 1.28rem;
+  }
+  .hl-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hl-row {
+    grid-template-columns: 20px minmax(0, 1fr) 58px;
+    gap: 0.5rem;
+  }
+  .quick-link {
+    padding: 0.875rem;
+  }
+  .nav__scroll > a,
+  .nav__scroll > .nav__group {
+    flex: none;
   }
 }
 
@@ -76,8 +505,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
-    transition: none !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
