@@ -1814,7 +1814,7 @@
   }
 
   /* ---------- Router ---------- */
-  const KNOWN_VIEWS = ["ringkasan", "prediksi", "modul2", "data-mentah", "data-proses", "pembahasan", "historis"];
+  const KNOWN_VIEWS = ["ringkasan", "prediksi", "modul2", "casemix", "data-mentah", "data-proses", "pembahasan", "historis"];
   const navGroup = document.querySelector(".nav__group");
   const navToggle = document.getElementById("navPembahasan");
 

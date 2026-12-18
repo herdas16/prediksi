@@ -26,3 +26,5 @@ data/*.TXT
 # Berisi bahan belajar/presentasi & dokumen untuk pengguna.
 materi-hasil-prediksi/
 docs/
+# Folder data mentah (privat, besar)
+data/

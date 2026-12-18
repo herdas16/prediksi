@@ -1,0 +1,4 @@
+Skenario,N_Latih,N_Uji,MAE_Rupiah,MAPE_Persen,R2_Score
+Latih Q1 (Jan-Mar) → Uji Q2 (Apr-Jun),23006,24866,11383.82,3.1068,0.9609
+Latih Q1-Q2 (Jan-Jun) → Uji Q3 (Jul-Sep),47872,26425,7261.14,2.5378,0.9894
+Latih Jan-Agu → Uji September,66076,8221,6403.44,2.19,0.9938

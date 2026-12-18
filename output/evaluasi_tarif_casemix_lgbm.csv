@@ -1,0 +1,7 @@
+Metrik,Nilai
+MAE_Rupiah,6403.44
+MAPE_Persen,2.1900
+R2_Score,0.9938
+Data_Latih,66076
+Data_Uji,8221
+Skenario,Latih Jan-Agu → Uji September (out-of-time)

@@ -39,6 +39,7 @@
         <a href="#/ringkasan" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Ringkasan</a>
         <a href="#/prediksi" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Prediksi 30 Hari</a>
         <a href="#/modul2" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Modul 2 · Penyakit</a>
+        <a href="#/casemix" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Modul 3 · Casemix</a>
         <a href="#/data-mentah" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Data Mentah</a>
         <a href="#/data-proses" class="whitespace-nowrap border-b-2 border-transparent px-3.5 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-brand-deep max-[620px]:px-2.5 max-[620px]:text-[0.8rem]">Data Proses</a>
         <div class="nav__group relative flex flex-none items-center">
@@ -395,6 +396,136 @@
       <div id="module2Content"></div>
     </section>
 
+    <!-- ============================ MODUL 3: CASEMIX ============================ -->
+    <section class="view space-y-[18px]" data-view="casemix">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Modul 3 · Casemix</span>
+          <h2 class="page-title">Perkiraan Biaya Klaim &amp; Pemeriksaan Berkas</h2>
+          <p class="page-sub">Membantu tim keuangan &amp; casemix memperkirakan nilai klaim dan memilih berkas yang perlu dicek lebih dulu — tanpa perlu paham istilah teknis.</p>
+        </div>
+        <span class="chip chip--plain">Identitas pasien tidak ditampilkan</span>
+      </div>
+
+      <!-- Mengapa model ini dibuat (diisi otomatis oleh casemix.js) -->
+      <div class="grid grid-cols-2 gap-[18px] max-[980px]:grid-cols-1" id="casemixPurpose"></div>
+
+      <!-- Kesimpulan otomatis dari data (diisi casemix.js) -->
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Kesimpulan singkat</p>
+            <h3 class="card__title">Apa Arti Angka-Angka Ini?</h3>
+            <p class="card__sub">Dirangkum otomatis dari hasil analisis terbaru, dalam bahasa sehari-hari.</p>
+          </div>
+        </div>
+        <div id="casemixSummary"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-[18px] max-[980px]:grid-cols-2 max-[620px]:grid-cols-1" id="casemixKpis"></div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Model 1 · perkiraan biaya</p>
+            <h3 class="card__title">Seberapa Andal Perkiraan Biaya?</h3>
+            <p class="card__sub">Hasil uji model pada data terbaru. Angka "gagal" berarti model tidak selalu tepat — hanya sebagian dari keputusan, bukan penentu tunggal.</p>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead id="casemixEvalHead"></thead><tbody id="casemixEvalBody"></tbody></table></div>
+        <p class="mt-2 text-xs text-muted">Istilah teknis ditulis kecil di sampingnya agar tetap bisa dirujuk oleh tim teknis.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Model 1 · uji antar waktu</p>
+            <h3 class="card__title">Seberapa Cocok Perkiraan dengan Data Nyata?</h3>
+            <p class="card__sub">Model dilatih memakai data periode yang lebih awal, lalu dipakai memperkirakan bulan yang belum pernah dilihat (September), dan hasilnya dibandingkan dengan data nyata.</p>
+          </div>
+        </div>
+        <div class="explain explain--soft mb-3">
+          <div>Makin kecil <b class="text-ink">selisih perkiraan (MAE/MAPE)</b> dan makin dekat <b class="text-ink">ketepatan pola (R²)</b> ke 1, makin cocok perkiraan model dengan data nyata. Baris paling bawah adalah uji fokus untuk September.</div>
+        </div>
+        <p class="text-[0.82rem] font-semibold text-ink mb-1">Akurasi per periode (latih → uji)</p>
+        <div class="table-wrap"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead id="casemixPeriodHead"></thead><tbody id="casemixPeriodBody"></tbody></table></div>
+        <p class="text-[0.82rem] font-semibold text-ink mb-1 mt-4">September: perkiraan vs data nyata per layanan</p>
+        <div class="table-wrap max-h-[420px]"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead id="casemixSeptInacbgHead"></thead><tbody id="casemixSeptInacbgBody"></tbody></table></div>
+        <p class="mt-2 text-xs text-muted" id="casemixSeptInacbgMeta"></p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Model 1 · proyeksi ke depan</p>
+            <h3 class="card__title">Proyeksi Oktober (belum tervalidasi)</h3>
+            <p class="card__sub">Oktober <b class="text-ink-soft">belum ada</b> di data (data aktual berakhir 29 September). Angka di bawah adalah <b class="text-ink-soft">perkiraan dari tren Jan–Sep</b>, bukan hasil uji terhadap kenyataan.</p>
+          </div>
+        </div>
+        <div class="explain explain--soft mb-3">
+          <div>Dua cara perkiraan: <b class="text-ink">Tren</b> (mengikuti arah perubahan bulan-bulan sebelumnya) dan <b class="text-ink">Rata-rata 3 bulan terakhir</b> (Jul–Sep). Begitu data Oktober tersedia, proyeksi ini akan diuji seperti September.</div>
+        </div>
+        <div class="overflow-x-auto">
+          <div id="casemixOctChart" class="min-w-[560px]"></div>
+        </div>
+        <p class="mt-3 text-[0.82rem] font-semibold text-ink mb-1">Perkiraan Oktober</p>
+        <div class="table-wrap"><table class="w-full border-separate border-spacing-0 text-[0.84rem]"><thead id="casemixOctHead"></thead><tbody id="casemixOctBody"></tbody></table></div>
+        <p class="mt-2 text-xs text-muted" id="casemixOctMeta"></p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Analisis pembiayaan</p>
+            <h3 class="card__title">Layanan Mana yang Berisiko Rugi?</h3>
+            <p class="card__sub">Membandingkan "yang dibayar klaim" dengan "biaya yang dikeluarkan RS" per kelompok layanan. Merah = RS menanggung lebih; hijau = ada sisa lebih.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="seg inline-flex gap-0.5 rounded-[10px] border border-line bg-surface-2 p-[3px]" id="casemixMarginMode" role="group" aria-label="Pilih tampilan nilai">
+              <button type="button" data-mode="avg" class="rounded-lg px-3 py-1.5 text-[0.78rem] font-semibold">Rata-rata</button>
+              <button type="button" data-mode="total" class="rounded-lg px-3 py-1.5 text-[0.78rem] font-semibold">Total</button>
+            </div>
+            <input id="casemixMarginSearch" type="search" placeholder="Cari nama atau kode layanan…" aria-label="Cari nama atau kode layanan" class="rounded-lg border border-line px-3 py-2 text-sm">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="pill pill--high"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Rugi (RS menanggung lebih)</span>
+          <span class="pill pill--low"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Surplus (ada sisa lebih)</span>
+        </div>
+        <div class="table-wrap max-h-[460px]">
+          <table class="w-full border-separate border-spacing-0 text-[0.84rem]">
+            <thead id="casemixMarginHead"></thead>
+            <tbody id="casemixMarginBody"></tbody>
+            <tfoot id="casemixMarginFoot"></tfoot>
+          </table>
+        </div>
+        <p class="mt-2 text-xs text-muted" id="casemixMarginMeta"></p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Model 2 · pemeriksaan berkas</p>
+            <h3 class="card__title">Berkas Apa yang Perlu Dicek Lebih Dulu?</h3>
+            <p class="card__sub">Berkas yang polanya tidak biasa dibanding kebanyakan, jadi sebaiknya ditinjau verifikator lebih dulu. <b class="text-ink-soft">Klik baris untuk membuka detail &amp; menandai hasil verifikasi.</b></p>
+          </div>
+          <button type="button" id="casemixExportBtn" class="card__link">Ekspor hasil verifikasi <span aria-hidden="true">↓</span></button>
+        </div>
+        <div class="explain explain--soft mb-3">
+          <svg class="mt-0.5 flex-none opacity-80" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="none"/></svg>
+          <div>Satu baris = satu berkas klaim. Kolom <b class="text-ink">Baris TXT</b> menunjukkan posisi baris di berkas sumber <code>DataPasien_Jan-Okt.TXT</code>, sehingga berkas bisa dibuka dan diperiksa. Identitas pasien tetap tidak ditampilkan di sini.</div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="pill pill--high"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Segera cek</span>
+          <span class="pill pill--mid"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Cek dulu</span>
+          <span class="pill pill--normal"><span class="h-1.5 w-1.5 rounded-full bg-current"></span>Tinjau</span>
+        </div>
+        <div class="table-wrap max-h-[520px]"><table class="w-full border-separate border-spacing-0 text-[0.78rem]"><thead id="casemixAuditHead"></thead><tbody id="casemixAuditBody"></tbody></table></div>
+        <p class="mt-2 text-xs text-muted" id="casemixAuditMeta"></p>
+      </div>
+      <div class="explain"><div><b class="text-brand-deep">Catatan privasi &amp; penggunaan:</b> halaman ini hanya menampilkan kode layanan, angka biaya, dan nama dokter penanggung jawab; identitas pasien tidak ditampilkan. Tetap validasi hasil melalui alur internal yang berwenang sebelum mengambil keputusan.</div></div>
+    </section>
+
     <footer class="mt-2 border-t border-line pt-5">
       <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3 text-[0.78rem] leading-relaxed text-muted">
         <div class="max-w-[62ch]">
@@ -409,7 +540,11 @@
     </footer>
   </main>
 
+  <!-- Wadah modal detail berkas (diisi oleh casemix.js) -->
+  <div id="casemixModal" class="hidden" aria-hidden="true"></div>
+
   <script src="data.js?v=20261131"></script>
   <script src="app.js?v=20261130b"></script>
+  <script src="casemix.js?v=20261218"></script>
 </body>
 </html>
